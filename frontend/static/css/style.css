@@ -1,0 +1,182 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f5ed;
+    color: #244d38;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    border-bottom: 1px solid #ccc;
+}
+
+nav a {
+    color: #244d38;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    margin: 0;
+}
+
+main {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+/* Camera */
+
+.upload-card {
+    background-color: white;
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 25px;
+    border: 2px dashed #a8bba3;
+    border-radius: 15px;
+}
+
+video {
+    width: 100%;
+    background-color: black;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+button {
+    background-color: #244d38;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #38654b;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* Results and dashboard cards */
+
+.results-container,
+.stats-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    max-width: 850px;
+    margin: 30px auto;
+}
+
+.result-card,
+.stat-card,
+.dashboard-card {
+    background-color: white;
+    border: 1px solid #a8bba3;
+    border-radius: 15px;
+    padding: 25px;
+}
+
+.result-card,
+.stat-card {
+    flex: 1;
+}
+
+.result-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.result-card h2 {
+    margin-top: 0;
+}
+
+.result-card > button {
+    margin-top: auto;
+}
+
+.craft-navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.craft-navigation button {
+    padding: 8px 15px;
+}
+
+/* Dashboard */
+
+.stat-card h2 {
+    font-size: 32px;
+    margin: 5px;
+}
+
+.stat-card p {
+    margin: 5px;
+}
+
+.dashboard-card {
+    max-width: 800px;
+    margin: 20px auto;
+}
+
+.dashboard-card h2 {
+    margin-top: 0;
+}
+
+.material-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 12px 0;
+}
+
+.material-row span {
+    width: 60px;
+}
+
+progress {
+    flex: 1;
+    height: 15px;
+    accent-color: #527c62;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background-color: #f5f5ed;
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+    .results-container,
+    .stats-container {
+        flex-direction: column;
+    }
+}
