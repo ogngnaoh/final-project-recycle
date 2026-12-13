@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}My Impact | EcoSort{% endblock %}
+
+{% block content %}
+    <h1>My Impact</h1>
+    <p>Track your recycling and upcycling activity.</p>
+
+    <div class="stats-container">
+        {% for label, count in [
+            ("Items Scanned", stats.scanned),
+            ("Items Recycled", stats.recycled),
+            ("Items Repurposed", stats.repurposed)
+        ] %}
+            <div class="stat-card">
+                <h2>{{ count }}</h2>
+                <p>{{ label }}</p>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="dashboard-card">
+        <h2>Material Breakdown</h2>
+
+        {% for material, count in stats.materials.items() %}
+            <div class="material-row">
+                <span>{{ material }}</span>
+                <progress value="{{ count }}" max="{{ stats.scanned or 1 }}">
+                </progress>
+                <span>{{ count }}</span>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="dashboard-card">
+        <h2>Recent Activity</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Material</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for entry in stats.history %}
+                    <tr>
+                        <td>{{ entry.item }}</td>
+                        <td>{{ entry.material }}</td>
+                        <td>{{ entry.action }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

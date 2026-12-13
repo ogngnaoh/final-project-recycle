@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Scan an item</h1>
+    <p>Hold an item in front of your camera.</p>
+
+    <div class="upload-card">
+        <video id="camera" autoplay playsinline></video>
+        <canvas id="canvas" hidden></canvas>
+
+        <p id="status"></p>
+
+        <button id="start-camera">Start Camera</button>
+        <button id="scan-button" disabled>Scan Item</button>
+    </div>
+
+    <div id="results" class="results-container" hidden>
+        <div class="result-card">
+            <h2>Recycling</h2>
+            <h3 id="item-name"></h3>
+            <p id="material"></p>
+            <p id="confidence"></p>
+            <h3 id="bin"></h3>
+            <p id="instructions"></p>
+
+            <button id="recycle-button" disabled>I Recycled It</button>
+        </div>
+
+        <div class="result-card">
+            <h2>Upcycling Ideas</h2>
+            <h3 id="craft-title"></h3>
+            <p id="craft-description"></p>
+
+            <div class="craft-navigation">
+                <button id="previous-craft" aria-label="Previous craft">←</button>
+                <span id="craft-count"></span>
+                <button id="next-craft" aria-label="Next craft">→</button>
+            </div>
+
+            <button id="repurpose-button" disabled>I Repurposed It</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/scan.js') }}"></script>
+{% endblock %}
