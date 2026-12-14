@@ -1,0 +1,225 @@
+[
+  {
+    "file": "dataset-resized/metal/metal1.jpg",
+    "source_class": "metal",
+    "sha256": "c9e3856e65f887bd3b04edf686e6e1d265a67306a0b3a3c7a05edb83af2447b3",
+    "elapsed_seconds": 0.4733,
+    "result": {
+      "status": "identified",
+      "category": "metal",
+      "item": "Metal item",
+      "material": "Metal",
+      "confidence": 0.9879070520401001,
+      "reason": null,
+      "candidates": [
+        {
+          "label": "can",
+          "score": 0.9879070520401001
+        },
+        {
+          "label": "glass",
+          "score": 0.011297449469566345
+        },
+        {
+          "label": "paper",
+          "score": 0.00032893914612941444
+        }
+      ],
+      "model": {
+        "id": "sengtha/iany-waste-v1",
+        "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+      }
+    }
+  },
+  {
+    "file": "dataset-resized/glass/glass1.jpg",
+    "source_class": "glass",
+    "sha256": "084511aff76ddb2668538ed7a25fe803d53e625cd3734f5a5656e00a76fb7a92",
+    "elapsed_seconds": 0.0075,
+    "result": {
+      "status": "identified",
+      "category": "glass",
+      "item": "Glass item",
+      "material": "Glass",
+      "confidence": 0.9883660078048706,
+      "reason": null,
+      "candidates": [
+        {
+          "label": "glass",
+          "score": 0.9883660078048706
+        },
+        {
+          "label": "plastic_other",
+          "score": 0.008086773566901684
+        },
+        {
+          "label": "organic",
+          "score": 0.0024085496552288532
+        }
+      ],
+      "model": {
+        "id": "sengtha/iany-waste-v1",
+        "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+      }
+    }
+  },
+  {
+    "file": "dataset-resized/plastic/plastic1.jpg",
+    "source_class": "plastic",
+    "sha256": "5a81a13c442580a6839e0d350f98d6a6712f6dff47afbc5b436945327ca9ad37",
+    "elapsed_seconds": 0.007,
+    "result": {
+      "status": "uncertain",
+      "category": null,
+      "item": "Unknown item",
+      "material": null,
+      "confidence": 0.504193902015686,
+      "reason": "low_confidence",
+      "candidates": [
+        {
+          "label": "glass",
+          "score": 0.504193902015686
+        },
+        {
+          "label": "plastic_other",
+          "score": 0.23654992878437042
+        },
+        {
+          "label": "plastic_bottle",
+          "score": 0.22393064200878143
+        }
+      ],
+      "model": {
+        "id": "sengtha/iany-waste-v1",
+        "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+      }
+    }
+  },
+  {
+    "file": "dataset-resized/paper/paper1.jpg",
+    "source_class": "paper",
+    "sha256": "25063c2320fd0fff4dc04317a7627418695c9970618a48073bb79cb3e542859c",
+    "elapsed_seconds": 0.0071,
+    "result": {
+      "status": "identified",
+      "category": "paper",
+      "item": "Paper or cardboard",
+      "material": "Paper",
+      "confidence": 0.8280091881752014,
+      "reason": null,
+      "candidates": [
+        {
+          "label": "paper",
+          "score": 0.8280091881752014
+        },
+        {
+          "label": "plastic_other",
+          "score": 0.1300419569015503
+        },
+        {
+          "label": "other",
+          "score": 0.02379879355430603
+        }
+      ],
+      "model": {
+        "id": "sengtha/iany-waste-v1",
+        "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+      }
+    }
+  },
+  {
+    "file": "dataset-resized/cardboard/cardboard1.jpg",
+    "source_class": "cardboard",
+    "sha256": "9573fd98a5aca2ab9a4c5b9ebcdfa4dcf9719b216c2025ee4305c4df611c885f",
+    "elapsed_seconds": 0.0067,
+    "result": {
+      "status": "identified",
+      "category": "paper",
+      "item": "Paper or cardboard",
+      "material": "Paper",
+      "confidence": 0.9991828799247742,
+      "reason": null,
+      "candidates": [
+        {
+          "label": "paper",
+          "score": 0.9991828799247742
+        },
+        {
+          "label": "organic",
+          "score": 0.0003520094614941627
+        },
+        {
+          "label": "other",
+          "score": 0.0003265884006395936
+        }
+      ],
+      "model": {
+        "id": "sengtha/iany-waste-v1",
+        "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+      }
+    }
+  },
+  {
+    "file": "dataset-resized/trash/trash1.jpg",
+    "source_class": "trash",
+    "sha256": "befe03db44ad0923b3f88239c071084950190e54381dc51679007917cfd315fa",
+    "elapsed_seconds": 0.0069,
+    "result": {
+      "status": "uncertain",
+      "category": null,
+      "item": "Unknown item",
+      "material": null,
+      "confidence": 0.5929025411605835,
+      "reason": "unsupported_item",
+      "candidates": [
+        {
+          "label": "other",
+          "score": 0.5929025411605835
+        },
+        {
+          "label": "can",
+          "score": 0.21789872646331787
+        },
+        {
+          "label": "plastic_other",
+          "score": 0.11205104738473892
+        }
+      ],
+      "model": {
+        "id": "sengtha/iany-waste-v1",
+        "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+      }
+    }
+  },
+  {
+    "file": "astronaut.png",
+    "source_class": "out_of_scope",
+    "sha256": "88431cd9653ccd539741b555fb0a46b61558b301d4110412b5bc28b5e3ea6cb5",
+    "result": {
+      "status": "uncertain",
+      "category": null,
+      "item": "Unknown item",
+      "material": null,
+      "confidence": 0.5215282440185547,
+      "reason": "low_confidence",
+      "candidates": [
+        {
+          "label": "organic",
+          "score": 0.5215282440185547
+        },
+        {
+          "label": "can",
+          "score": 0.458346962928772
+        },
+        {
+          "label": "glass",
+          "score": 0.01612185314297676
+        }
+      ],
+      "model": {
+        "id": "sengtha/iany-waste-v1",
+        "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+      }
+    }
+  }
+]

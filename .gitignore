@@ -150,3 +150,7 @@ cython_debug/
 
 # personal Claude Code settings (e.g. permissions), never shared
 .claude/settings.local.json
+
+# Downloaded ML weights and local evaluation images
+backend/models/
+backend/evaluation/local/
