@@ -8,14 +8,36 @@ from pymongo import MongoClient
 from pymongo.errors import PyMongoError
 
 from ml.routes import create_classification_blueprint
+from scans import save_scan
 
 load_dotenv()
 
 app = Flask(__name__)
-app.register_blueprint(create_classification_blueprint())
 mongo_uri = os.getenv("MONGO_URI", "mongodb://localhost:27017")
 client = MongoClient(mongo_uri, timeoutMS=3000)
 db = client[os.getenv("MONGO_DB", "ecosort")]
+
+
+def handle_scan(result):
+    try:
+        response = save_scan(db, result)
+    except PyMongoError:
+        return jsonify(
+            error={"code": "database_unavailable", "message": "Unable to save scan."}
+        ), 503
+
+    if response is None:
+        return jsonify(
+            error={
+                "code": "missing_recommendation",
+                "message": "No guidance available for this category.",
+            }
+        ), 503
+
+    return jsonify(response)
+
+
+app.register_blueprint(create_classification_blueprint(scan_handler=handle_scan))
 
 
 @app.get("/health")
