@@ -6,6 +6,29 @@ unit tests, and a command-line demo. It does not train a model or generate NYC
 disposal rules. Person 3 owns recommendation lookup and statistics; Person 4 owns
 container/CI/deployment integration.
 
+The incremental [material classification extension](ITEM_REFINEMENT.md) now adds
+optional category cross-checking while retaining this broad classifier as the
+baseline and preserving its six category keys and broad display names. Fine-item
+evidence requires no new frontend choices. A reliable `plastic_bag` subtype now
+selects film-specific recommendations within `plastic_other`; reseed the database
+with `python seed.py` when deploying this guidance update.
+Paper/other-glass descriptors now retain their broad materials with conditional
+guidance that distinguishes material identity from recycling eligibility.
+Current policy `siglip_two_view_v4_contextual_glass` preserves that primary
+decision and its original text bank. Only an `uncertain` result whose two primary
+views both favor `glass` can use an auxiliary text bank to recover glass. All
+27 descriptions compete using four templates; both auxiliary views must still
+meet the original 0.12 similarity / 0.02 margin gates. Accepted primary results
+and other primary categories are unchanged. Both banks use the same encoder,
+so this is correlated evidence, not an independent model check; unchanged gate
+values do not establish unchanged calibration. `ML_GLASS_CONTEXT=off` restores
+v3 decision behavior while keeping the material cross-check enabled.
+Run `python -m ml.download_items` from `backend/` to install the second model.
+See that guide for the additive response fields, measured results and limitations.
+The broad-only score/response examples on this page describe
+`ML_ITEM_REFINEMENT=off`; the extension can correct the category and reports its
+own score source while preserving the original response under `baseline`.
+
 ## Setup and demo
 
 Use **Python 3.12** (tested on macOS ARM64). Run from the repository root:
@@ -49,8 +72,18 @@ MongoDB and can return 503 when the database is absent. A successful health chec
 does not establish model readiness; install weights before starting the service.
 The model is loaded once per worker on its first valid image, so the first request
 includes load time. Each worker uses its own model and one ONNX intra-op CPU thread.
+For the extension, include both committed text-bank NPZ files under `ml/data/`.
+The context bank loads only for eligible glass abstentions and reuses the SigLIP
+encoder session. The review command
+`python -m ml --require-refinement /absolute/path/to/item.jpg` fails if an attempted
+context inference is unavailable; it does not load that bank for an ineligible
+image. See [embedding provenance and rebuild profiles](ml/data/README.md).
 
 ## Meeting walkthrough: 5–10 minutes
+
+This section records the original broad-classifier demonstration. To reproduce
+its original response shape after installing the extension, export
+`ML_ITEM_REFINEMENT=off`; unset it to enable item refinement again.
 
 This is the CLI and HTTP demonstration personally run by the project contributor
 on 2026-12-14. The contributor shared terminal output confirming both CLI cases,
@@ -190,8 +223,10 @@ In Terminal B, still in `backend/`:
 ../.venv/bin/python -m pytest tests --cov=ml --cov=app --cov-report=term-missing --cov-fail-under=80
 ```
 
-The verified implementation reports **108 passed** and **99.19% statement
-coverage**, above the required 80%. This is code coverage, not model accuracy.
+The original verification reported **108 passed** and **99.19% statement
+coverage**, above the required 80%. Current totals are in the
+[extension verification](ITEM_REFINEMENT.md#verification).
+This is code coverage, not model accuracy.
 Save the terminal output as evidence of your own run. Finally, return to
 Terminal A and press **Control + C** to stop the server.
 
@@ -265,17 +300,19 @@ before changing them. They do not reliably detect every unfamiliar object.
 
 For uncertain results, request another photo or manual category confirmation.
 Do not silently use the first candidate as a confirmed recommendation key.
-For identified results, Person 3 should fetch curated guidance and two craft
-ideas, adding the frontend's `disposal` and `crafts` fields. Material alone cannot
+For identified results, the existing `/scan` route fetches curated guidance and
+two craft ideas, adding `disposal` and `crafts` fields. Material alone cannot
 establish whether an item meets NYC recycling rules. For example, `glass` does
 not distinguish bottles from other glass objects, and `plastic_other` does not
 identify a resin or whether an object is rigid.
 
-**The current frontend `/results` still returns its original mock response.**
-Person 3/Sarah must connect it to the real classification + recommendation flow
-and add an uncertainty state. Sending a classification-only response to that
-unchanged page will fail because it expects `disposal.bin` and
-`disposal.instructions`. No fake craft/disposal data has been added to this module.
+**The frontend in this branch's base checkout still returns mock results.**
+The inspected `feature/full-integration` branch at `27a30f0` already calls
+`/classify` and includes uncertainty handling and material confirmation. It still
+needs recommendation retrieval based on the user's confirmed material. Its
+confirmation flow should not be bypassed by automatically saving the raw model
+prediction. See the [review and integration guide](ML_REVIEW.md) for the current
+handoff, score-display requirement, and reproducible checks.
 
 Errors have this shape:
 
@@ -316,12 +353,14 @@ their own terms; this module downloads weights rather than redistributing datase
 Preserve this attribution in distributed documentation.
 
 The upstream training merges metal into `can` and cardboard into `paper`.
-Therefore this module deliberately does not claim to recognize aluminum, a soda
-can, or cardboard separately. It is a broad-category educational prototype,
+The original model therefore cannot identify these subtypes on its own. The
+optional second stage can suggest specific item names, but still cannot establish
+aluminum versus steel. This remains an educational prototype,
 not a general object detector. Use one centered item in good lighting. Multiple
 items, contamination, small objects, electronics, and unfamiliar images may be
 misclassified, sometimes with high scores. There is no independent NYC-photo
-accuracy measurement yet. See [the recorded smoke check](evaluation/README.md).
+accuracy measurement yet. See [the recorded smoke check and additional small
+evaluation](evaluation/README.md).
 
 ## Verification
 

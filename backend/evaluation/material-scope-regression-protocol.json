@@ -1,0 +1,31 @@
+{
+  "recorded_before_inference": "2026-12-15T23:11:08.475244+00:00",
+  "policy": "siglip_two_view_v3_material_scope",
+  "purpose": "Regression replay of the existing 22 public images after broad paper/glass scope mapping and fallback guard. Seen-data development, not a fresh holdout.",
+  "manifest": "plastic-film-regression-manifest.json",
+  "code_sha256": {
+    "ml/classifier.py": "98a65d04ed888f41d226e4f80ffb7beb41dd8c0c0e2ffe5682c221f06072df18",
+    "ml/item_catalog.py": "c4162f1c302813b449c0f7a38ab02f2bd277876c7a4b96f02f74f07e9e462093",
+    "ml/adjudication.py": "cc9335e1ba40c40f68b30746d21d7d92b25db40ce4f8f5942c42cdbc6b7940a5",
+    "ml/item_model.py": "9d80692e16ad66a0cda3dba599a4e83e9c180c9079e8ed3fd1fb5682c97c7d92",
+    "ml/data/item_text_embeddings.npz": "6aaa6645b60b708b53d12dfa35b9e31aef75a869b88be73fdba9cce754250548"
+  },
+  "thresholds": {
+    "baseline_confidence": 0.7,
+    "baseline_margin": 0.15,
+    "item_similarity": 0.12,
+    "item_margin": 0.02
+  },
+  "changes": [
+    "other_paper -> paper",
+    "other_glass -> glass",
+    "weak expanded descriptions cannot endorse a baseline without passing both view gates"
+  ],
+  "unchanged": [
+    "image model",
+    "text vectors",
+    "prompts",
+    "preprocessing",
+    "category keys"
+  ]
+}

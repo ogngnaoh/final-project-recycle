@@ -1,0 +1,25 @@
+{
+  "recorded_before_holdout_inference": "2026-12-15T22:33:38.209962+00:00",
+  "policy_version": "siglip_two_view_v1",
+  "base_min_confidence": 0.7,
+  "base_min_margin": 0.15,
+  "item_min_similarity": 0.12,
+  "item_min_margin": 0.02,
+  "center_crop_fraction": 0.85,
+  "image_model_sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+  "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0",
+  "embeddings_sha256": "6aaa6645b60b708b53d12dfa35b9e31aef75a869b88be73fdba9cce754250548",
+  "catalog_sha256": "e8eb3717186024e9a7a6c3f8191bf5d7ae58508377e7ec5576188fe163905491",
+  "prompt_templates": [
+    "this is a photo of {}.",
+    "a photo of {}."
+  ],
+  "development_data": "Prior 13-image development split and 3 user phone photos. User photos are diagnostics, not independent validation.",
+  "holdout_manifest": "webcam-holdout-manifest.json",
+  "holdout_manifest_sha256": "1ed074ffde75ac805997480689eb00f57e1dceb03609f58ed96e078258e7ccd4",
+  "protocol": "Freeze model artifacts, prompts, thresholds and decision policy before evaluating this new holdout. Do not tune on its results. This convenience sample uses supplied bounding boxes and is not a real webcam benchmark.",
+  "post_evaluation_formatting": {
+    "note": "Black reformatted item_catalog.py after inference without changing descriptions, constants, embeddings, or decision behavior. catalog_sha256 above records the exact pre-inference file; the hash below records its formatted equivalent.",
+    "formatted_catalog_sha256": "84fd4440bcf233aee2350f76c5807432d1aee0be8691fa7e8c1d2c1f57d2b102"
+  }
+}

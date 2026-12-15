@@ -37,52 +37,98 @@ RECOMMENDATIONS = [
         "_id": "paper",
         "disposal": {
             "bin": "Mixed paper and cardboard",
-            "instructions": "Put clean paper in the paper bin. Flatten shipping boxes and tie them with twine beside the bin.",
+            "instructions": (
+                "Recycle clean ordinary paper, paper bags and cardboard, plus "
+                "empty, dry paper cups, with mixed paper and cardboard. Flatten "
+                "cardboard boxes. Keep tissues, napkins and paper towels out of "
+                "mixed paper recycling. Food-soiled paper goes with compost. "
+                "Drink cartons go with metal, glass, plastic and cartons instead. "
+                "Check the item's type and condition before choosing its stream."
+            ),
         },
         "crafts": [
             {
                 "title": "Drawer dividers",
-                "description": "Cut cardboard strips to fit a drawer and slot them together in a grid.",
+                "description": "If it is clean, dry, sturdy cardboard, cut strips to fit a drawer and slot them together in a grid.",
             },
             {
                 "title": "Gift tags",
-                "description": "Cut small rectangles, punch a hole in each and thread with string.",
+                "description": "If it is clean, dry, sturdy paper or a paper bag, cut small rectangles, punch a hole in each and thread with string.",
             },
         ],
     },
     {
         "_id": "glass",
         "disposal": {
-            "bin": "Metal, glass, plastic and cartons",
-            "instructions": "Only recycle glass bottles and jars here. Empty and rinse them first.",
+            "bin": "Recycling for glass bottles and jars only",
+            "instructions": (
+                "Only glass bottles and jars belong in NYC metal, glass, plastic "
+                "and carton recycling; empty and rinse them first. Other "
+                "glassware does not belong in this stream. Check local disposal "
+                "guidance for other glass objects. Do not use broken or chipped "
+                "glass for crafts."
+            ),
         },
         "crafts": [
             {
                 "title": "Pencil holder",
-                "description": "Wash and dry the jar, decorate it with tape and fill it with pens.",
+                "description": "If it is an intact, clean, stable glass jar, dry it, decorate it with tape and fill it with pens.",
             },
             {
                 "title": "Lantern",
-                "description": "Glue tissue paper shapes to the outside and put a battery tea light inside.",
+                "description": "If it is an intact, clean, stable glass jar, glue tissue paper shapes to the outside and put a battery tea light inside.",
             },
         ],
     },
     {
         "_id": "plastic_other",
         "disposal": {
-            "bin": "Metal, glass, plastic and cartons",
-            "instructions": "Check that the item is rigid plastic. Keep plastic bags and film out of this bin.",
+            "bin": "Check whether the plastic is rigid or flexible",
+            "instructions": (
+                "For rigid plastic, empty and rinse it before using NYC metal, "
+                "glass, plastic and carton recycling. Keep plastic bags and film "
+                "out of household recycling. Only clean, dry bags or film of "
+                "types accepted by the collection site may go to a participating "
+                "store drop-off. Check the site's accepted-item list first; not "
+                "all film is accepted."
+            ),
         },
         "crafts": [
             {
-                "title": "Supply tray",
-                "description": "Wash a rigid plastic tray and use its sections to sort beads or buttons.",
+                "title": "Supply organizer",
+                "description": "If it is a clean, rigid container, use it to sort beads or buttons.",
             },
             {
-                "title": "Plant saucer",
-                "description": "Wash a shallow plastic lid and place it under a small pot to catch drips.",
+                "title": "Packing cushion",
+                "description": "If it is a clean, dry bag or film, bunch it loosely to cushion items in a shipping box.",
             },
         ],
+        "item_overrides": {
+            "plastic_bag": {
+                "disposal": {
+                    "bin": "Store drop-off for accepted bags and film",
+                    "instructions": (
+                        "Keep plastic bags and film out of household recycling. "
+                        "Take only clean, dry types accepted by the collection "
+                        "site to a participating store drop-off. Check markings, "
+                        "condition and the site's accepted-item list: a photo "
+                        "cannot confirm resin type or cleanliness, and not all "
+                        "film is accepted. If it is not accepted, follow local "
+                        "trash guidance."
+                    ),
+                },
+                "crafts": [
+                    {
+                        "title": "Packing cushion",
+                        "description": "If the bag or film is clean and dry, bunch it loosely to cushion items in a shipping box.",
+                    },
+                    {
+                        "title": "Packing wrap",
+                        "description": "If the bag or film is clean and dry, wrap it around shoes or other non-food items when packing.",
+                    },
+                ],
+            },
+        },
     },
     {
         "_id": "organic",

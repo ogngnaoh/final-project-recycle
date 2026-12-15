@@ -1,0 +1,4704 @@
+{
+  "summary": {
+    "total": 22,
+    "supported_total": 19,
+    "unsupported_total": 3,
+    "supported_fine_label_total": 19,
+    "baseline": {
+      "broad_correct_count": 7,
+      "broad_accuracy": 0.3181818181818182,
+      "accepted_subtype_count": 0,
+      "correct_accepted_subtype_count": 0,
+      "subtype_accuracy": null,
+      "subtype_coverage": 0.0,
+      "unsupported_acceptance_count": 2,
+      "unsupported_subtype_acceptance_count": 0,
+      "unlabeled_subtype_acceptance_count": 0
+    },
+    "enhanced": {
+      "broad_correct_count": 14,
+      "broad_accuracy": 0.6363636363636364,
+      "accepted_subtype_count": 10,
+      "correct_accepted_subtype_count": 10,
+      "subtype_accuracy": 1.0,
+      "subtype_coverage": 0.5263157894736842,
+      "unsupported_acceptance_count": 0,
+      "unsupported_subtype_acceptance_count": 0,
+      "unlabeled_subtype_acceptance_count": 0
+    }
+  },
+  "results": [
+    {
+      "image": "local/webcam-holdout/42.jpg",
+      "sha256": "26434092011af99f7272015beb4ed4c46018fa6a544a54890690438a3016f21e",
+      "item_id": "taco-image-13",
+      "split": "test",
+      "true_category": "plastic_bottle",
+      "true_item_type": "plastic_bottle",
+      "baseline": {
+        "output": {
+          "status": "identified",
+          "category": "glass",
+          "item": "Glass item",
+          "material": "Glass",
+          "confidence": 0.7092055678367615,
+          "reason": null,
+          "candidates": [
+            {
+              "label": "glass",
+              "score": 0.7092055678367615
+            },
+            {
+              "label": "plastic_other",
+              "score": 0.21192435920238495
+            },
+            {
+              "label": "paper",
+              "score": 0.07277169823646545
+            }
+          ],
+          "model": {
+            "id": "sengtha/iany-waste-v1",
+            "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+          }
+        },
+        "elapsed_seconds": 0.05125887494068593
+      },
+      "enhanced": {
+        "output": {
+          "status": "uncertain",
+          "category": null,
+          "item": "Unknown item",
+          "material": null,
+          "confidence": 0.7092055678367615,
+          "reason": "model_disagreement",
+          "candidates": [
+            {
+              "label": "glass",
+              "score": 0.7092055678367615
+            },
+            {
+              "label": "plastic_other",
+              "score": 0.21192435920238495
+            },
+            {
+              "label": "paper",
+              "score": 0.07277169823646545
+            }
+          ],
+          "model": {
+            "id": "sengtha/iany-waste-v1",
+            "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+          },
+          "baseline": {
+            "status": "identified",
+            "category": "glass",
+            "item": "Glass item",
+            "material": "Glass",
+            "confidence": 0.7092055678367615,
+            "reason": null,
+            "candidates": [
+              {
+                "label": "glass",
+                "score": 0.7092055678367615
+              },
+              {
+                "label": "plastic_other",
+                "score": 0.21192435920238495
+              },
+              {
+                "label": "paper",
+                "score": 0.07277169823646545
+              }
+            ],
+            "model": {
+              "id": "sengtha/iany-waste-v1",
+              "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+            }
+          },
+          "item_type": null,
+          "confidence_source": "baseline_top_class",
+          "confidence_category": "glass",
+          "decision": {
+            "policy_version": "siglip_two_view_v3_material_scope",
+            "status": "uncertain",
+            "source": "siglip_two_view",
+            "reason": "model_disagreement",
+            "model": {
+              "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+              "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+              "artifact": "onnx/vision_model_fp16.onnx",
+              "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+              "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+            },
+            "thresholds": {
+              "min_similarity": 0.12,
+              "min_margin": 0.02
+            },
+            "score_type": "cosine_similarity",
+            "views": [
+              {
+                "name": "full_frame",
+                "category": "plastic_bottle",
+                "negative_item_type": null,
+                "item_type": "plastic_bottle",
+                "item": "Plastic bottle",
+                "similarity": 0.11032484471797943,
+                "category_margin": 0.005876429378986359,
+                "subtype_margin": 0.005876429378986359,
+                "qualified": false,
+                "category_similarities": {
+                  "metal": 0.06078655272722244,
+                  "glass": 0.10444841533899307,
+                  "organic": 0.08397560566663742,
+                  "paper": 0.038105838000774384,
+                  "plastic_bottle": 0.11032484471797943,
+                  "plastic_other": 0.06583209335803986
+                },
+                "candidates": [
+                  {
+                    "item_type": "plastic_bottle",
+                    "similarity": 0.11032484471797943
+                  },
+                  {
+                    "item_type": "glass_bottle",
+                    "similarity": 0.10444841533899307
+                  },
+                  {
+                    "item_type": "beverage_carton",
+                    "similarity": 0.09140636026859283
+                  }
+                ]
+              },
+              {
+                "name": "center_crop_85",
+                "category": "plastic_bottle",
+                "negative_item_type": null,
+                "item_type": "plastic_bottle",
+                "item": "Plastic bottle",
+                "similarity": 0.11908914893865585,
+                "category_margin": 0.00860559195280075,
+                "subtype_margin": 0.00860559195280075,
+                "qualified": false,
+                "category_similarities": {
+                  "metal": 0.06998173147439957,
+                  "glass": 0.1104835569858551,
+                  "organic": 0.08841657638549805,
+                  "paper": 0.04285464808344841,
+                  "plastic_bottle": 0.11908914893865585,
+                  "plastic_other": 0.06648579239845276
+                },
+                "candidates": [
+                  {
+                    "item_type": "plastic_bottle",
+                    "similarity": 0.11908914893865585
+                  },
+                  {
+                    "item_type": "glass_bottle",
+                    "similarity": 0.1104835569858551
+                  },
+                  {
+                    "item_type": "food_scraps",
+                    "similarity": 0.08841657638549805
+                  }
+                ]
+              }
+            ],
+            "suggested_item": "Plastic bottle",
+            "suggested_item_type": "plastic_bottle",
+            "suggested_category": "plastic_bottle"
+          },
+          "refinement": {
+            "status": "uncertain",
+            "reason": "model_disagreement",
+            "model": {
+              "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+              "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+              "artifact": "onnx/vision_model_fp16.onnx",
+              "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+              "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+            },
+            "candidates": [
+              {
+                "item_type": "plastic_bottle",
+                "similarity": 0.11032484471797943
+              },
+              {
+                "item_type": "glass_bottle",
+                "similarity": 0.10444841533899307
+              },
+              {
+                "item_type": "beverage_carton",
+                "similarity": 0.09140636026859283
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 0.46034887491259724
+      }
+    },
+    {
+      "image": "local/webcam-holdout/60.jpg",
+      "sha256": "1ca5908579e97c4b03ecc3b34362c6186e741dfe8ab34a37748ac9a6f20c4552",
+      "item_id": "taco-image-21",
+      "split": "test",
+      "true_category": "metal",
+      "true_item_type": "food_can",
+      "baseline": {
+        "output": {
+          "status": "identified",
+          "category": "metal",
+          "item": "Metal item",
+          "material": "Metal",
+          "confidence": 0.9979920387268066,
+          "reason": null,
+          "candidates": [
+            {
+              "label": "can",
+              "score": 0.9979920387268066
+            },
+            {
+              "label": "glass",
+              "score": 0.0012683573877438903
+            },
+            {
+              "label": "other",
+              "score": 0.0006371935014612973
+            }
+          ],
+          "model": {
+            "id": "sengtha/iany-waste-v1",
+            "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+          }
+        },
+        "elapsed_seconds": 0.01623129192739725
+      },
+      "enhanced": {
+        "output": {
+          "status": "identified",
+          "category": "metal",
+          "item": "Metal item",
+          "material": "Metal",
+          "confidence": 0.5774061917851038,
+          "reason": null,
+          "candidates": [
+            {
+              "label": "can",
+              "score": 0.5774061917851038
+            },
+            {
+              "label": "plastic_other",
+              "score": 0.0006430158531240992
+            },
+            {
+              "label": "glass",
+              "score": 4.6292404485912114e-05
+            }
+          ],
+          "model": {
+            "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+            "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+            "artifact": "onnx/vision_model_fp16.onnx",
+            "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+            "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+          },
+          "baseline": {
+            "status": "identified",
+            "category": "metal",
+            "item": "Metal item",
+            "material": "Metal",
+            "confidence": 0.9979920387268066,
+            "reason": null,
+            "candidates": [
+              {
+                "label": "can",
+                "score": 0.9979920387268066
+              },
+              {
+                "label": "glass",
+                "score": 0.0012683573877438903
+              },
+              {
+                "label": "other",
+                "score": 0.0006371935014612973
+              }
+            ],
+            "model": {
+              "id": "sengtha/iany-waste-v1",
+              "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+            }
+          },
+          "item_type": "food_can",
+          "confidence_source": "siglip_image_text_match",
+          "confidence_category": "metal",
+          "decision": {
+            "policy_version": "siglip_two_view_v3_material_scope",
+            "status": "identified",
+            "source": "siglip_two_view",
+            "reason": "category_confirmed",
+            "model": {
+              "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+              "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+              "artifact": "onnx/vision_model_fp16.onnx",
+              "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+              "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+            },
+            "thresholds": {
+              "min_similarity": 0.12,
+              "min_margin": 0.02
+            },
+            "score_type": "cosine_similarity",
+            "views": [
+              {
+                "name": "full_frame",
+                "category": "metal",
+                "negative_item_type": null,
+                "item_type": "food_can",
+                "item": "Food can",
+                "similarity": 0.15715478360652924,
+                "category_margin": 0.07352010905742645,
+                "subtype_margin": 0.05842581391334534,
+                "qualified": true,
+                "category_similarities": {
+                  "metal": 0.15715478360652924,
+                  "glass": 0.06027606874704361,
+                  "organic": 0.030444025993347168,
+                  "paper": 0.058321498334407806,
+                  "plastic_bottle": 0.05931125581264496,
+                  "plastic_other": 0.08363467454910278
+                },
+                "candidates": [
+                  {
+                    "item_type": "food_can",
+                    "similarity": 0.15715478360652924
+                  },
+                  {
+                    "item_type": "beverage_can",
+                    "similarity": 0.0987289696931839
+                  },
+                  {
+                    "item_type": "plastic_food_container",
+                    "similarity": 0.08363467454910278
+                  }
+                ]
+              },
+              {
+                "name": "center_crop_85",
+                "category": "metal",
+                "negative_item_type": null,
+                "item_type": "food_can",
+                "item": "Food can",
+                "similarity": 0.15162888169288635,
+                "category_margin": 0.06790367513895035,
+                "subtype_margin": 0.057457856833934784,
+                "qualified": true,
+                "category_similarities": {
+                  "metal": 0.15162888169288635,
+                  "glass": 0.06147705763578415,
+                  "organic": 0.027950868010520935,
+                  "paper": 0.05348857119679451,
+                  "plastic_bottle": 0.05770084634423256,
+                  "plastic_other": 0.083725206553936
+                },
+                "candidates": [
+                  {
+                    "item_type": "food_can",
+                    "similarity": 0.15162888169288635
+                  },
+                  {
+                    "item_type": "beverage_can",
+                    "similarity": 0.09417102485895157
+                  },
+                  {
+                    "item_type": "plastic_food_container",
+                    "similarity": 0.083725206553936
+                  }
+                ]
+              }
+            ],
+            "suggested_item": "Food can",
+            "suggested_item_type": "food_can",
+            "suggested_category": "metal",
+            "confidence_similarity": 0.15162888169288635,
+            "confidence_score_type": "sigmoid_image_text_match"
+          },
+          "confidence_type": "image_text_match",
+          "confidence_label": "Model suggestion \u2014 confirm material",
+          "refinement": {
+            "status": "identified",
+            "reason": "category_confirmed",
+            "model": {
+              "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+              "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+              "artifact": "onnx/vision_model_fp16.onnx",
+              "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+              "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+            },
+            "candidates": [
+              {
+                "item_type": "food_can",
+                "similarity": 0.15715478360652924
+              },
+              {
+                "item_type": "beverage_can",
+                "similarity": 0.0987289696931839
+              },
+              {
+                "item_type": "plastic_food_container",
+                "similarity": 0.08363467454910278
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 0.1468813749961555
+      }
+    },
+    {
+      "image": "local/webcam-holdout/83.jpg",
+      "sha256": "f79b545645f3f1bf3d96b30aa38a1c2edd1fd0b46059d469e6fb2c063c7cf01f",
+      "item_id": "taco-image-29",
+      "split": "test",
+      "true_category": "metal",
+      "true_item_type": "beverage_can",
+      "baseline": {
+        "output": {
+          "status": "identified",
+          "category": "organic",
+          "item": "Organic material",
+          "material": "Organic",
+          "confidence": 0.9992913007736206,
+          "reason": null,
+          "candidates": [
+            {
+              "label": "organic",
+              "score": 0.9992913007736206
+            },
+            {
+              "label": "plastic_other",
+              "score": 0.00048327105469070375
+            },
+            {
+              "label": "paper",
+              "score": 0.00016020382463466376
+            }
+          ],
+          "model": {
+            "id": "sengtha/iany-waste-v1",
+            "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+          }
+        },
+        "elapsed_seconds": 0.009456124971620739
+      },
+      "enhanced": {
+        "output": {
+          "status": "uncertain",
+          "category": null,
+          "item": "Unknown item",
+          "material": null,
+          "confidence": 0.9992913007736206,
+          "reason": "model_disagreement",
+          "candidates": [
+            {
+              "label": "organic",
+              "score": 0.9992913007736206
+            },
+            {
+              "label": "plastic_other",
+              "score": 0.00048327105469070375
+            },
+            {
+              "label": "paper",
+              "score": 0.00016020382463466376
+            }
+          ],
+          "model": {
+            "id": "sengtha/iany-waste-v1",
+            "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+          },
+          "baseline": {
+            "status": "identified",
+            "category": "organic",
+            "item": "Organic material",
+            "material": "Organic",
+            "confidence": 0.9992913007736206,
+            "reason": null,
+            "candidates": [
+              {
+                "label": "organic",
+                "score": 0.9992913007736206
+              },
+              {
+                "label": "plastic_other",
+                "score": 0.00048327105469070375
+              },
+              {
+                "label": "paper",
+                "score": 0.00016020382463466376
+              }
+            ],
+            "model": {
+              "id": "sengtha/iany-waste-v1",
+              "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+            }
+          },
+          "item_type": null,
+          "confidence_source": "baseline_top_class",
+          "confidence_category": "organic",
+          "decision": {
+            "policy_version": "siglip_two_view_v3_material_scope",
+            "status": "uncertain",
+            "source": "siglip_two_view",
+            "reason": "model_disagreement",
+            "model": {
+              "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+              "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+              "artifact": "onnx/vision_model_fp16.onnx",
+              "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+              "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+            },
+            "thresholds": {
+              "min_similarity": 0.12,
+              "min_margin": 0.02
+            },
+            "score_type": "cosine_similarity",
+            "views": [
+              {
+                "name": "full_frame",
+                "category": "metal",
+                "negative_item_type": null,
+                "item_type": "beverage_can",
+                "item": "Beverage can",
+                "similarity": 0.14141830801963806,
+                "category_margin": 0.03756537288427353,
+                "subtype_margin": 0.03756537288427353,
+                "qualified": true,
+                "category_similarities": {
+                  "metal": 0.14141830801963806,
+                  "glass": 0.08885996043682098,
+                  "organic": 0.08555513620376587,
+                  "paper": 0.07111295312643051,
+                  "plastic_bottle": 0.10385293513536453,
+                  "plastic_other": 0.07715926319360733
+                },
+                "candidates": [
+                  {
+                    "item_type": "beverage_can",
+                    "similarity": 0.14141830801963806
+                  },
+                  {
+                    "item_type": "plastic_bottle",
+                    "similarity": 0.10385293513536453
+                  },
+                  {
+                    "item_type": "food_can",
+                    "similarity": 0.10281893610954285
+                  }
+                ]
+              },
+              {
+                "name": "center_crop_85",
+                "category": "metal",
+                "negative_item_type": null,
+                "item_type": "beverage_can",
+                "item": "Beverage can",
+                "similarity": 0.1311785727739334,
+                "category_margin": 0.009534575045108795,
+                "subtype_margin": 0.009534575045108795,
+                "qualified": false,
+                "category_similarities": {
+                  "metal": 0.1311785727739334,
+                  "glass": 0.0867583304643631,
+                  "organic": 0.07230143994092941,
+                  "paper": 0.08100803196430206,
+                  "plastic_bottle": 0.12164399772882462,
+                  "plastic_other": 0.09859474003314972
+                },
+                "candidates": [
+                  {
+                    "item_type": "beverage_can",
+                    "similarity": 0.1311785727739334
+                  },
+                  {
+                    "item_type": "plastic_bottle",
+                    "similarity": 0.12164399772882462
+                  },
+                  {
+                    "item_type": "plastic_cup",
+                    "similarity": 0.09859474003314972
+                  }
+                ]
+              }
+            ],
+            "suggested_item": "Beverage can",
+            "suggested_item_type": "beverage_can",
+            "suggested_category": "metal"
+          },
+          "refinement": {
+            "status": "uncertain",
+            "reason": "model_disagreement",
+            "model": {
+              "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+              "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+              "artifact": "onnx/vision_model_fp16.onnx",
+              "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+              "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+            },
+            "candidates": [
+              {
+                "item_type": "beverage_can",
+                "similarity": 0.14141830801963806
+              },
+              {
+                "item_type": "plastic_bottle",
+                "similarity": 0.10385293513536453
+              },
+              {
+                "item_type": "food_can",
+                "similarity": 0.10281893610954285
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 0.13868266600184143
+      }
+    },
+    {
+      "image": "local/webcam-holdout/103.jpg",
+      "sha256": "54155b98a6906c0e7ea0197c1a52a72179b61a1314abd82de83ed011b6aae953",
+      "item_id": "taco-image-41",
+      "split": "test",
+      "true_category": "metal",
+      "true_item_type": "beverage_can",
+      "baseline": {
+        "output": {
+          "status": "uncertain",
+          "category": null,
+          "item": "Unknown item",
+          "material": null,
+          "confidence": 0.478608101606369,
+          "reason": "low_confidence",
+          "candidates": [
+            {
+              "label": "organic",
+              "score": 0.478608101606369
+            },
+            {
+              "label": "paper",
+              "score": 0.27920445799827576
+            },
+            {
+              "label": "can",
+              "score": 0.1336486041545868
+            }
+          ],
+          "model": {
+            "id": "sengtha/iany-waste-v1",
+            "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+          }
+        },
+        "elapsed_seconds": 0.007779542007483542
+      },
+      "enhanced": {
+        "output": {
+          "status": "uncertain",
+          "category": null,
+          "item": "Unknown item",
+          "material": null,
+          "confidence": 0.478608101606369,
+          "reason": "low_confidence",
+          "candidates": [
+            {
+              "label": "organic",
+              "score": 0.478608101606369
+            },
+            {
+              "label": "paper",
+              "score": 0.27920445799827576
+            },
+            {
+              "label": "can",
+              "score": 0.1336486041545868
+            }
+          ],
+          "model": {
+            "id": "sengtha/iany-waste-v1",
+            "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+          },
+          "baseline": {
+            "status": "uncertain",
+            "category": null,
+            "item": "Unknown item",
+            "material": null,
+            "confidence": 0.478608101606369,
+            "reason": "low_confidence",
+            "candidates": [
+              {
+                "label": "organic",
+                "score": 0.478608101606369
+              },
+              {
+                "label": "paper",
+                "score": 0.27920445799827576
+              },
+              {
+                "label": "can",
+                "score": 0.1336486041545868
+              }
+            ],
+            "model": {
+              "id": "sengtha/iany-waste-v1",
+              "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+            }
+          },
+          "item_type": null,
+          "confidence_source": "baseline_top_class",
+          "confidence_category": "organic",
+          "decision": {
+            "policy_version": "siglip_two_view_v3_material_scope",
+            "status": "fallback",
+            "source": "baseline",
+            "reason": "insufficient_evidence",
+            "model": {
+              "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+              "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+              "artifact": "onnx/vision_model_fp16.onnx",
+              "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+              "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+            },
+            "thresholds": {
+              "min_similarity": 0.12,
+              "min_margin": 0.02
+            },
+            "score_type": "cosine_similarity",
+            "views": [
+              {
+                "name": "full_frame",
+                "category": "metal",
+                "negative_item_type": null,
+                "item_type": "beverage_can",
+                "item": "Beverage can",
+                "similarity": 0.12736906111240387,
+                "category_margin": 0.0015509575605392456,
+                "subtype_margin": 0.0015509575605392456,
+                "qualified": false,
+                "category_similarities": {
+                  "metal": 0.12736906111240387,
+                  "glass": 0.09159713983535767,
+                  "organic": 0.12581810355186462,
+                  "paper": 0.09981976449489594,
+                  "plastic_bottle": 0.10161756724119186,
+                  "plastic_other": 0.10081090778112411
+                },
+                "candidates": [
+                  {
+                    "item_type": "beverage_can",
+                    "similarity": 0.12736906111240387
+                  },
+                  {
+                    "item_type": "leaf",
+                    "similarity": 0.12581810355186462
+                  },
+                  {
+                    "item_type": "food_can",
+                    "similarity": 0.11412764340639114
+                  }
+                ]
+              },
+              {
+                "name": "center_crop_85",
+                "category": "metal",
+                "negative_item_type": null,
+                "item_type": "beverage_can",
+                "item": "Beverage can",
+                "similarity": 0.13264645636081696,
+                "category_margin": 0.019444003701210022,
+                "subtype_margin": 0.01815137267112732,
+                "qualified": false,
+                "category_similarities": {
+                  "metal": 0.13264645636081696,
+                  "glass": 0.09139131754636765,
+                  "organic": 0.11320245265960693,
+                  "paper": 0.0992867574095726,
+                  "plastic_bottle": 0.10479122400283813,
+                  "plastic_other": 0.09619258344173431
+                },
+                "candidates": [
+                  {
+                    "item_type": "beverage_can",
+                    "similarity": 0.13264645636081696
+                  },
+                  {
+                    "item_type": "food_can",
+                    "similarity": 0.11449508368968964
+                  },
+                  {
+                    "item_type": "leaf",
+                    "similarity": 0.11320245265960693
+                  }
+                ]
+              }
+            ],
+            "suggested_item": "Beverage can",
+            "suggested_item_type": "beverage_can",
+            "suggested_category": "metal"
+          },
+          "refinement": {
+            "status": "uncertain",
+            "reason": "insufficient_evidence",
+            "model": {
+              "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+              "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+              "artifact": "onnx/vision_model_fp16.onnx",
+              "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+              "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+            },
+            "candidates": [
+              {
+                "item_type": "beverage_can",
+                "similarity": 0.12736906111240387
+              },
+              {
+                "item_type": "leaf",
+                "similarity": 0.12581810355186462
+              },
+              {
+                "item_type": "food_can",
+                "similarity": 0.11412764340639114
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 0.1355164999840781
+      }
+    },
+    {
+      "image": "local/webcam-holdout/106.jpg",
+      "sha256": "46a0feb05e2fd896cad881fa483a23dfcc1e6d290f024600c1c83af4c6629d84",
+      "item_id": "taco-image-42",
+      "split": "test",
+      "true_category": "metal",
+      "true_item_type": "beverage_can",
+      "baseline": {
+        "output": {
+          "status": "uncertain",
+          "category": null,
+          "item": "Unknown item",
+          "material": null,
+          "confidence": 0.658729612827301,
+          "reason": "low_confidence",
+          "candidates": [
+            {
+              "label": "organic",
+              "score": 0.658729612827301
+            },
+            {
+              "label": "plastic_bottle",
+              "score": 0.28267785906791687
+            },
+            {
+              "label": "other",
+              "score": 0.022671256214380264
+            }
+          ],
+          "model": {
+            "id": "sengtha/iany-waste-v1",
+            "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+          }
+        },
+        "elapsed_seconds": 0.009650124935433269
+      },
+      "enhanced": {
+        "output": {
+          "status": "identified",
+          "category": "metal",
+          "item": "Metal item",
+          "material": "Metal",
+          "confidence": 0.22035629099075474,
+          "reason": null,
+          "candidates": [
+            {
+              "label": "can",
+              "score": 0.22035629099075474
+            },
+            {
+              "label": "plastic_bottle",
+              "score": 0.0015999307870306905
+            },
+            {
+              "label": "glass",
+              "score": 0.0003293367491368485
+            }
+          ],
+          "model": {
+            "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+            "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+            "artifact": "onnx/vision_model_fp16.onnx",
+            "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+            "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+          },
+          "baseline": {
+            "status": "uncertain",
+            "category": null,
+            "item": "Unknown item",
+            "material": null,
+            "confidence": 0.658729612827301,
+            "reason": "low_confidence",
+            "candidates": [
+              {
+                "label": "organic",
+                "score": 0.658729612827301
+              },
+              {
+                "label": "plastic_bottle",
+                "score": 0.28267785906791687
+              },
+              {
+                "label": "other",
+                "score": 0.022671256214380264
+              }
+            ],
+            "model": {
+              "id": "sengtha/iany-waste-v1",
+              "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+            }
+          },
+          "item_type": "beverage_can",
+          "confidence_source": "siglip_image_text_match",
+          "confidence_category": "metal",
+          "decision": {
+            "policy_version": "siglip_two_view_v3_material_scope",
+            "status": "identified",
+            "source": "siglip_two_view",
+            "reason": "category_recovered",
+            "model": {
+              "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+              "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+              "artifact": "onnx/vision_model_fp16.onnx",
+              "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+              "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+            },
+            "thresholds": {
+              "min_similarity": 0.12,
+              "min_margin": 0.02
+            },
+            "score_type": "cosine_similarity",
+            "views": [
+              {
+                "name": "full_frame",
+                "category": "metal",
+                "negative_item_type": null,
+                "item_type": "beverage_can",
+                "item": "Beverage can",
+                "similarity": 0.14265906810760498,
+                "category_margin": 0.04793430119752884,
+                "subtype_margin": 0.045890115201473236,
+                "qualified": true,
+                "category_similarities": {
+                  "metal": 0.14265906810760498,
+                  "glass": 0.0800681859254837,
+                  "organic": 0.08332670480012894,
+                  "paper": 0.05424650013446808,
+                  "plastic_bottle": 0.09472476691007614,
+                  "plastic_other": 0.06800709664821625
+                },
+                "candidates": [
+                  {
+                    "item_type": "beverage_can",
+                    "similarity": 0.14265906810760498
+                  },
+                  {
+                    "item_type": "food_can",
+                    "similarity": 0.09676895290613174
+                  },
+                  {
+                    "item_type": "plastic_bottle",
+                    "similarity": 0.09472476691007614
+                  }
+                ]
+              },
+              {
+                "name": "center_crop_85",
+                "category": "metal",
+                "negative_item_type": null,
+                "item_type": "beverage_can",
+                "item": "Beverage can",
+                "similarity": 0.13764342665672302,
+                "category_margin": 0.045909762382507324,
+                "subtype_margin": 0.0448380708694458,
+                "qualified": true,
+                "category_similarities": {
+                  "metal": 0.13764342665672302,
+                  "glass": 0.07769335061311722,
+                  "organic": 0.0677623301744461,
+                  "paper": 0.05699248984456062,
+                  "plastic_bottle": 0.0917336642742157,
+                  "plastic_other": 0.072699174284935
+                },
+                "candidates": [
+                  {
+                    "item_type": "beverage_can",
+                    "similarity": 0.13764342665672302
+                  },
+                  {
+                    "item_type": "food_can",
+                    "similarity": 0.09280535578727722
+                  },
+                  {
+                    "item_type": "plastic_bottle",
+                    "similarity": 0.0917336642742157
+                  }
+                ]
+              }
+            ],
+            "suggested_item": "Beverage can",
+            "suggested_item_type": "beverage_can",
+            "suggested_category": "metal",
+            "confidence_similarity": 0.13764342665672302,
+            "confidence_score_type": "sigmoid_image_text_match"
+          },
+          "confidence_type": "image_text_match",
+          "confidence_label": "Model suggestion \u2014 confirm material",
+          "refinement": {
+            "status": "identified",
+            "reason": "category_recovered",
+            "model": {
+              "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+              "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+              "artifact": "onnx/vision_model_fp16.onnx",
+              "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+              "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+            },
+            "candidates": [
+              {
+                "item_type": "beverage_can",
+                "similarity": 0.14265906810760498
+              },
+              {
+                "item_type": "food_can",
+                "similarity": 0.09676895290613174
+              },
+              {
+                "item_type": "plastic_bottle",
+                "similarity": 0.09472476691007614
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 0.13613420899491757
+      }
+    },
+    {
+      "image": "local/webcam-holdout/110.jpg",
+      "sha256": "1d17bc5687b8712e34d93be23175dfdd57388f54d7f3bbafbc08d291a2f57997",
+      "item_id": "taco-image-44",
+      "split": "test",
+      "true_category": "metal",
+      "true_item_type": "food_can",
+      "baseline": {
+        "output": {
+          "status": "identified",
+          "category": "metal",
+          "item": "Metal item",
+          "material": "Metal",
+          "confidence": 0.9814266562461853,
+          "reason": null,
+          "candidates": [
+            {
+              "label": "can",
+              "score": 0.9814266562461853
+            },
+            {
+              "label": "organic",
+              "score": 0.009874359704554081
+            },
+            {
+              "label": "other",
+              "score": 0.004232499282807112
+            }
+          ],
+          "model": {
+            "id": "sengtha/iany-waste-v1",
+            "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+          }
+        },
+        "elapsed_seconds": 0.007744333008304238
+      },
+      "enhanced": {
+        "output": {
+          "status": "identified",
+          "category": "metal",
+          "item": "Metal item",
+          "material": "Metal",
+          "confidence": 0.2616007035685139,
+          "reason": null,
+          "candidates": [
+            {
+              "label": "can",
+              "score": 0.2616007035685139
+            },
+            {
+              "label": "plastic_other",
+              "score": 0.0001498110405486841
+            },
+            {
+              "label": "glass",
+              "score": 4.8095945143148844e-05
+            }
+          ],
+          "model": {
+            "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+            "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+            "artifact": "onnx/vision_model_fp16.onnx",
+            "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+            "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+          },
+          "baseline": {
+            "status": "identified",
+            "category": "metal",
+            "item": "Metal item",
+            "material": "Metal",
+            "confidence": 0.9814266562461853,
+            "reason": null,
+            "candidates": [
+              {
+                "label": "can",
+                "score": 0.9814266562461853
+              },
+              {
+                "label": "organic",
+                "score": 0.009874359704554081
+              },
+              {
+                "label": "other",
+                "score": 0.004232499282807112
+              }
+            ],
+            "model": {
+              "id": "sengtha/iany-waste-v1",
+              "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+            }
+          },
+          "item_type": "food_can",
+          "confidence_source": "siglip_image_text_match",
+          "confidence_category": "metal",
+          "decision": {
+            "policy_version": "siglip_two_view_v3_material_scope",
+            "status": "identified",
+            "source": "siglip_two_view",
+            "reason": "category_confirmed",
+            "model": {
+              "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+              "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+              "artifact": "onnx/vision_model_fp16.onnx",
+              "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+              "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+            },
+            "thresholds": {
+              "min_similarity": 0.12,
+              "min_margin": 0.02
+            },
+            "score_type": "cosine_similarity",
+            "views": [
+              {
+                "name": "full_frame",
+                "category": "metal",
+                "negative_item_type": null,
+                "item_type": "food_can",
+                "item": "Food can",
+                "similarity": 0.14336885511875153,
+                "category_margin": 0.06784017384052277,
+                "subtype_margin": 0.05926451086997986,
+                "qualified": true,
+                "category_similarities": {
+                  "metal": 0.14336885511875153,
+                  "glass": 0.07145659625530243,
+                  "organic": 0.04375700652599335,
+                  "paper": 0.060030512511730194,
+                  "plastic_bottle": 0.06338972598314285,
+                  "plastic_other": 0.07552868127822876
+                },
+                "candidates": [
+                  {
+                    "item_type": "food_can",
+                    "similarity": 0.14336885511875153
+                  },
+                  {
+                    "item_type": "beverage_can",
+                    "similarity": 0.08410434424877167
+                  },
+                  {
+                    "item_type": "plastic_food_container",
+                    "similarity": 0.07552868127822876
+                  }
+                ]
+              },
+              {
+                "name": "center_crop_85",
+                "category": "metal",
+                "negative_item_type": null,
+                "item_type": "food_can",
+                "item": "Food can",
+                "similarity": 0.1396486461162567,
+                "category_margin": 0.06894822418689728,
+                "subtype_margin": 0.061317078769207,
+                "qualified": true,
+                "category_similarities": {
+                  "metal": 0.1396486461162567,
+                  "glass": 0.060615308582782745,
+                  "organic": 0.028703197836875916,
+                  "paper": 0.04810392111539841,
+                  "plastic_bottle": 0.04835924878716469,
+                  "plastic_other": 0.07070042192935944
+                },
+                "candidates": [
+                  {
+                    "item_type": "food_can",
+                    "similarity": 0.1396486461162567
+                  },
+                  {
+                    "item_type": "beverage_can",
+                    "similarity": 0.07833156734704971
+                  },
+                  {
+                    "item_type": "plastic_food_container",
+                    "similarity": 0.07070042192935944
+                  }
+                ]
+              }
+            ],
+            "suggested_item": "Food can",
+            "suggested_item_type": "food_can",
+            "suggested_category": "metal",
+            "confidence_similarity": 0.1396486461162567,
+            "confidence_score_type": "sigmoid_image_text_match"
+          },
+          "confidence_type": "image_text_match",
+          "confidence_label": "Model suggestion \u2014 confirm material",
+          "refinement": {
+            "status": "identified",
+            "reason": "category_confirmed",
+            "model": {
+              "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+              "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+              "artifact": "onnx/vision_model_fp16.onnx",
+              "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+              "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+            },
+            "candidates": [
+              {
+                "item_type": "food_can",
+                "similarity": 0.14336885511875153
+              },
+              {
+                "item_type": "beverage_can",
+                "similarity": 0.08410434424877167
+              },
+              {
+                "item_type": "plastic_food_container",
+                "similarity": 0.07552868127822876
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 0.13336062501184642
+      }
+    },
+    {
+      "image": "local/webcam-holdout/116.jpg",
+      "sha256": "b48b4d01a7e10785eef71ed455da1a063eba2f2c8174d34ecd2b1fc91debaf14",
+      "item_id": "taco-image-45",
+      "split": "test",
+      "true_category": "metal",
+      "true_item_type": "food_can",
+      "baseline": {
+        "output": {
+          "status": "uncertain",
+          "category": null,
+          "item": "Unknown item",
+          "material": null,
+          "confidence": 0.5215818285942078,
+          "reason": "low_confidence",
+          "candidates": [
+            {
+              "label": "can",
+              "score": 0.5215818285942078
+            },
+            {
+              "label": "organic",
+              "score": 0.4106847941875458
+            },
+            {
+              "label": "paper",
+              "score": 0.06582721322774887
+            }
+          ],
+          "model": {
+            "id": "sengtha/iany-waste-v1",
+            "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+          }
+        },
+        "elapsed_seconds": 0.00831870804540813
+      },
+      "enhanced": {
+        "output": {
+          "status": "uncertain",
+          "category": null,
+          "item": "Unknown item",
+          "material": null,
+          "confidence": 0.5215818285942078,
+          "reason": "low_confidence",
+          "candidates": [
+            {
+              "label": "can",
+              "score": 0.5215818285942078
+            },
+            {
+              "label": "organic",
+              "score": 0.4106847941875458
+            },
+            {
+              "label": "paper",
+              "score": 0.06582721322774887
+            }
+          ],
+          "model": {
+            "id": "sengtha/iany-waste-v1",
+            "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+          },
+          "baseline": {
+            "status": "uncertain",
+            "category": null,
+            "item": "Unknown item",
+            "material": null,
+            "confidence": 0.5215818285942078,
+            "reason": "low_confidence",
+            "candidates": [
+              {
+                "label": "can",
+                "score": 0.5215818285942078
+              },
+              {
+                "label": "organic",
+                "score": 0.4106847941875458
+              },
+              {
+                "label": "paper",
+                "score": 0.06582721322774887
+              }
+            ],
+            "model": {
+              "id": "sengtha/iany-waste-v1",
+              "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+            }
+          },
+          "item_type": null,
+          "confidence_source": "baseline_top_class",
+          "confidence_category": "metal",
+          "decision": {
+            "policy_version": "siglip_two_view_v3_material_scope",
+            "status": "fallback",
+            "source": "baseline",
+            "reason": "insufficient_evidence",
+            "model": {
+              "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+              "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+              "artifact": "onnx/vision_model_fp16.onnx",
+              "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+              "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+            },
+            "thresholds": {
+              "min_similarity": 0.12,
+              "min_margin": 0.02
+            },
+            "score_type": "cosine_similarity",
+            "views": [
+              {
+                "name": "full_frame",
+                "category": "metal",
+                "negative_item_type": null,
+                "item_type": "food_can",
+                "item": "Food can",
+                "similarity": 0.10732485353946686,
+                "category_margin": 0.06754963845014572,
+                "subtype_margin": 0.06754963845014572,
+                "qualified": false,
+                "category_similarities": {
+                  "metal": 0.10732485353946686,
+                  "glass": 0.03690902143716812,
+                  "organic": 0.006761787459254265,
+                  "paper": 0.03262734413146973,
+                  "plastic_bottle": 0.028711600229144096,
+                  "plastic_other": 0.039775215089321136
+                },
+                "candidates": [
+                  {
+                    "item_type": "food_can",
+                    "similarity": 0.10732485353946686
+                  },
+                  {
+                    "item_type": "plastic_food_container",
+                    "similarity": 0.039775215089321136
+                  },
+                  {
+                    "item_type": "beverage_can",
+                    "similarity": 0.03750338405370712
+                  }
+                ]
+              },
+              {
+                "name": "center_crop_85",
+                "category": "metal",
+                "negative_item_type": null,
+                "item_type": "food_can",
+                "item": "Food can",
+                "similarity": 0.08904189616441727,
+                "category_margin": 0.06094047240912914,
+                "subtype_margin": 0.06094047240912914,
+                "qualified": false,
+                "category_similarities": {
+                  "metal": 0.08904189616441727,
+                  "glass": 0.028101423755288124,
+                  "organic": 0.004411596804857254,
+                  "paper": 0.02728501707315445,
+                  "plastic_bottle": 0.017933592200279236,
+                  "plastic_other": 0.02460203319787979
+                },
+                "candidates": [
+                  {
+                    "item_type": "food_can",
+                    "similarity": 0.08904189616441727
+                  },
+                  {
+                    "item_type": "glass_jar",
+                    "similarity": 0.028101423755288124
+                  },
+                  {
+                    "item_type": "paper_sheet",
+                    "similarity": 0.02728501707315445
+                  }
+                ]
+              }
+            ],
+            "suggested_item": "Food can",
+            "suggested_item_type": "food_can",
+            "suggested_category": "metal"
+          },
+          "refinement": {
+            "status": "uncertain",
+            "reason": "insufficient_evidence",
+            "model": {
+              "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+              "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+              "artifact": "onnx/vision_model_fp16.onnx",
+              "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+              "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+            },
+            "candidates": [
+              {
+                "item_type": "food_can",
+                "similarity": 0.10732485353946686
+              },
+              {
+                "item_type": "plastic_food_container",
+                "similarity": 0.039775215089321136
+              },
+              {
+                "item_type": "beverage_can",
+                "similarity": 0.03750338405370712
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 0.1321037079906091
+      }
+    },
+    {
+      "image": "local/webcam-holdout/264.jpg",
+      "sha256": "789630d3c49fba22f0b8320355ced0f6c9d31b49385badc5c5f78b1317397593",
+      "item_id": "taco-image-99",
+      "split": "test",
+      "true_category": null,
+      "true_item_type": null,
+      "baseline": {
+        "output": {
+          "status": "identified",
+          "category": "paper",
+          "item": "Paper or cardboard",
+          "material": "Paper",
+          "confidence": 0.9661928415298462,
+          "reason": null,
+          "candidates": [
+            {
+              "label": "paper",
+              "score": 0.9661928415298462
+            },
+            {
+              "label": "plastic_other",
+              "score": 0.021287331357598305
+            },
+            {
+              "label": "organic",
+              "score": 0.006430129986256361
+            }
+          ],
+          "model": {
+            "id": "sengtha/iany-waste-v1",
+            "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+          }
+        },
+        "elapsed_seconds": 0.010577499982900918
+      },
+      "enhanced": {
+        "output": {
+          "status": "uncertain",
+          "category": null,
+          "item": "Unknown item",
+          "material": null,
+          "confidence": 0.9661928415298462,
+          "reason": "model_disagreement",
+          "candidates": [
+            {
+              "label": "paper",
+              "score": 0.9661928415298462
+            },
+            {
+              "label": "plastic_other",
+              "score": 0.021287331357598305
+            },
+            {
+              "label": "organic",
+              "score": 0.006430129986256361
+            }
+          ],
+          "model": {
+            "id": "sengtha/iany-waste-v1",
+            "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+          },
+          "baseline": {
+            "status": "identified",
+            "category": "paper",
+            "item": "Paper or cardboard",
+            "material": "Paper",
+            "confidence": 0.9661928415298462,
+            "reason": null,
+            "candidates": [
+              {
+                "label": "paper",
+                "score": 0.9661928415298462
+              },
+              {
+                "label": "plastic_other",
+                "score": 0.021287331357598305
+              },
+              {
+                "label": "organic",
+                "score": 0.006430129986256361
+              }
+            ],
+            "model": {
+              "id": "sengtha/iany-waste-v1",
+              "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+            }
+          },
+          "item_type": null,
+          "confidence_source": "baseline_top_class",
+          "confidence_category": "paper",
+          "decision": {
+            "policy_version": "siglip_two_view_v3_material_scope",
+            "status": "uncertain",
+            "source": "siglip_two_view",
+            "reason": "model_disagreement",
+            "model": {
+              "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+              "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+              "artifact": "onnx/vision_model_fp16.onnx",
+              "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+              "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+            },
+            "thresholds": {
+              "min_similarity": 0.12,
+              "min_margin": 0.02
+            },
+            "score_type": "cosine_similarity",
+            "views": [
+              {
+                "name": "full_frame",
+                "category": null,
+                "negative_item_type": "beverage_carton",
+                "item_type": "beverage_carton",
+                "item": "Beverage carton",
+                "similarity": 0.11459803581237793,
+                "category_margin": 0.022760465741157532,
+                "subtype_margin": 0.022760465741157532,
+                "qualified": false,
+                "category_similarities": {
+                  "metal": 0.05664779990911484,
+                  "glass": 0.05094947665929794,
+                  "organic": 0.0671963095664978,
+                  "paper": 0.07796832174062729,
+                  "plastic_bottle": 0.07248420268297195,
+                  "plastic_other": 0.0918375700712204
+                },
+                "candidates": [
+                  {
+                    "item_type": "beverage_carton",
+                    "similarity": 0.11459803581237793
+                  },
+                  {
+                    "item_type": "plastic_bag",
+                    "similarity": 0.0918375700712204
+                  },
+                  {
+                    "item_type": "other_paper",
+                    "similarity": 0.07796832174062729
+                  }
+                ]
+              },
+              {
+                "name": "center_crop_85",
+                "category": null,
+                "negative_item_type": "beverage_carton",
+                "item_type": "beverage_carton",
+                "item": "Beverage carton",
+                "similarity": 0.10450679063796997,
+                "category_margin": 0.02439703792333603,
+                "subtype_margin": 0.02439703792333603,
+                "qualified": false,
+                "category_similarities": {
+                  "metal": 0.05512722581624985,
+                  "glass": 0.05548416078090668,
+                  "organic": 0.06752575933933258,
+                  "paper": 0.06401284784078598,
+                  "plastic_bottle": 0.06939363479614258,
+                  "plastic_other": 0.08010975271463394
+                },
+                "candidates": [
+                  {
+                    "item_type": "beverage_carton",
+                    "similarity": 0.10450679063796997
+                  },
+                  {
+                    "item_type": "plastic_bag",
+                    "similarity": 0.08010975271463394
+                  },
+                  {
+                    "item_type": "plastic_bottle",
+                    "similarity": 0.06939363479614258
+                  }
+                ]
+              }
+            ],
+            "suggested_item": "Beverage carton",
+            "suggested_item_type": "beverage_carton",
+            "suggested_category": null
+          },
+          "refinement": {
+            "status": "uncertain",
+            "reason": "model_disagreement",
+            "model": {
+              "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+              "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+              "artifact": "onnx/vision_model_fp16.onnx",
+              "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+              "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+            },
+            "candidates": [
+              {
+                "item_type": "beverage_carton",
+                "similarity": 0.11459803581237793
+              },
+              {
+                "item_type": "plastic_bag",
+                "similarity": 0.0918375700712204
+              },
+              {
+                "item_type": "other_paper",
+                "similarity": 0.07796832174062729
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 0.14413445896934718
+      }
+    },
+    {
+      "image": "local/webcam-holdout/683.jpg",
+      "sha256": "9d9a2d22d7e441a8efcbc8ff1c0a737c66618e8da787e3d86eac0250055be165",
+      "item_id": "taco-image-199",
+      "split": "test",
+      "true_category": "paper",
+      "true_item_type": "cardboard_box",
+      "baseline": {
+        "output": {
+          "status": "identified",
+          "category": "paper",
+          "item": "Paper or cardboard",
+          "material": "Paper",
+          "confidence": 0.8563623428344727,
+          "reason": null,
+          "candidates": [
+            {
+              "label": "paper",
+              "score": 0.8563623428344727
+            },
+            {
+              "label": "plastic_other",
+              "score": 0.13098526000976562
+            },
+            {
+              "label": "other",
+              "score": 0.007240711711347103
+            }
+          ],
+          "model": {
+            "id": "sengtha/iany-waste-v1",
+            "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+          }
+        },
+        "elapsed_seconds": 0.019563541980460286
+      },
+      "enhanced": {
+        "output": {
+          "status": "identified",
+          "category": "paper",
+          "item": "Paper or cardboard",
+          "material": "Paper",
+          "confidence": 0.8563623428344727,
+          "reason": null,
+          "candidates": [
+            {
+              "label": "paper",
+              "score": 0.8563623428344727
+            },
+            {
+              "label": "plastic_other",
+              "score": 0.13098526000976562
+            },
+            {
+              "label": "other",
+              "score": 0.007240711711347103
+            }
+          ],
+          "model": {
+            "id": "sengtha/iany-waste-v1",
+            "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+          },
+          "baseline": {
+            "status": "identified",
+            "category": "paper",
+            "item": "Paper or cardboard",
+            "material": "Paper",
+            "confidence": 0.8563623428344727,
+            "reason": null,
+            "candidates": [
+              {
+                "label": "paper",
+                "score": 0.8563623428344727
+              },
+              {
+                "label": "plastic_other",
+                "score": 0.13098526000976562
+              },
+              {
+                "label": "other",
+                "score": 0.007240711711347103
+              }
+            ],
+            "model": {
+              "id": "sengtha/iany-waste-v1",
+              "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+            }
+          },
+          "item_type": null,
+          "confidence_source": "baseline_top_class",
+          "confidence_category": "paper",
+          "decision": {
+            "policy_version": "siglip_two_view_v3_material_scope",
+            "status": "fallback",
+            "source": "baseline",
+            "reason": "insufficient_evidence",
+            "model": {
+              "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+              "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+              "artifact": "onnx/vision_model_fp16.onnx",
+              "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+              "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+            },
+            "thresholds": {
+              "min_similarity": 0.12,
+              "min_margin": 0.02
+            },
+            "score_type": "cosine_similarity",
+            "views": [
+              {
+                "name": "full_frame",
+                "category": "paper",
+                "negative_item_type": null,
+                "item_type": "cardboard_box",
+                "item": "Cardboard box",
+                "similarity": 0.10580296814441681,
+                "category_margin": 0.011050455272197723,
+                "subtype_margin": 0.011050455272197723,
+                "qualified": false,
+                "category_similarities": {
+                  "metal": 0.047512173652648926,
+                  "glass": 0.04931266978383064,
+                  "organic": 0.0418069027364254,
+                  "paper": 0.10580296814441681,
+                  "plastic_bottle": 0.0690745860338211,
+                  "plastic_other": 0.08403216302394867
+                },
+                "candidates": [
+                  {
+                    "item_type": "cardboard_box",
+                    "similarity": 0.10580296814441681
+                  },
+                  {
+                    "item_type": "furniture",
+                    "similarity": 0.09475251287221909
+                  },
+                  {
+                    "item_type": "plastic_food_container",
+                    "similarity": 0.08403216302394867
+                  }
+                ]
+              },
+              {
+                "name": "center_crop_85",
+                "category": "paper",
+                "negative_item_type": null,
+                "item_type": "cardboard_box",
+                "item": "Cardboard box",
+                "similarity": 0.10634757578372955,
+                "category_margin": 0.010775767266750336,
+                "subtype_margin": 0.010775767266750336,
+                "qualified": false,
+                "category_similarities": {
+                  "metal": 0.044294342398643494,
+                  "glass": 0.04528537765145302,
+                  "organic": 0.03681940212845802,
+                  "paper": 0.10634757578372955,
+                  "plastic_bottle": 0.07025617361068726,
+                  "plastic_other": 0.08189628273248672
+                },
+                "candidates": [
+                  {
+                    "item_type": "cardboard_box",
+                    "similarity": 0.10634757578372955
+                  },
+                  {
+                    "item_type": "furniture",
+                    "similarity": 0.09557180851697922
+                  },
+                  {
+                    "item_type": "background",
+                    "similarity": 0.09263311326503754
+                  }
+                ]
+              }
+            ],
+            "suggested_item": "Cardboard box",
+            "suggested_item_type": "cardboard_box",
+            "suggested_category": "paper"
+          },
+          "refinement": {
+            "status": "uncertain",
+            "reason": "insufficient_evidence",
+            "model": {
+              "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+              "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+              "artifact": "onnx/vision_model_fp16.onnx",
+              "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+              "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+            },
+            "candidates": [
+              {
+                "item_type": "cardboard_box",
+                "similarity": 0.10580296814441681
+              },
+              {
+                "item_type": "furniture",
+                "similarity": 0.09475251287221909
+              },
+              {
+                "item_type": "plastic_food_container",
+                "similarity": 0.08403216302394867
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 0.15924970794003457
+      }
+    },
+    {
+      "image": "local/webcam-holdout/687.jpg",
+      "sha256": "a219db32385e82f030ef0f041dec281023870b408eac2d919ffd505649bc55e5",
+      "item_id": "taco-image-201",
+      "split": "test",
+      "true_category": "paper",
+      "true_item_type": "cardboard_box",
+      "baseline": {
+        "output": {
+          "status": "identified",
+          "category": "paper",
+          "item": "Paper or cardboard",
+          "material": "Paper",
+          "confidence": 0.7257682681083679,
+          "reason": null,
+          "candidates": [
+            {
+              "label": "paper",
+              "score": 0.7257682681083679
+            },
+            {
+              "label": "plastic_other",
+              "score": 0.17649629712104797
+            },
+            {
+              "label": "glass",
+              "score": 0.03618630766868591
+            }
+          ],
+          "model": {
+            "id": "sengtha/iany-waste-v1",
+            "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+          }
+        },
+        "elapsed_seconds": 0.01286641601473093
+      },
+      "enhanced": {
+        "output": {
+          "status": "identified",
+          "category": "paper",
+          "item": "Paper or cardboard",
+          "material": "Paper",
+          "confidence": 0.1686928100357613,
+          "reason": null,
+          "candidates": [
+            {
+              "label": "paper",
+              "score": 0.1686928100357613
+            },
+            {
+              "label": "plastic_other",
+              "score": 0.007291106854223132
+            },
+            {
+              "label": "plastic_bottle",
+              "score": 0.00018859229798716415
+            }
+          ],
+          "model": {
+            "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+            "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+            "artifact": "onnx/vision_model_fp16.onnx",
+            "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+            "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+          },
+          "baseline": {
+            "status": "identified",
+            "category": "paper",
+            "item": "Paper or cardboard",
+            "material": "Paper",
+            "confidence": 0.7257682681083679,
+            "reason": null,
+            "candidates": [
+              {
+                "label": "paper",
+                "score": 0.7257682681083679
+              },
+              {
+                "label": "plastic_other",
+                "score": 0.17649629712104797
+              },
+              {
+                "label": "glass",
+                "score": 0.03618630766868591
+              }
+            ],
+            "model": {
+              "id": "sengtha/iany-waste-v1",
+              "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+            }
+          },
+          "item_type": "cardboard_box",
+          "confidence_source": "siglip_image_text_match",
+          "confidence_category": "paper",
+          "decision": {
+            "policy_version": "siglip_two_view_v3_material_scope",
+            "status": "identified",
+            "source": "siglip_two_view",
+            "reason": "category_confirmed",
+            "model": {
+              "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+              "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+              "artifact": "onnx/vision_model_fp16.onnx",
+              "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+              "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+            },
+            "thresholds": {
+              "min_similarity": 0.12,
+              "min_margin": 0.02
+            },
+            "score_type": "cosine_similarity",
+            "views": [
+              {
+                "name": "full_frame",
+                "category": "paper",
+                "negative_item_type": null,
+                "item_type": "cardboard_box",
+                "item": "Cardboard box",
+                "similarity": 0.13470269739627838,
+                "category_margin": 0.02389805018901825,
+                "subtype_margin": 0.02389805018901825,
+                "qualified": true,
+                "category_similarities": {
+                  "metal": 0.08061825484037399,
+                  "glass": 0.07513965666294098,
+                  "organic": 0.03861652687191963,
+                  "paper": 0.13470269739627838,
+                  "plastic_bottle": 0.08516066521406174,
+                  "plastic_other": 0.10706153512001038
+                },
+                "candidates": [
+                  {
+                    "item_type": "cardboard_box",
+                    "similarity": 0.13470269739627838
+                  },
+                  {
+                    "item_type": "beverage_carton",
+                    "similarity": 0.11080464720726013
+                  },
+                  {
+                    "item_type": "plastic_bag",
+                    "similarity": 0.10706153512001038
+                  }
+                ]
+              },
+              {
+                "name": "center_crop_85",
+                "category": "paper",
+                "negative_item_type": null,
+                "item_type": "cardboard_box",
+                "item": "Cardboard box",
+                "similarity": 0.13651682436466217,
+                "category_margin": 0.03127089887857437,
+                "subtype_margin": 0.03127089887857437,
+                "qualified": true,
+                "category_similarities": {
+                  "metal": 0.06372234225273132,
+                  "glass": 0.06569837033748627,
+                  "organic": 0.028891682624816895,
+                  "paper": 0.13651682436466217,
+                  "plastic_bottle": 0.07274403423070908,
+                  "plastic_other": 0.1052459254860878
+                },
+                "candidates": [
+                  {
+                    "item_type": "cardboard_box",
+                    "similarity": 0.13651682436466217
+                  },
+                  {
+                    "item_type": "plastic_bag",
+                    "similarity": 0.1052459254860878
+                  },
+                  {
+                    "item_type": "beverage_carton",
+                    "similarity": 0.10382021963596344
+                  }
+                ]
+              }
+            ],
+            "suggested_item": "Cardboard box",
+            "suggested_item_type": "cardboard_box",
+            "suggested_category": "paper",
+            "confidence_similarity": 0.13470269739627838,
+            "confidence_score_type": "sigmoid_image_text_match"
+          },
+          "confidence_type": "image_text_match",
+          "confidence_label": "Model suggestion \u2014 confirm material",
+          "refinement": {
+            "status": "identified",
+            "reason": "category_confirmed",
+            "model": {
+              "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+              "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+              "artifact": "onnx/vision_model_fp16.onnx",
+              "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+              "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+            },
+            "candidates": [
+              {
+                "item_type": "cardboard_box",
+                "similarity": 0.13470269739627838
+              },
+              {
+                "item_type": "beverage_carton",
+                "similarity": 0.11080464720726013
+              },
+              {
+                "item_type": "plastic_bag",
+                "similarity": 0.10706153512001038
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 0.1438830830156803
+      }
+    },
+    {
+      "image": "local/webcam-holdout/693.jpg",
+      "sha256": "c06b3e3e28c099c23f0a5fd887bf7127a92cc4caedb68d979f100b42359ee482",
+      "item_id": "taco-image-204",
+      "split": "test",
+      "true_category": "paper",
+      "true_item_type": "cardboard_box",
+      "baseline": {
+        "output": {
+          "status": "identified",
+          "category": "paper",
+          "item": "Paper or cardboard",
+          "material": "Paper",
+          "confidence": 0.9998213648796082,
+          "reason": null,
+          "candidates": [
+            {
+              "label": "paper",
+              "score": 0.9998213648796082
+            },
+            {
+              "label": "organic",
+              "score": 6.340201070997864e-05
+            },
+            {
+              "label": "can",
+              "score": 6.325380672933534e-05
+            }
+          ],
+          "model": {
+            "id": "sengtha/iany-waste-v1",
+            "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+          }
+        },
+        "elapsed_seconds": 0.014049000106751919
+      },
+      "enhanced": {
+        "output": {
+          "status": "identified",
+          "category": "paper",
+          "item": "Paper or cardboard",
+          "material": "Paper",
+          "confidence": 0.2729660122351757,
+          "reason": null,
+          "candidates": [
+            {
+              "label": "paper",
+              "score": 0.2729660122351757
+            },
+            {
+              "label": "plastic_other",
+              "score": 0.00274764443910594
+            },
+            {
+              "label": "glass",
+              "score": 3.2640046756857005e-05
+            }
+          ],
+          "model": {
+            "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+            "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+            "artifact": "onnx/vision_model_fp16.onnx",
+            "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+            "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+          },
+          "baseline": {
+            "status": "identified",
+            "category": "paper",
+            "item": "Paper or cardboard",
+            "material": "Paper",
+            "confidence": 0.9998213648796082,
+            "reason": null,
+            "candidates": [
+              {
+                "label": "paper",
+                "score": 0.9998213648796082
+              },
+              {
+                "label": "organic",
+                "score": 6.340201070997864e-05
+              },
+              {
+                "label": "can",
+                "score": 6.325380672933534e-05
+              }
+            ],
+            "model": {
+              "id": "sengtha/iany-waste-v1",
+              "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+            }
+          },
+          "item_type": "cardboard_box",
+          "confidence_source": "siglip_image_text_match",
+          "confidence_category": "paper",
+          "decision": {
+            "policy_version": "siglip_two_view_v3_material_scope",
+            "status": "identified",
+            "source": "siglip_two_view",
+            "reason": "category_confirmed",
+            "model": {
+              "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+              "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+              "artifact": "onnx/vision_model_fp16.onnx",
+              "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+              "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+            },
+            "thresholds": {
+              "min_similarity": 0.12,
+              "min_margin": 0.02
+            },
+            "score_type": "cosine_similarity",
+            "views": [
+              {
+                "name": "full_frame",
+                "category": "paper",
+                "negative_item_type": null,
+                "item_type": "cardboard_box",
+                "item": "Cardboard box",
+                "similarity": 0.14016377925872803,
+                "category_margin": 0.04362014681100845,
+                "subtype_margin": 0.04362014681100845,
+                "qualified": true,
+                "category_similarities": {
+                  "metal": 0.05391613021492958,
+                  "glass": 0.05717448890209198,
+                  "organic": 0.0333499014377594,
+                  "paper": 0.14016377925872803,
+                  "plastic_bottle": 0.05452670529484749,
+                  "plastic_other": 0.09654363244771957
+                },
+                "candidates": [
+                  {
+                    "item_type": "cardboard_box",
+                    "similarity": 0.14016377925872803
+                  },
+                  {
+                    "item_type": "plastic_bag",
+                    "similarity": 0.09654363244771957
+                  },
+                  {
+                    "item_type": "cardboard_tube",
+                    "similarity": 0.09356622397899628
+                  }
+                ]
+              },
+              {
+                "name": "center_crop_85",
+                "category": "paper",
+                "negative_item_type": null,
+                "item_type": "cardboard_box",
+                "item": "Cardboard box",
+                "similarity": 0.14819660782814026,
+                "category_margin": 0.04578647017478943,
+                "subtype_margin": 0.044975146651268005,
+                "qualified": true,
+                "category_similarities": {
+                  "metal": 0.06886058300733566,
+                  "glass": 0.0653548389673233,
+                  "organic": 0.056652359664440155,
+                  "paper": 0.14819660782814026,
+                  "plastic_bottle": 0.06473399698734283,
+                  "plastic_other": 0.10241013765335083
+                },
+                "candidates": [
+                  {
+                    "item_type": "cardboard_box",
+                    "similarity": 0.14819660782814026
+                  },
+                  {
+                    "item_type": "cardboard_tube",
+                    "similarity": 0.10322146117687225
+                  },
+                  {
+                    "item_type": "plastic_bag",
+                    "similarity": 0.10241013765335083
+                  }
+                ]
+              }
+            ],
+            "suggested_item": "Cardboard box",
+            "suggested_item_type": "cardboard_box",
+            "suggested_category": "paper",
+            "confidence_similarity": 0.14016377925872803,
+            "confidence_score_type": "sigmoid_image_text_match"
+          },
+          "confidence_type": "image_text_match",
+          "confidence_label": "Model suggestion \u2014 confirm material",
+          "refinement": {
+            "status": "identified",
+            "reason": "category_confirmed",
+            "model": {
+              "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+              "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+              "artifact": "onnx/vision_model_fp16.onnx",
+              "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+              "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+            },
+            "candidates": [
+              {
+                "item_type": "cardboard_box",
+                "similarity": 0.14016377925872803
+              },
+              {
+                "item_type": "plastic_bag",
+                "similarity": 0.09654363244771957
+              },
+              {
+                "item_type": "cardboard_tube",
+                "similarity": 0.09356622397899628
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 0.1441289579961449
+      }
+    },
+    {
+      "image": "local/webcam-holdout/885.jpg",
+      "sha256": "5919989f1243804008f9cd58792b37862a197ae8852979e3db2ec3624be14552",
+      "item_id": "taco-image-291",
+      "split": "test",
+      "true_category": "plastic_bottle",
+      "true_item_type": "plastic_bottle",
+      "baseline": {
+        "output": {
+          "status": "identified",
+          "category": "plastic_other",
+          "item": "Other plastic item",
+          "material": "Plastic",
+          "confidence": 0.8886678814888,
+          "reason": null,
+          "candidates": [
+            {
+              "label": "plastic_other",
+              "score": 0.8886678814888
+            },
+            {
+              "label": "plastic_bottle",
+              "score": 0.048281244933605194
+            },
+            {
+              "label": "paper",
+              "score": 0.03684345632791519
+            }
+          ],
+          "model": {
+            "id": "sengtha/iany-waste-v1",
+            "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+          }
+        },
+        "elapsed_seconds": 0.015787000069394708
+      },
+      "enhanced": {
+        "output": {
+          "status": "identified",
+          "category": "plastic_bottle",
+          "item": "Plastic bottle",
+          "material": "Plastic",
+          "confidence": 0.7266335691723348,
+          "reason": null,
+          "candidates": [
+            {
+              "label": "plastic_bottle",
+              "score": 0.7266335691723348
+            },
+            {
+              "label": "plastic_other",
+              "score": 0.008669980448271043
+            },
+            {
+              "label": "glass",
+              "score": 0.006587036515570195
+            }
+          ],
+          "model": {
+            "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+            "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+            "artifact": "onnx/vision_model_fp16.onnx",
+            "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+            "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+          },
+          "baseline": {
+            "status": "identified",
+            "category": "plastic_other",
+            "item": "Other plastic item",
+            "material": "Plastic",
+            "confidence": 0.8886678814888,
+            "reason": null,
+            "candidates": [
+              {
+                "label": "plastic_other",
+                "score": 0.8886678814888
+              },
+              {
+                "label": "plastic_bottle",
+                "score": 0.048281244933605194
+              },
+              {
+                "label": "paper",
+                "score": 0.03684345632791519
+              }
+            ],
+            "model": {
+              "id": "sengtha/iany-waste-v1",
+              "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+            }
+          },
+          "item_type": "plastic_bottle",
+          "confidence_source": "siglip_image_text_match",
+          "confidence_category": "plastic_bottle",
+          "decision": {
+            "policy_version": "siglip_two_view_v3_material_scope",
+            "status": "identified",
+            "source": "siglip_two_view",
+            "reason": "category_corrected",
+            "model": {
+              "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+              "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+              "artifact": "onnx/vision_model_fp16.onnx",
+              "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+              "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+            },
+            "thresholds": {
+              "min_similarity": 0.12,
+              "min_margin": 0.02
+            },
+            "score_type": "cosine_similarity",
+            "views": [
+              {
+                "name": "full_frame",
+                "category": "plastic_bottle",
+                "negative_item_type": null,
+                "item_type": "plastic_bottle",
+                "item": "Plastic bottle",
+                "similarity": 0.1577489972114563,
+                "category_margin": 0.05095338821411133,
+                "subtype_margin": 0.05095338821411133,
+                "qualified": true,
+                "category_similarities": {
+                  "metal": 0.09062882512807846,
+                  "glass": 0.10433830320835114,
+                  "organic": 0.061393238604068756,
+                  "paper": 0.06410049647092819,
+                  "plastic_bottle": 0.1577489972114563,
+                  "plastic_other": 0.10679560899734497
+                },
+                "candidates": [
+                  {
+                    "item_type": "plastic_bottle",
+                    "similarity": 0.1577489972114563
+                  },
+                  {
+                    "item_type": "plastic_cup",
+                    "similarity": 0.10679560899734497
+                  },
+                  {
+                    "item_type": "glass_bottle",
+                    "similarity": 0.10433830320835114
+                  }
+                ]
+              },
+              {
+                "name": "center_crop_85",
+                "category": "plastic_bottle",
+                "negative_item_type": null,
+                "item_type": "plastic_bottle",
+                "item": "Plastic bottle",
+                "similarity": 0.1575353443622589,
+                "category_margin": 0.04815147817134857,
+                "subtype_margin": 0.04815147817134857,
+                "qualified": true,
+                "category_similarities": {
+                  "metal": 0.09711647033691406,
+                  "glass": 0.10903382301330566,
+                  "organic": 0.06057791784405708,
+                  "paper": 0.06598176062107086,
+                  "plastic_bottle": 0.1575353443622589,
+                  "plastic_other": 0.10938386619091034
+                },
+                "candidates": [
+                  {
+                    "item_type": "plastic_bottle",
+                    "similarity": 0.1575353443622589
+                  },
+                  {
+                    "item_type": "plastic_cup",
+                    "similarity": 0.10938386619091034
+                  },
+                  {
+                    "item_type": "glass_bottle",
+                    "similarity": 0.10903382301330566
+                  }
+                ]
+              }
+            ],
+            "suggested_item": "Plastic bottle",
+            "suggested_item_type": "plastic_bottle",
+            "suggested_category": "plastic_bottle",
+            "confidence_similarity": 0.1575353443622589,
+            "confidence_score_type": "sigmoid_image_text_match"
+          },
+          "confidence_type": "image_text_match",
+          "confidence_label": "Model suggestion \u2014 confirm material",
+          "refinement": {
+            "status": "identified",
+            "reason": "category_corrected",
+            "model": {
+              "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+              "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+              "artifact": "onnx/vision_model_fp16.onnx",
+              "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+              "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+            },
+            "candidates": [
+              {
+                "item_type": "plastic_bottle",
+                "similarity": 0.1577489972114563
+              },
+              {
+                "item_type": "plastic_cup",
+                "similarity": 0.10679560899734497
+              },
+              {
+                "item_type": "glass_bottle",
+                "similarity": 0.10433830320835114
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 0.15638862503692508
+      }
+    },
+    {
+      "image": "local/webcam-holdout/1309.jpg",
+      "sha256": "104dcb488b96d0eba1a71887481aec726e8310c4c0bd01c5f09467e4e5b7fde3",
+      "item_id": "taco-image-369",
+      "split": "test",
+      "true_category": "glass",
+      "true_item_type": "glass_bottle",
+      "baseline": {
+        "output": {
+          "status": "identified",
+          "category": "organic",
+          "item": "Organic material",
+          "material": "Organic",
+          "confidence": 0.9333108067512512,
+          "reason": null,
+          "candidates": [
+            {
+              "label": "organic",
+              "score": 0.9333108067512512
+            },
+            {
+              "label": "paper",
+              "score": 0.04370599240064621
+            },
+            {
+              "label": "plastic_bottle",
+              "score": 0.010416248813271523
+            }
+          ],
+          "model": {
+            "id": "sengtha/iany-waste-v1",
+            "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+          }
+        },
+        "elapsed_seconds": 0.025539333000779152
+      },
+      "enhanced": {
+        "output": {
+          "status": "identified",
+          "category": "glass",
+          "item": "Glass item",
+          "material": "Glass",
+          "confidence": 0.4774276277473808,
+          "reason": null,
+          "candidates": [
+            {
+              "label": "glass",
+              "score": 0.4774276277473808
+            },
+            {
+              "label": "plastic_bottle",
+              "score": 0.02678216477167409
+            },
+            {
+              "label": "organic",
+              "score": 0.00033415982792387946
+            }
+          ],
+          "model": {
+            "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+            "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+            "artifact": "onnx/vision_model_fp16.onnx",
+            "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+            "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+          },
+          "baseline": {
+            "status": "identified",
+            "category": "organic",
+            "item": "Organic material",
+            "material": "Organic",
+            "confidence": 0.9333108067512512,
+            "reason": null,
+            "candidates": [
+              {
+                "label": "organic",
+                "score": 0.9333108067512512
+              },
+              {
+                "label": "paper",
+                "score": 0.04370599240064621
+              },
+              {
+                "label": "plastic_bottle",
+                "score": 0.010416248813271523
+              }
+            ],
+            "model": {
+              "id": "sengtha/iany-waste-v1",
+              "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+            }
+          },
+          "item_type": "glass_bottle",
+          "confidence_source": "siglip_image_text_match",
+          "confidence_category": "glass",
+          "decision": {
+            "policy_version": "siglip_two_view_v3_material_scope",
+            "status": "identified",
+            "source": "siglip_two_view",
+            "reason": "category_corrected",
+            "model": {
+              "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+              "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+              "artifact": "onnx/vision_model_fp16.onnx",
+              "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+              "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+            },
+            "thresholds": {
+              "min_similarity": 0.12,
+              "min_margin": 0.02
+            },
+            "score_type": "cosine_similarity",
+            "views": [
+              {
+                "name": "full_frame",
+                "category": "glass",
+                "negative_item_type": null,
+                "item_type": "glass_bottle",
+                "item": "Glass bottle",
+                "similarity": 0.14805659651756287,
+                "category_margin": 0.031086847186088562,
+                "subtype_margin": 0.030833587050437927,
+                "qualified": true,
+                "category_similarities": {
+                  "metal": 0.08798490464687347,
+                  "glass": 0.14805659651756287,
+                  "organic": 0.08603990077972412,
+                  "paper": 0.06808510422706604,
+                  "plastic_bottle": 0.1169697493314743,
+                  "plastic_other": 0.07270213216543198
+                },
+                "candidates": [
+                  {
+                    "item_type": "glass_bottle",
+                    "similarity": 0.14805659651756287
+                  },
+                  {
+                    "item_type": "other_glass",
+                    "similarity": 0.11722300946712494
+                  },
+                  {
+                    "item_type": "plastic_bottle",
+                    "similarity": 0.1169697493314743
+                  }
+                ]
+              },
+              {
+                "name": "center_crop_85",
+                "category": "glass",
+                "negative_item_type": null,
+                "item_type": "glass_bottle",
+                "item": "Glass bottle",
+                "similarity": 0.1506677269935608,
+                "category_margin": 0.03276833891868591,
+                "subtype_margin": 0.03276833891868591,
+                "qualified": true,
+                "category_similarities": {
+                  "metal": 0.0745827853679657,
+                  "glass": 0.1506677269935608,
+                  "organic": 0.07782243192195892,
+                  "paper": 0.05976185202598572,
+                  "plastic_bottle": 0.11789938807487488,
+                  "plastic_other": 0.06974148005247116
+                },
+                "candidates": [
+                  {
+                    "item_type": "glass_bottle",
+                    "similarity": 0.1506677269935608
+                  },
+                  {
+                    "item_type": "plastic_bottle",
+                    "similarity": 0.11789938807487488
+                  },
+                  {
+                    "item_type": "other_glass",
+                    "similarity": 0.1100190281867981
+                  }
+                ]
+              }
+            ],
+            "suggested_item": "Glass bottle",
+            "suggested_item_type": "glass_bottle",
+            "suggested_category": "glass",
+            "confidence_similarity": 0.14805659651756287,
+            "confidence_score_type": "sigmoid_image_text_match"
+          },
+          "confidence_type": "image_text_match",
+          "confidence_label": "Model suggestion \u2014 confirm material",
+          "refinement": {
+            "status": "identified",
+            "reason": "category_corrected",
+            "model": {
+              "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+              "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+              "artifact": "onnx/vision_model_fp16.onnx",
+              "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+              "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+            },
+            "candidates": [
+              {
+                "item_type": "glass_bottle",
+                "similarity": 0.14805659651756287
+              },
+              {
+                "item_type": "other_glass",
+                "similarity": 0.11722300946712494
+              },
+              {
+                "item_type": "plastic_bottle",
+                "similarity": 0.1169697493314743
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 0.1676040410529822
+      }
+    },
+    {
+      "image": "local/webcam-holdout/1310.jpg",
+      "sha256": "bd79bd6e3df8b72b08e0d170b9dd572d0aa34dad938849ebce5630badbb9380d",
+      "item_id": "taco-image-370",
+      "split": "test",
+      "true_category": "plastic_other",
+      "true_item_type": "plastic_bag",
+      "baseline": {
+        "output": {
+          "status": "uncertain",
+          "category": null,
+          "item": "Unknown item",
+          "material": null,
+          "confidence": 0.5351113080978394,
+          "reason": "low_confidence",
+          "candidates": [
+            {
+              "label": "organic",
+              "score": 0.5351113080978394
+            },
+            {
+              "label": "other",
+              "score": 0.351520836353302
+            },
+            {
+              "label": "plastic_other",
+              "score": 0.03798786178231239
+            }
+          ],
+          "model": {
+            "id": "sengtha/iany-waste-v1",
+            "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+          }
+        },
+        "elapsed_seconds": 0.03852558392100036
+      },
+      "enhanced": {
+        "output": {
+          "status": "identified",
+          "category": "plastic_other",
+          "item": "Other plastic item",
+          "material": "Plastic",
+          "confidence": 0.46320242177730137,
+          "reason": null,
+          "candidates": [
+            {
+              "label": "plastic_other",
+              "score": 0.46320242177730137
+            },
+            {
+              "label": "plastic_bottle",
+              "score": 0.040867520199076045
+            },
+            {
+              "label": "paper",
+              "score": 0.02018318122882861
+            }
+          ],
+          "model": {
+            "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+            "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+            "artifact": "onnx/vision_model_fp16.onnx",
+            "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+            "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+          },
+          "baseline": {
+            "status": "uncertain",
+            "category": null,
+            "item": "Unknown item",
+            "material": null,
+            "confidence": 0.5351113080978394,
+            "reason": "low_confidence",
+            "candidates": [
+              {
+                "label": "organic",
+                "score": 0.5351113080978394
+              },
+              {
+                "label": "other",
+                "score": 0.351520836353302
+              },
+              {
+                "label": "plastic_other",
+                "score": 0.03798786178231239
+              }
+            ],
+            "model": {
+              "id": "sengtha/iany-waste-v1",
+              "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+            }
+          },
+          "item_type": "plastic_bag",
+          "confidence_source": "siglip_image_text_match",
+          "confidence_category": "plastic_other",
+          "decision": {
+            "policy_version": "siglip_two_view_v3_material_scope",
+            "status": "identified",
+            "source": "siglip_two_view",
+            "reason": "category_recovered",
+            "model": {
+              "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+              "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+              "artifact": "onnx/vision_model_fp16.onnx",
+              "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+              "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+            },
+            "thresholds": {
+              "min_similarity": 0.12,
+              "min_margin": 0.02
+            },
+            "score_type": "cosine_similarity",
+            "views": [
+              {
+                "name": "full_frame",
+                "category": "plastic_other",
+                "negative_item_type": null,
+                "item_type": "plastic_bag",
+                "item": "Plastic bag or film",
+                "similarity": 0.14957496523857117,
+                "category_margin": 0.026045873761177063,
+                "subtype_margin": 0.026045873761177063,
+                "qualified": true,
+                "category_similarities": {
+                  "metal": 0.06627669930458069,
+                  "glass": 0.09582610428333282,
+                  "organic": 0.09305870532989502,
+                  "paper": 0.1189354956150055,
+                  "plastic_bottle": 0.1235290914773941,
+                  "plastic_other": 0.14957496523857117
+                },
+                "candidates": [
+                  {
+                    "item_type": "plastic_bag",
+                    "similarity": 0.14957496523857117
+                  },
+                  {
+                    "item_type": "plastic_bottle",
+                    "similarity": 0.1235290914773941
+                  },
+                  {
+                    "item_type": "other_paper",
+                    "similarity": 0.1189354956150055
+                  }
+                ]
+              },
+              {
+                "name": "center_crop_85",
+                "category": "plastic_other",
+                "negative_item_type": null,
+                "item_type": "plastic_bag",
+                "item": "Plastic bag or film",
+                "similarity": 0.14754974842071533,
+                "category_margin": 0.026699796319007874,
+                "subtype_margin": 0.026699796319007874,
+                "qualified": true,
+                "category_similarities": {
+                  "metal": 0.06581547856330872,
+                  "glass": 0.08973866701126099,
+                  "organic": 0.07908183336257935,
+                  "paper": 0.11439899355173111,
+                  "plastic_bottle": 0.12084995210170746,
+                  "plastic_other": 0.14754974842071533
+                },
+                "candidates": [
+                  {
+                    "item_type": "plastic_bag",
+                    "similarity": 0.14754974842071533
+                  },
+                  {
+                    "item_type": "plastic_bottle",
+                    "similarity": 0.12084995210170746
+                  },
+                  {
+                    "item_type": "other_paper",
+                    "similarity": 0.11439899355173111
+                  }
+                ]
+              }
+            ],
+            "suggested_item": "Plastic bag or film",
+            "suggested_item_type": "plastic_bag",
+            "suggested_category": "plastic_other",
+            "confidence_similarity": 0.14754974842071533,
+            "confidence_score_type": "sigmoid_image_text_match"
+          },
+          "confidence_type": "image_text_match",
+          "confidence_label": "Model suggestion \u2014 confirm material",
+          "refinement": {
+            "status": "identified",
+            "reason": "category_recovered",
+            "model": {
+              "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+              "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+              "artifact": "onnx/vision_model_fp16.onnx",
+              "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+              "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+            },
+            "candidates": [
+              {
+                "item_type": "plastic_bag",
+                "similarity": 0.14957496523857117
+              },
+              {
+                "item_type": "plastic_bottle",
+                "similarity": 0.1235290914773941
+              },
+              {
+                "item_type": "other_paper",
+                "similarity": 0.1189354956150055
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 0.20157112507149577
+      }
+    },
+    {
+      "image": "local/webcam-holdout/1332.jpg",
+      "sha256": "0419d10fdb12f926348f6c7732c5968a9bd9f4b4e76e339d518aaec7a72d86c8",
+      "item_id": "taco-image-381",
+      "split": "test",
+      "true_category": "paper",
+      "true_item_type": "paper_sheet",
+      "baseline": {
+        "output": {
+          "status": "uncertain",
+          "category": null,
+          "item": "Unknown item",
+          "material": null,
+          "confidence": 0.6810665726661682,
+          "reason": "low_confidence",
+          "candidates": [
+            {
+              "label": "organic",
+              "score": 0.6810665726661682
+            },
+            {
+              "label": "paper",
+              "score": 0.31310462951660156
+            },
+            {
+              "label": "plastic_other",
+              "score": 0.002774388762190938
+            }
+          ],
+          "model": {
+            "id": "sengtha/iany-waste-v1",
+            "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+          }
+        },
+        "elapsed_seconds": 0.028543542022816837
+      },
+      "enhanced": {
+        "output": {
+          "status": "uncertain",
+          "category": null,
+          "item": "Unknown item",
+          "material": null,
+          "confidence": 0.6810665726661682,
+          "reason": "low_confidence",
+          "candidates": [
+            {
+              "label": "organic",
+              "score": 0.6810665726661682
+            },
+            {
+              "label": "paper",
+              "score": 0.31310462951660156
+            },
+            {
+              "label": "plastic_other",
+              "score": 0.002774388762190938
+            }
+          ],
+          "model": {
+            "id": "sengtha/iany-waste-v1",
+            "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+          },
+          "baseline": {
+            "status": "uncertain",
+            "category": null,
+            "item": "Unknown item",
+            "material": null,
+            "confidence": 0.6810665726661682,
+            "reason": "low_confidence",
+            "candidates": [
+              {
+                "label": "organic",
+                "score": 0.6810665726661682
+              },
+              {
+                "label": "paper",
+                "score": 0.31310462951660156
+              },
+              {
+                "label": "plastic_other",
+                "score": 0.002774388762190938
+              }
+            ],
+            "model": {
+              "id": "sengtha/iany-waste-v1",
+              "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+            }
+          },
+          "item_type": null,
+          "confidence_source": "baseline_top_class",
+          "confidence_category": "organic",
+          "decision": {
+            "policy_version": "siglip_two_view_v3_material_scope",
+            "status": "fallback",
+            "source": "baseline",
+            "reason": "insufficient_evidence",
+            "model": {
+              "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+              "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+              "artifact": "onnx/vision_model_fp16.onnx",
+              "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+              "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+            },
+            "thresholds": {
+              "min_similarity": 0.12,
+              "min_margin": 0.02
+            },
+            "score_type": "cosine_similarity",
+            "views": [
+              {
+                "name": "full_frame",
+                "category": "plastic_other",
+                "negative_item_type": null,
+                "item_type": "plastic_bag",
+                "item": "Plastic bag or film",
+                "similarity": 0.1369694471359253,
+                "category_margin": 0.017743155360221863,
+                "subtype_margin": 0.017743155360221863,
+                "qualified": false,
+                "category_similarities": {
+                  "metal": 0.07727433741092682,
+                  "glass": 0.10933306068181992,
+                  "organic": 0.09747682511806488,
+                  "paper": 0.11922629177570343,
+                  "plastic_bottle": 0.11581724882125854,
+                  "plastic_other": 0.1369694471359253
+                },
+                "candidates": [
+                  {
+                    "item_type": "plastic_bag",
+                    "similarity": 0.1369694471359253
+                  },
+                  {
+                    "item_type": "paper_sheet",
+                    "similarity": 0.11922629177570343
+                  },
+                  {
+                    "item_type": "newspaper",
+                    "similarity": 0.11685787886381149
+                  }
+                ]
+              },
+              {
+                "name": "center_crop_85",
+                "category": "plastic_other",
+                "negative_item_type": null,
+                "item_type": "plastic_bag",
+                "item": "Plastic bag or film",
+                "similarity": 0.1341097354888916,
+                "category_margin": 0.00441838800907135,
+                "subtype_margin": 0.00441838800907135,
+                "qualified": false,
+                "category_similarities": {
+                  "metal": 0.07826592028141022,
+                  "glass": 0.09992490708827972,
+                  "organic": 0.10462400317192078,
+                  "paper": 0.12969134747982025,
+                  "plastic_bottle": 0.10094068199396133,
+                  "plastic_other": 0.1341097354888916
+                },
+                "candidates": [
+                  {
+                    "item_type": "plastic_bag",
+                    "similarity": 0.1341097354888916
+                  },
+                  {
+                    "item_type": "paper_sheet",
+                    "similarity": 0.12969134747982025
+                  },
+                  {
+                    "item_type": "newspaper",
+                    "similarity": 0.11822422593832016
+                  }
+                ]
+              }
+            ],
+            "suggested_item": "Plastic bag or film",
+            "suggested_item_type": "plastic_bag",
+            "suggested_category": "plastic_other"
+          },
+          "refinement": {
+            "status": "uncertain",
+            "reason": "insufficient_evidence",
+            "model": {
+              "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+              "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+              "artifact": "onnx/vision_model_fp16.onnx",
+              "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+              "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+            },
+            "candidates": [
+              {
+                "item_type": "plastic_bag",
+                "similarity": 0.1369694471359253
+              },
+              {
+                "item_type": "paper_sheet",
+                "similarity": 0.11922629177570343
+              },
+              {
+                "item_type": "newspaper",
+                "similarity": 0.11685787886381149
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 0.1784949169959873
+      }
+    },
+    {
+      "image": "local/webcam-holdout/1396.jpg",
+      "sha256": "4100f57b523e27edff233a4e6fd600806c57881ce83025db9346b64be86dabda",
+      "item_id": "taco-image-392",
+      "split": "test",
+      "true_category": "plastic_other",
+      "true_item_type": "plastic_cup",
+      "baseline": {
+        "output": {
+          "status": "uncertain",
+          "category": null,
+          "item": "Unknown item",
+          "material": null,
+          "confidence": 0.32130706310272217,
+          "reason": "low_confidence",
+          "candidates": [
+            {
+              "label": "glass",
+              "score": 0.32130706310272217
+            },
+            {
+              "label": "can",
+              "score": 0.28527185320854187
+            },
+            {
+              "label": "plastic_other",
+              "score": 0.26757192611694336
+            }
+          ],
+          "model": {
+            "id": "sengtha/iany-waste-v1",
+            "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+          }
+        },
+        "elapsed_seconds": 0.02661712490953505
+      },
+      "enhanced": {
+        "output": {
+          "status": "identified",
+          "category": "plastic_other",
+          "item": "Other plastic item",
+          "material": "Plastic",
+          "confidence": 0.7655679300631241,
+          "reason": null,
+          "candidates": [
+            {
+              "label": "plastic_other",
+              "score": 0.7655679300631241
+            },
+            {
+              "label": "glass",
+              "score": 0.012431161511326626
+            },
+            {
+              "label": "plastic_bottle",
+              "score": 0.010245835734056075
+            }
+          ],
+          "model": {
+            "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+            "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+            "artifact": "onnx/vision_model_fp16.onnx",
+            "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+            "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+          },
+          "baseline": {
+            "status": "uncertain",
+            "category": null,
+            "item": "Unknown item",
+            "material": null,
+            "confidence": 0.32130706310272217,
+            "reason": "low_confidence",
+            "candidates": [
+              {
+                "label": "glass",
+                "score": 0.32130706310272217
+              },
+              {
+                "label": "can",
+                "score": 0.28527185320854187
+              },
+              {
+                "label": "plastic_other",
+                "score": 0.26757192611694336
+              }
+            ],
+            "model": {
+              "id": "sengtha/iany-waste-v1",
+              "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+            }
+          },
+          "item_type": "plastic_cup",
+          "confidence_source": "siglip_image_text_match",
+          "confidence_category": "plastic_other",
+          "decision": {
+            "policy_version": "siglip_two_view_v3_material_scope",
+            "status": "identified",
+            "source": "siglip_two_view",
+            "reason": "category_recovered",
+            "model": {
+              "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+              "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+              "artifact": "onnx/vision_model_fp16.onnx",
+              "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+              "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+            },
+            "thresholds": {
+              "min_similarity": 0.12,
+              "min_margin": 0.02
+            },
+            "score_type": "cosine_similarity",
+            "views": [
+              {
+                "name": "full_frame",
+                "category": "plastic_other",
+                "negative_item_type": null,
+                "item_type": "plastic_cup",
+                "item": "Plastic cup",
+                "similarity": 0.16002029180526733,
+                "category_margin": 0.04196543246507645,
+                "subtype_margin": 0.04196543246507645,
+                "qualified": true,
+                "category_similarities": {
+                  "metal": 0.11805485934019089,
+                  "glass": 0.11002756655216217,
+                  "organic": 0.06862200796604156,
+                  "paper": 0.09688985347747803,
+                  "plastic_bottle": 0.11513262987136841,
+                  "plastic_other": 0.16002029180526733
+                },
+                "candidates": [
+                  {
+                    "item_type": "plastic_cup",
+                    "similarity": 0.16002029180526733
+                  },
+                  {
+                    "item_type": "beverage_can",
+                    "similarity": 0.11805485934019089
+                  },
+                  {
+                    "item_type": "plastic_bottle",
+                    "similarity": 0.11513262987136841
+                  }
+                ]
+              },
+              {
+                "name": "center_crop_85",
+                "category": "plastic_other",
+                "negative_item_type": null,
+                "item_type": "plastic_cup",
+                "item": "Plastic cup",
+                "similarity": 0.1593623161315918,
+                "category_margin": 0.04739369451999664,
+                "subtype_margin": 0.04739369451999664,
+                "qualified": true,
+                "category_similarities": {
+                  "metal": 0.10569817572832108,
+                  "glass": 0.11196862161159515,
+                  "organic": 0.07001399993896484,
+                  "paper": 0.09557127952575684,
+                  "plastic_bottle": 0.10829199105501175,
+                  "plastic_other": 0.1593623161315918
+                },
+                "candidates": [
+                  {
+                    "item_type": "plastic_cup",
+                    "similarity": 0.1593623161315918
+                  },
+                  {
+                    "item_type": "other_glass",
+                    "similarity": 0.11196862161159515
+                  },
+                  {
+                    "item_type": "plastic_bottle",
+                    "similarity": 0.10829199105501175
+                  }
+                ]
+              }
+            ],
+            "suggested_item": "Plastic cup",
+            "suggested_item_type": "plastic_cup",
+            "suggested_category": "plastic_other",
+            "confidence_similarity": 0.1593623161315918,
+            "confidence_score_type": "sigmoid_image_text_match"
+          },
+          "confidence_type": "image_text_match",
+          "confidence_label": "Model suggestion \u2014 confirm material",
+          "refinement": {
+            "status": "identified",
+            "reason": "category_recovered",
+            "model": {
+              "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+              "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+              "artifact": "onnx/vision_model_fp16.onnx",
+              "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+              "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+            },
+            "candidates": [
+              {
+                "item_type": "plastic_cup",
+                "similarity": 0.16002029180526733
+              },
+              {
+                "item_type": "beverage_can",
+                "similarity": 0.11805485934019089
+              },
+              {
+                "item_type": "plastic_bottle",
+                "similarity": 0.11513262987136841
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 0.17133474990259856
+      }
+    },
+    {
+      "image": "local/webcam-holdout/1424.jpg",
+      "sha256": "6b19f136cc228c41317ec789d31963d036174bf710b5a9b99808ffc933ec3289",
+      "item_id": "taco-image-399",
+      "split": "test",
+      "true_category": "paper",
+      "true_item_type": "paper_sheet",
+      "baseline": {
+        "output": {
+          "status": "identified",
+          "category": "paper",
+          "item": "Paper or cardboard",
+          "material": "Paper",
+          "confidence": 0.9674985408782959,
+          "reason": null,
+          "candidates": [
+            {
+              "label": "paper",
+              "score": 0.9674985408782959
+            },
+            {
+              "label": "organic",
+              "score": 0.030187280848622322
+            },
+            {
+              "label": "plastic_other",
+              "score": 0.00145900493953377
+            }
+          ],
+          "model": {
+            "id": "sengtha/iany-waste-v1",
+            "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+          }
+        },
+        "elapsed_seconds": 0.04205058398656547
+      },
+      "enhanced": {
+        "output": {
+          "status": "identified",
+          "category": "paper",
+          "item": "Paper or cardboard",
+          "material": "Paper",
+          "confidence": 0.16126449489973824,
+          "reason": null,
+          "candidates": [
+            {
+              "label": "paper",
+              "score": 0.16126449489973824
+            },
+            {
+              "label": "plastic_other",
+              "score": 0.01019970617201498
+            },
+            {
+              "label": "glass",
+              "score": 0.00139948176421757
+            }
+          ],
+          "model": {
+            "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+            "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+            "artifact": "onnx/vision_model_fp16.onnx",
+            "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+            "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+          },
+          "baseline": {
+            "status": "identified",
+            "category": "paper",
+            "item": "Paper or cardboard",
+            "material": "Paper",
+            "confidence": 0.9674985408782959,
+            "reason": null,
+            "candidates": [
+              {
+                "label": "paper",
+                "score": 0.9674985408782959
+              },
+              {
+                "label": "organic",
+                "score": 0.030187280848622322
+              },
+              {
+                "label": "plastic_other",
+                "score": 0.00145900493953377
+              }
+            ],
+            "model": {
+              "id": "sengtha/iany-waste-v1",
+              "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+            }
+          },
+          "item_type": "paper_sheet",
+          "confidence_source": "siglip_image_text_match",
+          "confidence_category": "paper",
+          "decision": {
+            "policy_version": "siglip_two_view_v3_material_scope",
+            "status": "identified",
+            "source": "siglip_two_view",
+            "reason": "category_confirmed",
+            "model": {
+              "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+              "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+              "artifact": "onnx/vision_model_fp16.onnx",
+              "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+              "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+            },
+            "thresholds": {
+              "min_similarity": 0.12,
+              "min_margin": 0.02
+            },
+            "score_type": "cosine_similarity",
+            "views": [
+              {
+                "name": "full_frame",
+                "category": "paper",
+                "negative_item_type": null,
+                "item_type": "paper_sheet",
+                "item": "Paper sheet",
+                "similarity": 0.1342240422964096,
+                "category_margin": 0.02540355920791626,
+                "subtype_margin": 0.020217418670654297,
+                "qualified": true,
+                "category_similarities": {
+                  "metal": 0.06722153723239899,
+                  "glass": 0.09895700961351395,
+                  "organic": 0.09776420891284943,
+                  "paper": 0.1342240422964096,
+                  "plastic_bottle": 0.09027865529060364,
+                  "plastic_other": 0.10882048308849335
+                },
+                "candidates": [
+                  {
+                    "item_type": "paper_sheet",
+                    "similarity": 0.1342240422964096
+                  },
+                  {
+                    "item_type": "other_paper",
+                    "similarity": 0.11400662362575531
+                  },
+                  {
+                    "item_type": "newspaper",
+                    "similarity": 0.11124227195978165
+                  }
+                ]
+              },
+              {
+                "name": "center_crop_85",
+                "category": "paper",
+                "negative_item_type": null,
+                "item_type": "paper_sheet",
+                "item": "Paper sheet",
+                "similarity": 0.13745827972888947,
+                "category_margin": 0.02920675277709961,
+                "subtype_margin": 0.024786174297332764,
+                "qualified": true,
+                "category_similarities": {
+                  "metal": 0.06673038005828857,
+                  "glass": 0.09054381400346756,
+                  "organic": 0.08827635645866394,
+                  "paper": 0.13745827972888947,
+                  "plastic_bottle": 0.08094584941864014,
+                  "plastic_other": 0.10825152695178986
+                },
+                "candidates": [
+                  {
+                    "item_type": "paper_sheet",
+                    "similarity": 0.13745827972888947
+                  },
+                  {
+                    "item_type": "other_paper",
+                    "similarity": 0.1126721054315567
+                  },
+                  {
+                    "item_type": "newspaper",
+                    "similarity": 0.11261874437332153
+                  }
+                ]
+              }
+            ],
+            "suggested_item": "Paper sheet",
+            "suggested_item_type": "paper_sheet",
+            "suggested_category": "paper",
+            "confidence_similarity": 0.1342240422964096,
+            "confidence_score_type": "sigmoid_image_text_match"
+          },
+          "confidence_type": "image_text_match",
+          "confidence_label": "Model suggestion \u2014 confirm material",
+          "refinement": {
+            "status": "identified",
+            "reason": "category_confirmed",
+            "model": {
+              "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+              "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+              "artifact": "onnx/vision_model_fp16.onnx",
+              "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+              "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+            },
+            "candidates": [
+              {
+                "item_type": "paper_sheet",
+                "similarity": 0.1342240422964096
+              },
+              {
+                "item_type": "other_paper",
+                "similarity": 0.11400662362575531
+              },
+              {
+                "item_type": "newspaper",
+                "similarity": 0.11124227195978165
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 0.2090940000489354
+      }
+    },
+    {
+      "image": "local/webcam-holdout/1433.jpg",
+      "sha256": "90eb9836531ec8bd65bb7fa422c37bf6cdca4e65fd6931ade0de4e743e84276d",
+      "item_id": "taco-image-405",
+      "split": "test",
+      "true_category": "plastic_other",
+      "true_item_type": "plastic_cup",
+      "baseline": {
+        "output": {
+          "status": "identified",
+          "category": "organic",
+          "item": "Organic material",
+          "material": "Organic",
+          "confidence": 0.7547425627708435,
+          "reason": null,
+          "candidates": [
+            {
+              "label": "organic",
+              "score": 0.7547425627708435
+            },
+            {
+              "label": "paper",
+              "score": 0.2300855964422226
+            },
+            {
+              "label": "plastic_other",
+              "score": 0.008729037828743458
+            }
+          ],
+          "model": {
+            "id": "sengtha/iany-waste-v1",
+            "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+          }
+        },
+        "elapsed_seconds": 0.016545750084333122
+      },
+      "enhanced": {
+        "output": {
+          "status": "uncertain",
+          "category": null,
+          "item": "Unknown item",
+          "material": null,
+          "confidence": 0.7547425627708435,
+          "reason": "model_disagreement",
+          "candidates": [
+            {
+              "label": "organic",
+              "score": 0.7547425627708435
+            },
+            {
+              "label": "paper",
+              "score": 0.2300855964422226
+            },
+            {
+              "label": "plastic_other",
+              "score": 0.008729037828743458
+            }
+          ],
+          "model": {
+            "id": "sengtha/iany-waste-v1",
+            "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+          },
+          "baseline": {
+            "status": "identified",
+            "category": "organic",
+            "item": "Organic material",
+            "material": "Organic",
+            "confidence": 0.7547425627708435,
+            "reason": null,
+            "candidates": [
+              {
+                "label": "organic",
+                "score": 0.7547425627708435
+              },
+              {
+                "label": "paper",
+                "score": 0.2300855964422226
+              },
+              {
+                "label": "plastic_other",
+                "score": 0.008729037828743458
+              }
+            ],
+            "model": {
+              "id": "sengtha/iany-waste-v1",
+              "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+            }
+          },
+          "item_type": null,
+          "confidence_source": "baseline_top_class",
+          "confidence_category": "organic",
+          "decision": {
+            "policy_version": "siglip_two_view_v3_material_scope",
+            "status": "uncertain",
+            "source": "siglip_two_view",
+            "reason": "model_disagreement",
+            "model": {
+              "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+              "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+              "artifact": "onnx/vision_model_fp16.onnx",
+              "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+              "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+            },
+            "thresholds": {
+              "min_similarity": 0.12,
+              "min_margin": 0.02
+            },
+            "score_type": "cosine_similarity",
+            "views": [
+              {
+                "name": "full_frame",
+                "category": "plastic_other",
+                "negative_item_type": null,
+                "item_type": "plastic_cup",
+                "item": "Plastic cup",
+                "similarity": 0.15669049322605133,
+                "category_margin": 0.030590876936912537,
+                "subtype_margin": 0.030590876936912537,
+                "qualified": true,
+                "category_similarities": {
+                  "metal": 0.11655019968748093,
+                  "glass": 0.1260996162891388,
+                  "organic": 0.08040481805801392,
+                  "paper": 0.10583072900772095,
+                  "plastic_bottle": 0.1193014606833458,
+                  "plastic_other": 0.15669049322605133
+                },
+                "candidates": [
+                  {
+                    "item_type": "plastic_cup",
+                    "similarity": 0.15669049322605133
+                  },
+                  {
+                    "item_type": "other_glass",
+                    "similarity": 0.1260996162891388
+                  },
+                  {
+                    "item_type": "plastic_bottle",
+                    "similarity": 0.1193014606833458
+                  }
+                ]
+              },
+              {
+                "name": "center_crop_85",
+                "category": "plastic_other",
+                "negative_item_type": null,
+                "item_type": "plastic_cup",
+                "item": "Plastic cup",
+                "similarity": 0.1399865597486496,
+                "category_margin": 0.017793618142604828,
+                "subtype_margin": 0.017793618142604828,
+                "qualified": false,
+                "category_similarities": {
+                  "metal": 0.12219294160604477,
+                  "glass": 0.11804315447807312,
+                  "organic": 0.08225876837968826,
+                  "paper": 0.105645090341568,
+                  "plastic_bottle": 0.10935918986797333,
+                  "plastic_other": 0.1399865597486496
+                },
+                "candidates": [
+                  {
+                    "item_type": "plastic_cup",
+                    "similarity": 0.1399865597486496
+                  },
+                  {
+                    "item_type": "beverage_can",
+                    "similarity": 0.12219294160604477
+                  },
+                  {
+                    "item_type": "other_glass",
+                    "similarity": 0.11804315447807312
+                  }
+                ]
+              }
+            ],
+            "suggested_item": "Plastic cup",
+            "suggested_item_type": "plastic_cup",
+            "suggested_category": "plastic_other"
+          },
+          "refinement": {
+            "status": "uncertain",
+            "reason": "model_disagreement",
+            "model": {
+              "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+              "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+              "artifact": "onnx/vision_model_fp16.onnx",
+              "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+              "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+            },
+            "candidates": [
+              {
+                "item_type": "plastic_cup",
+                "similarity": 0.15669049322605133
+              },
+              {
+                "item_type": "other_glass",
+                "similarity": 0.1260996162891388
+              },
+              {
+                "item_type": "plastic_bottle",
+                "similarity": 0.1193014606833458
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 0.15060079202521592
+      }
+    },
+    {
+      "image": "local/webcam-holdout/1444.jpg",
+      "sha256": "35746149aa4d0eb039aee61f85fd4e3a6aabf0c584ba6f08f264d3057bd2f8ae",
+      "item_id": "taco-image-409",
+      "split": "test",
+      "true_category": "plastic_other",
+      "true_item_type": "plastic_cup",
+      "baseline": {
+        "output": {
+          "status": "identified",
+          "category": "organic",
+          "item": "Organic material",
+          "material": "Organic",
+          "confidence": 0.8356567025184631,
+          "reason": null,
+          "candidates": [
+            {
+              "label": "organic",
+              "score": 0.8356567025184631
+            },
+            {
+              "label": "plastic_other",
+              "score": 0.159408837556839
+            },
+            {
+              "label": "paper",
+              "score": 0.0020806952379643917
+            }
+          ],
+          "model": {
+            "id": "sengtha/iany-waste-v1",
+            "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+          }
+        },
+        "elapsed_seconds": 0.04733533400576562
+      },
+      "enhanced": {
+        "output": {
+          "status": "uncertain",
+          "category": null,
+          "item": "Unknown item",
+          "material": null,
+          "confidence": 0.8356567025184631,
+          "reason": "model_disagreement",
+          "candidates": [
+            {
+              "label": "organic",
+              "score": 0.8356567025184631
+            },
+            {
+              "label": "plastic_other",
+              "score": 0.159408837556839
+            },
+            {
+              "label": "paper",
+              "score": 0.0020806952379643917
+            }
+          ],
+          "model": {
+            "id": "sengtha/iany-waste-v1",
+            "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+          },
+          "baseline": {
+            "status": "identified",
+            "category": "organic",
+            "item": "Organic material",
+            "material": "Organic",
+            "confidence": 0.8356567025184631,
+            "reason": null,
+            "candidates": [
+              {
+                "label": "organic",
+                "score": 0.8356567025184631
+              },
+              {
+                "label": "plastic_other",
+                "score": 0.159408837556839
+              },
+              {
+                "label": "paper",
+                "score": 0.0020806952379643917
+              }
+            ],
+            "model": {
+              "id": "sengtha/iany-waste-v1",
+              "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+            }
+          },
+          "item_type": null,
+          "confidence_source": "baseline_top_class",
+          "confidence_category": "organic",
+          "decision": {
+            "policy_version": "siglip_two_view_v3_material_scope",
+            "status": "uncertain",
+            "source": "siglip_two_view",
+            "reason": "model_disagreement",
+            "model": {
+              "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+              "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+              "artifact": "onnx/vision_model_fp16.onnx",
+              "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+              "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+            },
+            "thresholds": {
+              "min_similarity": 0.12,
+              "min_margin": 0.02
+            },
+            "score_type": "cosine_similarity",
+            "views": [
+              {
+                "name": "full_frame",
+                "category": "plastic_bottle",
+                "negative_item_type": null,
+                "item_type": "plastic_bottle",
+                "item": "Plastic bottle",
+                "similarity": 0.1479923129081726,
+                "category_margin": 0.011343538761138916,
+                "subtype_margin": 0.011343538761138916,
+                "qualified": false,
+                "category_similarities": {
+                  "metal": 0.10846681892871857,
+                  "glass": 0.12363697588443756,
+                  "organic": 0.0800560861825943,
+                  "paper": 0.09745731949806213,
+                  "plastic_bottle": 0.1479923129081726,
+                  "plastic_other": 0.1366487741470337
+                },
+                "candidates": [
+                  {
+                    "item_type": "plastic_bottle",
+                    "similarity": 0.1479923129081726
+                  },
+                  {
+                    "item_type": "plastic_cup",
+                    "similarity": 0.1366487741470337
+                  },
+                  {
+                    "item_type": "other_glass",
+                    "similarity": 0.12363697588443756
+                  }
+                ]
+              },
+              {
+                "name": "center_crop_85",
+                "category": "plastic_bottle",
+                "negative_item_type": null,
+                "item_type": "plastic_bottle",
+                "item": "Plastic bottle",
+                "similarity": 0.13568460941314697,
+                "category_margin": 0.006483674049377441,
+                "subtype_margin": 0.006483674049377441,
+                "qualified": false,
+                "category_similarities": {
+                  "metal": 0.0800400897860527,
+                  "glass": 0.10412280261516571,
+                  "organic": 0.0737830102443695,
+                  "paper": 0.09745410829782486,
+                  "plastic_bottle": 0.13568460941314697,
+                  "plastic_other": 0.12920093536376953
+                },
+                "candidates": [
+                  {
+                    "item_type": "plastic_bottle",
+                    "similarity": 0.13568460941314697
+                  },
+                  {
+                    "item_type": "plastic_cup",
+                    "similarity": 0.12920093536376953
+                  },
+                  {
+                    "item_type": "plastic_bag",
+                    "similarity": 0.12395068258047104
+                  }
+                ]
+              }
+            ],
+            "suggested_item": "Plastic bottle",
+            "suggested_item_type": "plastic_bottle",
+            "suggested_category": "plastic_bottle"
+          },
+          "refinement": {
+            "status": "uncertain",
+            "reason": "model_disagreement",
+            "model": {
+              "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+              "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+              "artifact": "onnx/vision_model_fp16.onnx",
+              "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+              "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+            },
+            "candidates": [
+              {
+                "item_type": "plastic_bottle",
+                "similarity": 0.1479923129081726
+              },
+              {
+                "item_type": "plastic_cup",
+                "similarity": 0.1366487741470337
+              },
+              {
+                "item_type": "other_glass",
+                "similarity": 0.12363697588443756
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 0.20993983407970518
+      }
+    },
+    {
+      "image": "local/webcam-holdout/1479.jpg",
+      "sha256": "5ce91efb46660425436a281748826fb85fb6e32a721a19710392bbbe4a6424ff",
+      "item_id": "taco-image-417",
+      "split": "test",
+      "true_category": null,
+      "true_item_type": null,
+      "baseline": {
+        "output": {
+          "status": "uncertain",
+          "category": null,
+          "item": "Unknown item",
+          "material": null,
+          "confidence": 0.5774861574172974,
+          "reason": "low_confidence",
+          "candidates": [
+            {
+              "label": "paper",
+              "score": 0.5774861574172974
+            },
+            {
+              "label": "organic",
+              "score": 0.3247198760509491
+            },
+            {
+              "label": "plastic_other",
+              "score": 0.08056428283452988
+            }
+          ],
+          "model": {
+            "id": "sengtha/iany-waste-v1",
+            "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+          }
+        },
+        "elapsed_seconds": 0.020722415996715426
+      },
+      "enhanced": {
+        "output": {
+          "status": "uncertain",
+          "category": null,
+          "item": "Unknown item",
+          "material": null,
+          "confidence": 0.5774861574172974,
+          "reason": "unsupported_item",
+          "candidates": [
+            {
+              "label": "paper",
+              "score": 0.5774861574172974
+            },
+            {
+              "label": "organic",
+              "score": 0.3247198760509491
+            },
+            {
+              "label": "plastic_other",
+              "score": 0.08056428283452988
+            }
+          ],
+          "model": {
+            "id": "sengtha/iany-waste-v1",
+            "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+          },
+          "baseline": {
+            "status": "uncertain",
+            "category": null,
+            "item": "Unknown item",
+            "material": null,
+            "confidence": 0.5774861574172974,
+            "reason": "low_confidence",
+            "candidates": [
+              {
+                "label": "paper",
+                "score": 0.5774861574172974
+              },
+              {
+                "label": "organic",
+                "score": 0.3247198760509491
+              },
+              {
+                "label": "plastic_other",
+                "score": 0.08056428283452988
+              }
+            ],
+            "model": {
+              "id": "sengtha/iany-waste-v1",
+              "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+            }
+          },
+          "item_type": null,
+          "confidence_source": "baseline_top_class",
+          "confidence_category": "paper",
+          "decision": {
+            "policy_version": "siglip_two_view_v3_material_scope",
+            "status": "uncertain",
+            "source": "siglip_two_view",
+            "reason": "unsupported_item",
+            "model": {
+              "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+              "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+              "artifact": "onnx/vision_model_fp16.onnx",
+              "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+              "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+            },
+            "thresholds": {
+              "min_similarity": 0.12,
+              "min_margin": 0.02
+            },
+            "score_type": "cosine_similarity",
+            "views": [
+              {
+                "name": "full_frame",
+                "category": null,
+                "negative_item_type": "beverage_carton",
+                "item_type": "beverage_carton",
+                "item": "Beverage carton",
+                "similarity": 0.1546992063522339,
+                "category_margin": 0.05720116198062897,
+                "subtype_margin": 0.05720116198062897,
+                "qualified": true,
+                "category_similarities": {
+                  "metal": 0.08496642112731934,
+                  "glass": 0.08114928752183914,
+                  "organic": 0.05130936950445175,
+                  "paper": 0.09039843827486038,
+                  "plastic_bottle": 0.09749804437160492,
+                  "plastic_other": 0.09265755116939545
+                },
+                "candidates": [
+                  {
+                    "item_type": "beverage_carton",
+                    "similarity": 0.1546992063522339
+                  },
+                  {
+                    "item_type": "plastic_bottle",
+                    "similarity": 0.09749804437160492
+                  },
+                  {
+                    "item_type": "plastic_bag",
+                    "similarity": 0.09265755116939545
+                  }
+                ]
+              },
+              {
+                "name": "center_crop_85",
+                "category": null,
+                "negative_item_type": "beverage_carton",
+                "item_type": "beverage_carton",
+                "item": "Beverage carton",
+                "similarity": 0.13927365839481354,
+                "category_margin": 0.04231436550617218,
+                "subtype_margin": 0.04231436550617218,
+                "qualified": true,
+                "category_similarities": {
+                  "metal": 0.08609636127948761,
+                  "glass": 0.0626506358385086,
+                  "organic": 0.0376058965921402,
+                  "paper": 0.08388707041740417,
+                  "plastic_bottle": 0.0918763130903244,
+                  "plastic_other": 0.09695929288864136
+                },
+                "candidates": [
+                  {
+                    "item_type": "beverage_carton",
+                    "similarity": 0.13927365839481354
+                  },
+                  {
+                    "item_type": "plastic_bag",
+                    "similarity": 0.09695929288864136
+                  },
+                  {
+                    "item_type": "plastic_bottle",
+                    "similarity": 0.0918763130903244
+                  }
+                ]
+              }
+            ],
+            "suggested_item": "Beverage carton",
+            "suggested_item_type": "beverage_carton",
+            "suggested_category": null
+          },
+          "refinement": {
+            "status": "uncertain",
+            "reason": "unsupported_item",
+            "model": {
+              "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+              "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+              "artifact": "onnx/vision_model_fp16.onnx",
+              "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+              "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+            },
+            "candidates": [
+              {
+                "item_type": "beverage_carton",
+                "similarity": 0.1546992063522339
+              },
+              {
+                "item_type": "plastic_bottle",
+                "similarity": 0.09749804437160492
+              },
+              {
+                "item_type": "plastic_bag",
+                "similarity": 0.09265755116939545
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 0.1583007910521701
+      }
+    },
+    {
+      "image": "local/webcam-holdout/1486.jpg",
+      "sha256": "3375d8f68c9cf57dff826eccadef8d0ec2d4aa3f73ff178ccaf6c77e851e91b1",
+      "item_id": "taco-image-420",
+      "split": "test",
+      "true_category": null,
+      "true_item_type": null,
+      "baseline": {
+        "output": {
+          "status": "identified",
+          "category": "plastic_other",
+          "item": "Other plastic item",
+          "material": "Plastic",
+          "confidence": 0.9293844103813171,
+          "reason": null,
+          "candidates": [
+            {
+              "label": "plastic_other",
+              "score": 0.9293844103813171
+            },
+            {
+              "label": "plastic_bottle",
+              "score": 0.050616804510354996
+            },
+            {
+              "label": "other",
+              "score": 0.010062639601528645
+            }
+          ],
+          "model": {
+            "id": "sengtha/iany-waste-v1",
+            "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+          }
+        },
+        "elapsed_seconds": 0.016392291989177465
+      },
+      "enhanced": {
+        "output": {
+          "status": "uncertain",
+          "category": null,
+          "item": "Unknown item",
+          "material": null,
+          "confidence": 0.9293844103813171,
+          "reason": "model_disagreement",
+          "candidates": [
+            {
+              "label": "plastic_other",
+              "score": 0.9293844103813171
+            },
+            {
+              "label": "plastic_bottle",
+              "score": 0.050616804510354996
+            },
+            {
+              "label": "other",
+              "score": 0.010062639601528645
+            }
+          ],
+          "model": {
+            "id": "sengtha/iany-waste-v1",
+            "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+          },
+          "baseline": {
+            "status": "identified",
+            "category": "plastic_other",
+            "item": "Other plastic item",
+            "material": "Plastic",
+            "confidence": 0.9293844103813171,
+            "reason": null,
+            "candidates": [
+              {
+                "label": "plastic_other",
+                "score": 0.9293844103813171
+              },
+              {
+                "label": "plastic_bottle",
+                "score": 0.050616804510354996
+              },
+              {
+                "label": "other",
+                "score": 0.010062639601528645
+              }
+            ],
+            "model": {
+              "id": "sengtha/iany-waste-v1",
+              "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+            }
+          },
+          "item_type": null,
+          "confidence_source": "baseline_top_class",
+          "confidence_category": "plastic_other",
+          "decision": {
+            "policy_version": "siglip_two_view_v3_material_scope",
+            "status": "uncertain",
+            "source": "siglip_two_view",
+            "reason": "model_disagreement",
+            "model": {
+              "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+              "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+              "artifact": "onnx/vision_model_fp16.onnx",
+              "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+              "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+            },
+            "thresholds": {
+              "min_similarity": 0.12,
+              "min_margin": 0.02
+            },
+            "score_type": "cosine_similarity",
+            "views": [
+              {
+                "name": "full_frame",
+                "category": null,
+                "negative_item_type": "beverage_carton",
+                "item_type": "beverage_carton",
+                "item": "Beverage carton",
+                "similarity": 0.14444303512573242,
+                "category_margin": 0.024560101330280304,
+                "subtype_margin": 0.024560101330280304,
+                "qualified": true,
+                "category_similarities": {
+                  "metal": 0.08811642974615097,
+                  "glass": 0.1065610945224762,
+                  "organic": 0.060641512274742126,
+                  "paper": 0.09788710623979568,
+                  "plastic_bottle": 0.11988293379545212,
+                  "plastic_other": 0.11502574384212494
+                },
+                "candidates": [
+                  {
+                    "item_type": "beverage_carton",
+                    "similarity": 0.14444303512573242
+                  },
+                  {
+                    "item_type": "plastic_bottle",
+                    "similarity": 0.11988293379545212
+                  },
+                  {
+                    "item_type": "plastic_bag",
+                    "similarity": 0.11502574384212494
+                  }
+                ]
+              },
+              {
+                "name": "center_crop_85",
+                "category": null,
+                "negative_item_type": "beverage_carton",
+                "item_type": "beverage_carton",
+                "item": "Beverage carton",
+                "similarity": 0.13288971781730652,
+                "category_margin": 0.0023740679025650024,
+                "subtype_margin": 0.0023740679025650024,
+                "qualified": false,
+                "category_similarities": {
+                  "metal": 0.08215223252773285,
+                  "glass": 0.09592901170253754,
+                  "organic": 0.04359175264835358,
+                  "paper": 0.10332462191581726,
+                  "plastic_bottle": 0.11658719927072525,
+                  "plastic_other": 0.13051564991474152
+                },
+                "candidates": [
+                  {
+                    "item_type": "beverage_carton",
+                    "similarity": 0.13288971781730652
+                  },
+                  {
+                    "item_type": "plastic_bag",
+                    "similarity": 0.13051564991474152
+                  },
+                  {
+                    "item_type": "plastic_bottle",
+                    "similarity": 0.11658719927072525
+                  }
+                ]
+              }
+            ],
+            "suggested_item": "Beverage carton",
+            "suggested_item_type": "beverage_carton",
+            "suggested_category": null
+          },
+          "refinement": {
+            "status": "uncertain",
+            "reason": "model_disagreement",
+            "model": {
+              "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+              "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+              "artifact": "onnx/vision_model_fp16.onnx",
+              "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+              "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+            },
+            "candidates": [
+              {
+                "item_type": "beverage_carton",
+                "similarity": 0.14444303512573242
+              },
+              {
+                "item_type": "plastic_bottle",
+                "similarity": 0.11988293379545212
+              },
+              {
+                "item_type": "plastic_bag",
+                "similarity": 0.11502574384212494
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 0.15184862492606044
+      }
+    },
+    {
+      "image": "local/webcam-holdout/1645.jpg",
+      "sha256": "a88f0fc0e15de175cb5f489ef4aee5f26108244b9df1686bef847081572ecdb3",
+      "item_id": "taco-image-468",
+      "split": "test",
+      "true_category": "glass",
+      "true_item_type": "glass_bottle",
+      "baseline": {
+        "output": {
+          "status": "identified",
+          "category": "organic",
+          "item": "Organic material",
+          "material": "Organic",
+          "confidence": 0.8310496807098389,
+          "reason": null,
+          "candidates": [
+            {
+              "label": "organic",
+              "score": 0.8310496807098389
+            },
+            {
+              "label": "plastic_bottle",
+              "score": 0.08987961709499359
+            },
+            {
+              "label": "plastic_other",
+              "score": 0.07668033987283707
+            }
+          ],
+          "model": {
+            "id": "sengtha/iany-waste-v1",
+            "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+          }
+        },
+        "elapsed_seconds": 0.05135604098904878
+      },
+      "enhanced": {
+        "output": {
+          "status": "uncertain",
+          "category": null,
+          "item": "Unknown item",
+          "material": null,
+          "confidence": 0.8310496807098389,
+          "reason": "model_disagreement",
+          "candidates": [
+            {
+              "label": "organic",
+              "score": 0.8310496807098389
+            },
+            {
+              "label": "plastic_bottle",
+              "score": 0.08987961709499359
+            },
+            {
+              "label": "plastic_other",
+              "score": 0.07668033987283707
+            }
+          ],
+          "model": {
+            "id": "sengtha/iany-waste-v1",
+            "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+          },
+          "baseline": {
+            "status": "identified",
+            "category": "organic",
+            "item": "Organic material",
+            "material": "Organic",
+            "confidence": 0.8310496807098389,
+            "reason": null,
+            "candidates": [
+              {
+                "label": "organic",
+                "score": 0.8310496807098389
+              },
+              {
+                "label": "plastic_bottle",
+                "score": 0.08987961709499359
+              },
+              {
+                "label": "plastic_other",
+                "score": 0.07668033987283707
+              }
+            ],
+            "model": {
+              "id": "sengtha/iany-waste-v1",
+              "revision": "dc47cfd41e0d50e86f866ea01cd02eca0f03115e"
+            }
+          },
+          "item_type": null,
+          "confidence_source": "baseline_top_class",
+          "confidence_category": "organic",
+          "decision": {
+            "policy_version": "siglip_two_view_v3_material_scope",
+            "status": "uncertain",
+            "source": "siglip_two_view",
+            "reason": "model_disagreement",
+            "model": {
+              "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+              "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+              "artifact": "onnx/vision_model_fp16.onnx",
+              "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+              "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+            },
+            "thresholds": {
+              "min_similarity": 0.12,
+              "min_margin": 0.02
+            },
+            "score_type": "cosine_similarity",
+            "views": [
+              {
+                "name": "full_frame",
+                "category": "plastic_bottle",
+                "negative_item_type": null,
+                "item_type": "plastic_bottle",
+                "item": "Plastic bottle",
+                "similarity": 0.12871944904327393,
+                "category_margin": 0.004107281565666199,
+                "subtype_margin": 0.004107281565666199,
+                "qualified": false,
+                "category_similarities": {
+                  "metal": 0.08080048114061356,
+                  "glass": 0.12461216747760773,
+                  "organic": 0.04521837458014488,
+                  "paper": 0.059302665293216705,
+                  "plastic_bottle": 0.12871944904327393,
+                  "plastic_other": 0.08498337864875793
+                },
+                "candidates": [
+                  {
+                    "item_type": "plastic_bottle",
+                    "similarity": 0.12871944904327393
+                  },
+                  {
+                    "item_type": "glass_bottle",
+                    "similarity": 0.12461216747760773
+                  },
+                  {
+                    "item_type": "other_glass",
+                    "similarity": 0.0891241654753685
+                  }
+                ]
+              },
+              {
+                "name": "center_crop_85",
+                "category": "plastic_bottle",
+                "negative_item_type": null,
+                "item_type": "plastic_bottle",
+                "item": "Plastic bottle",
+                "similarity": 0.12577074766159058,
+                "category_margin": 0.0003700852394104004,
+                "subtype_margin": 0.0003700852394104004,
+                "qualified": false,
+                "category_similarities": {
+                  "metal": 0.09486603736877441,
+                  "glass": 0.12540066242218018,
+                  "organic": 0.03460918739438057,
+                  "paper": 0.0569741353392601,
+                  "plastic_bottle": 0.12577074766159058,
+                  "plastic_other": 0.07839283347129822
+                },
+                "candidates": [
+                  {
+                    "item_type": "plastic_bottle",
+                    "similarity": 0.12577074766159058
+                  },
+                  {
+                    "item_type": "glass_bottle",
+                    "similarity": 0.12540066242218018
+                  },
+                  {
+                    "item_type": "beverage_can",
+                    "similarity": 0.09486603736877441
+                  }
+                ]
+              }
+            ],
+            "suggested_item": "Plastic bottle",
+            "suggested_item_type": "plastic_bottle",
+            "suggested_category": "plastic_bottle"
+          },
+          "refinement": {
+            "status": "uncertain",
+            "reason": "model_disagreement",
+            "model": {
+              "id": "onnx-community/siglip2-base-patch16-224-ONNX",
+              "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
+              "artifact": "onnx/vision_model_fp16.onnx",
+              "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+              "text_model_sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+            },
+            "candidates": [
+              {
+                "item_type": "plastic_bottle",
+                "similarity": 0.12871944904327393
+              },
+              {
+                "item_type": "glass_bottle",
+                "similarity": 0.12461216747760773
+              },
+              {
+                "item_type": "other_glass",
+                "similarity": 0.0891241654753685
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 0.22751962498296052
+      }
+    }
+  ],
+  "schema_version": 1,
+  "manifest": "evaluation/plastic-film-regression-manifest.json",
+  "split": "test",
+  "timing_note": "Sequential wall-clock seconds, including lazy model loading on the first call; these are not warmed-up latency measurements."
+}

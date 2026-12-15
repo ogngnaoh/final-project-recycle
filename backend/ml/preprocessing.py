@@ -14,8 +14,8 @@ IMAGE_SIZE = 224
 SUPPORTED_FORMATS = {"JPEG", "PNG", "WEBP"}
 
 
-def preprocess_image(image_bytes: bytes) -> np.ndarray:
-    """Decode one JPEG/PNG/WebP, orient/crop it, return float32 NHWC in [-1, 1]."""
+def decode_image(image_bytes: bytes) -> Image.Image:
+    """Validate and decode an oriented RGB image, without model-specific resizing."""
     if not isinstance(image_bytes, bytes) or not image_bytes:
         raise InvalidImageError("Provide a non-empty image file.")
     if len(image_bytes) > MAX_IMAGE_BYTES:
@@ -41,10 +41,7 @@ def preprocess_image(image_bytes: bytes) -> np.ndarray:
                 rgba = oriented.convert("RGBA")
                 background = Image.new("RGBA", rgba.size, "white")
                 rgb = Image.alpha_composite(background, rgba).convert("RGB")
-                square = ImageOps.fit(
-                    rgb, (IMAGE_SIZE, IMAGE_SIZE), method=Image.Resampling.BILINEAR
-                )
-                pixels = np.asarray(square, dtype=np.float32)
+                return rgb
     except (Image.DecompressionBombError, Image.DecompressionBombWarning) as exc:
         raise ImageTooLargeError("Image dimensions exceed the safety limit.") from exc
     except (ImageTooLargeError, UnsupportedImageError):
@@ -52,4 +49,12 @@ def preprocess_image(image_bytes: bytes) -> np.ndarray:
     except (UnidentifiedImageError, OSError, SyntaxError, ValueError) as exc:
         raise InvalidImageError("Image is invalid or incomplete.") from exc
 
+
+def preprocess_image(image_bytes: bytes) -> np.ndarray:
+    """Keep the original MobileNet center crop and float32 NHWC normalization."""
+    rgb = decode_image(image_bytes)
+    square = ImageOps.fit(
+        rgb, (IMAGE_SIZE, IMAGE_SIZE), method=Image.Resampling.BILINEAR
+    )
+    pixels = np.asarray(square, dtype=np.float32)
     return np.ascontiguousarray((pixels / np.float32(127.5) - 1.0)[None])

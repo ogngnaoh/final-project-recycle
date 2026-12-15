@@ -1,6 +1,7 @@
 """Convert raw model probabilities into a documented classification contract."""
 
 import math
+import os
 
 import numpy as np
 
@@ -8,6 +9,9 @@ from .catalog import LABELS, MODEL_ID, MODEL_REVISION
 from .errors import ModelUnavailableError
 from .model import OnnxPredictor
 from .preprocessing import preprocess_image
+from .adjudication import CategoryAdjudicator
+
+_DEFAULT_REFINER = object()
 
 
 class ImageClassifier:  # pylint: disable=too-few-public-methods
@@ -17,13 +21,27 @@ class ImageClassifier:  # pylint: disable=too-few-public-methods
     Inject a predictor exposing predict(tensor) for offline unit tests.
     """
 
-    def __init__(self, predictor=None, *, min_confidence=0.70, min_margin=0.15):
+    def __init__(
+        self,
+        predictor=None,
+        *,
+        min_confidence=0.70,
+        min_margin=0.15,
+        refiner=_DEFAULT_REFINER
+    ):
         for value in (min_confidence, min_margin):
             if not math.isfinite(value) or not 0 <= value <= 1:
                 raise ValueError("Thresholds must be finite numbers between 0 and 1.")
         self.predictor = predictor if predictor is not None else OnnxPredictor()
         self.min_confidence = min_confidence
         self.min_margin = min_margin
+        if refiner is _DEFAULT_REFINER:
+            refiner = (
+                None
+                if os.getenv("ML_ITEM_REFINEMENT", "auto") == "off"
+                else CategoryAdjudicator()
+            )
+        self.refiner = refiner
 
     def classify(self, image_bytes: bytes) -> dict:
         """Return JSON-compatible labels and scores; never return recycling rules."""
@@ -55,7 +73,7 @@ class ImageClassifier:  # pylint: disable=too-few-public-methods
             reason = "low_confidence"
         elif margin < self.min_margin:
             reason = "ambiguous_prediction"
-        return {
+        result = {
             "status": "uncertain" if reason else "identified",
             "category": None if reason else category,
             "item": "Unknown item" if reason else item,
@@ -68,3 +86,8 @@ class ImageClassifier:  # pylint: disable=too-few-public-methods
             ],
             "model": {"id": MODEL_ID, "revision": MODEL_REVISION},
         }
+        return (
+            self.refiner.refine(image_bytes, result)
+            if self.refiner is not None
+            else result
+        )
