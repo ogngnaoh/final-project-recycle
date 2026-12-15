@@ -22,7 +22,7 @@ def _error_response(code, message, status):
     return jsonify({"error": {"code": code, "message": message}}), status
 
 
-def create_classification_blueprint(classifier=None):
+def create_classification_blueprint(classifier=None, scan_handler=None):
     """Create routes using an injected classifier or one lazy, shared instance."""
     blueprint = Blueprint("classification", __name__)
     classifier_lock = Lock()
@@ -37,6 +37,15 @@ def create_classification_blueprint(classifier=None):
 
     @blueprint.post("/classify")
     def classify_image():
+        return classify_upload(jsonify)
+
+    if scan_handler is not None:
+
+        @blueprint.post("/scan")
+        def scan_image():
+            return classify_upload(scan_handler)
+
+    def classify_upload(handle_result):
         """Classify one bounded multipart upload and preserve uncertain results."""
         # Include limited room for multipart headers, while bounding the image
         # itself independently before passing its bytes to the classifier.
@@ -52,7 +61,7 @@ def create_classification_blueprint(classifier=None):
             if len(image_bytes) > MAX_IMAGE_BYTES:
                 raise ImageTooLargeError("Image exceeds the upload byte limit.")
 
-            return jsonify(get_classifier().classify(image_bytes))
+            result = get_classifier().classify(image_bytes)
         except (ImageTooLargeError, RequestEntityTooLarge):
             return _error_response(
                 "image_too_large", "The uploaded image is too large.", 413
@@ -71,5 +80,7 @@ def create_classification_blueprint(classifier=None):
                 "Image classification is temporarily unavailable. Please try again later.",
                 503,
             )
+
+        return handle_result(result)
 
     return blueprint
