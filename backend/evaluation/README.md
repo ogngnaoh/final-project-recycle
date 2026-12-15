@@ -457,8 +457,10 @@ uncertain outcome. Private inputs and complete outputs stay
 under ignored `evaluation/local/` and are not included in the repository.
 
 All 54 previously seen public crops retained their status, material and subtype
-relative to the prior policy. A previously accepted plastic-cup-to-metal error
-still exists. The oldest frozen 32-photo manifest also labels carrier bags as
+relative to the prior policy. A previously accepted plastic-food-container-to-metal error
+still exists according to its source label. Earlier prose incorrectly called this
+a plastic cup; the source category is `Spread tub`. See the
+[follow-up diagnosis](material-error-diagnosis.json). The oldest frozen 32-photo manifest also labels carrier bags as
 unsupported under an obsolete scope; its old aggregate accuracy should not be
 presented as current material accuracy. No historical manifest or report was
 overwritten. This regression verifies unchanged predictions, not universal
@@ -520,3 +522,29 @@ need new physical glass and plastic objects across cameras, lighting and
 backgrounds, with complete frames held out before development. Representative
 object-level validation is required; enumerating every possible object shape
 is neither necessary nor feasible.
+
+### Follow-up: remaining plastic/metal confusion
+
+A separate download of the original public source reproduced the disputed crop
+byte for byte. Its frozen annotation is `Spread tub`, mapped to
+`plastic_other` / `plastic_food_container`; no image/crop mismatch was found.
+The source label and historical outputs remain unchanged. A visual impression
+or agreement between models is not enough to relabel the material.
+
+The current primary and contextual text banks both choose metal on both fixed
+views and clear the existing gates. Both banks share one encoder, so these are
+correlated predictions, not independent material confirmation. Applying the same
+contextual bank again
+would therefore not correct this case. This was a diagnostic run only; accepted
+metal still bypasses the production glass-recovery path.
+
+A saved-output counterfactual also checked a blanket rule rejecting every
+identified-baseline/category disagreement. It would suppress this error but
+turn several currently correct acceptances into uncertainty. That rule was not
+adopted: rejection is not correct recognition. No production thresholds, model
+weights, or material labels changed during this investigation.
+
+The [diagnosis record](material-error-diagnosis.json) contains source verification,
+artifact hashes, scores, and the counterfactual. Further improvement needs
+verified plastic/metal comparisons and evaluation on new objects and camera
+conditions. This known image is development evidence, not a fresh holdout.

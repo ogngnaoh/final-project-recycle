@@ -102,7 +102,11 @@ Initial testing provides the following observations:
 - The evaluated public holdout retained the prior cross-check decisions and did
   not demonstrate additional glass recovery.
 - Regression checks preserved prior outcomes, including existing incorrect
-  predictions and unresolved uncertainty.
+  predictions and unresolved uncertainty. A follow-up diagnosis reproduced a
+  remaining plastic/metal confusion: repeating the existing auxiliary check did
+  not correct it, while blanket rejection of model disagreements would also
+  discard correct recognitions. This issue remains open; no threshold or label
+  was changed to make the known case pass.
 
 These observations come from small samples with limited coverage. Development
 images include repeated objects and shared surroundings; the public evaluation
