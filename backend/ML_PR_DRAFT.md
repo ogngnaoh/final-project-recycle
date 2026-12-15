@@ -95,24 +95,22 @@ by itself improve model accuracy or prove a correct recycling decision.
 
 ## Validation and current limitations
 
-Counts below are **correct automatic / incorrect automatic / uncertain**, with
-all images included in each denominator. Uncertain outputs are not counted as
-correct automatic recognitions.
+Initial testing provides the following observations:
 
-| Evaluation | Comparison | Current result |
-| --- | --- | --- |
-| 14 previously seen webcam development frames | Previous cross-check: 6 / 0 / 8 | 8 / 0 / 6; glass subset acceptance increased from 2/6 to 4/6 |
-| 35 preselected public holdout images | Original baseline: 17 / 12 / 6; previous cross-check: 21 / 0 / 14 | 21 / 0 / 14; glass acceptance remains 4/5 |
+- Limited local development checks recovered some previously uncertain glass
+  predictions.
+- The evaluated public holdout retained the prior cross-check decisions and did
+  not demonstrate additional glass recovery.
+- Regression checks preserved prior outcomes, including existing incorrect
+  predictions and unresolved uncertainty.
 
-The webcam set contains repeated objects in a shared environment and is development
-evidence, not a general webcam benchmark. The public holdout uses annotated crops,
-not webcam captures, has limited category/shape coverage, and contains no organic
-targets. Its four unsupported targets are included above. No context recoveries
-occurred there, so it provides no independent evidence of a glass improvement.
-Separate regression replays retained their outcomes, including a known wrong
-material acceptance. This does **not** establish zero real-world errors or that
-the reported webcam problem is fully solved. See the
-[evaluation report](evaluation/README.md) for protocols and limitations.
+These observations come from small samples with limited coverage. Development
+images include repeated objects and shared surroundings; the public evaluation
+uses cropped images rather than webcam captures and includes no organic targets.
+These results do not establish general accuracy, zero-error performance, or that
+the webcam recognition problem is resolved. Broader testing with unseen objects,
+different cameras, and varied environments is still needed. Detailed methods and
+results remain available in the [evaluation report](evaluation/README.md).
 
 Recorded checks: **461 backend tests passed, 96.87% coverage**, Black passed, and
 ML/evaluation Pylint scored 10.00/10. Real-model `/classify` and `/scan` checks
