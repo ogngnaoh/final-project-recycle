@@ -1,10 +1,14 @@
 """Flask frontend for EcoSort."""
 
-from flask import Flask, jsonify, render_template, request
+import os
+import requests
 
-from mock_data import MOCK_RESULT, MOCK_STATS
+from flask import Flask, jsonify, render_template, request
+from mock_data import MOCK_STATS
 
 app = Flask(__name__)
+
+BACKEND_URL = os.getenv("BACKEND_URL", "http://127.0.0.1:5001")
 
 
 @app.route("/")
@@ -15,13 +19,29 @@ def home():
 
 @app.route("/results", methods=["POST"])
 def results():
-    """Receive an image and return mock classification results."""
+    """Send a captured image to the backend."""
     image = request.files.get("image")
 
     if not image or not image.filename:
         return jsonify({"error": "No image captured"}), 400
 
-    return jsonify(MOCK_RESULT)
+    try:
+        response = requests.post(
+            f"{BACKEND_URL}/classify",
+            files={
+                "image": (
+                    image.filename,
+                    image.stream,
+                    image.content_type
+                )
+            },
+            timeout=30
+        )
+
+        return jsonify(response.json()), response.status_code
+
+    except (requests.RequestException, ValueError):
+        return jsonify({"error": "Backend unavailable"}), 503
 
 
 @app.route("/dashboard")

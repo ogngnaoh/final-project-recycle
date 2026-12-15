@@ -4,9 +4,37 @@ const startButton = document.getElementById("start-camera");
 const scanButton = document.getElementById("scan-button");
 const statusMessage = document.getElementById("status");
 
+const cameraCard = document.getElementById("camera-card");
+const confirmation = document.getElementById("confirmation");
+const resultsSection = document.getElementById("results-section");
+
+const prediction = document.getElementById("prediction");
+const predictionConfidence = document.getElementById("prediction-confidence");
+const confirmationHeading = document.getElementById("confirmation-heading");
+const confirmationActions = document.getElementById("confirmation-actions");
+const confirmationStatus = document.getElementById("confirmation-status");
+
+const materialSelect = document.getElementById("material-select");
+const manualSelection = document.getElementById("manual-selection");
+
 let crafts = [];
 let craftIndex = 0;
+let currentPrediction = null;
 
+// Switch between scan, confirmation and results
+function showStep(step) {
+    cameraCard.hidden = step !== "scan";
+    confirmation.hidden = step !== "confirm";
+    resultsSection.hidden = step !== "results";
+
+    document.querySelectorAll(".step").forEach((element) => {
+        element.classList.remove("active");
+    });
+
+    document.getElementById("step-" + step).classList.add("active");
+}
+
+// Start camera
 startButton.addEventListener("click", async () => {
     try {
         video.srcObject = await navigator.mediaDevices.getUserMedia({
@@ -24,7 +52,7 @@ startButton.addEventListener("click", async () => {
     }
 });
 
-// Capture and send an image to Flask
+// Capture and classify image
 scanButton.addEventListener("click", () => {
     scanButton.disabled = true;
     statusMessage.textContent = "Scanning...";
@@ -36,7 +64,7 @@ scanButton.addEventListener("click", () => {
     canvas.toBlob(async (blob) => {
         try {
             if (!blob) {
-                throw new Error("Unable to capture image");
+                throw new Error("Unable to capture image.");
             }
 
             const formData = new FormData();
@@ -47,28 +75,122 @@ scanButton.addEventListener("click", () => {
                 body: formData
             });
 
+            const result = await response.json();
+
             if (!response.ok) {
-                throw new Error("Scan failed");
+                throw new Error(
+                    result.error?.message ||
+                    result.error ||
+                    "Scan failed."
+                );
             }
 
-            const result = await response.json();
-            displayResults(result);
-            statusMessage.textContent = "Scan complete!";
+            showConfirmation(result);
+            statusMessage.textContent = "";
+
         } catch (error) {
-            statusMessage.textContent = "Unable to scan item.";
+            statusMessage.textContent = error.message;
         } finally {
             scanButton.disabled = false;
         }
     }, "image/jpeg");
 });
 
+// Display classification
+function showConfirmation(result) {
+    currentPrediction = result;
+    confirmationStatus.textContent = "";
+
+    if (result.status === "uncertain") {
+        confirmationHeading.textContent = "What material is your item?";
+
+        prediction.textContent = "Item not identified";
+        predictionConfidence.textContent =
+            "Select its material below or scan again.";
+
+        materialSelect.value = "";
+        confirmationActions.hidden = true;
+        manualSelection.hidden = false;
+    } else {
+        confirmationHeading.textContent = "Is this your item?";
+
+        prediction.textContent = result.item;
+        predictionConfidence.textContent =
+            Math.round(result.confidence * 100) + "% model confidence";
+
+        materialSelect.value = result.category;
+        confirmationActions.hidden = false;
+        manualSelection.hidden = true;
+    }
+
+    showStep("confirm");
+}
+
+// Accept predicted material
+document.getElementById("accept-material").addEventListener("click", () => {
+    confirmMaterial(currentPrediction.category);
+});
+
+// Correct predicted material
+document.getElementById("change-material").addEventListener("click", () => {
+    confirmationActions.hidden = true;
+    manualSelection.hidden = false;
+    confirmationStatus.textContent = "";
+});
+
+// Confirm manually selected material
+document.getElementById("confirm-material").addEventListener("click", () => {
+    confirmMaterial(materialSelect.value);
+});
+
+function confirmMaterial(category) {
+    if (!category) {
+        confirmationStatus.textContent = "Please select a material.";
+        return;
+    }
+
+    // Temporary until the backend confirmation API is ready
+    confirmationStatus.textContent =
+        "Material confirmed. Recommendations are not available yet.";
+}
+
+// Return to camera
+async function resetScan() {
+    currentPrediction = null;
+    confirmationStatus.textContent = "";
+    statusMessage.textContent = "";
+
+    showStep("scan");
+
+    if (video.srcObject) {
+        try {
+            await video.play();
+        } catch (error) {
+            statusMessage.textContent = "Unable to restart camera.";
+        }
+    }
+}
+
+document.getElementById("rescan-button")
+    .addEventListener("click", resetScan);
+
+document.getElementById("new-scan-button")
+    .addEventListener("click", resetScan);
+
+// Display recommendations
 function displayResults(result) {
     document.getElementById("item-name").textContent = result.item;
+
     document.getElementById("material").textContent =
         "Material: " + result.material;
+
     document.getElementById("confidence").textContent =
-        "Confidence: " + Math.round(result.confidence * 100) + "%";
+        result.confidence == null
+            ? ""
+            : "Confidence: " + Math.round(result.confidence * 100) + "%";
+
     document.getElementById("bin").textContent = result.disposal.bin;
+
     document.getElementById("instructions").textContent =
         result.disposal.instructions;
 
@@ -76,13 +198,15 @@ function displayResults(result) {
     craftIndex = 0;
 
     displayCraft();
-    document.getElementById("results").hidden = false;
+    showStep("results");
 }
 
+// Display craft idea
 function displayCraft() {
     if (crafts.length === 0) {
         document.getElementById("craft-title").textContent =
             "No craft ideas available";
+
         document.getElementById("craft-description").textContent = "";
         document.getElementById("craft-count").textContent = "0 of 0";
         return;
@@ -91,16 +215,20 @@ function displayCraft() {
     const craft = crafts[craftIndex];
 
     document.getElementById("craft-title").textContent = craft.title;
+
     document.getElementById("craft-description").textContent =
         craft.description;
+
     document.getElementById("craft-count").textContent =
         (craftIndex + 1) + " of " + crafts.length;
 }
 
+// Navigate between craft ideas
 function changeCraft(direction) {
     if (crafts.length > 0) {
         craftIndex =
             (craftIndex + direction + crafts.length) % crafts.length;
+
         displayCraft();
     }
 }

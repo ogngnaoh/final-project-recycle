@@ -2,9 +2,17 @@
 
 {% block content %}
     <h1>Scan an item</h1>
-    <p>Hold an item in front of your camera.</p>
 
-    <div class="upload-card">
+    <div class="scan-steps">
+        <span id="step-scan" class="step active">1. Scan</span>
+        <span id="step-confirm" class="step">2. Confirm</span>
+        <span id="step-results" class="step">3. Results</span>
+    </div>
+
+    <!-- Step 1: Camera -->
+    <div id="camera-card" class="upload-card">
+        <p>Center one item against a plain background in good lighting.</p>
+
         <video id="camera" autoplay playsinline></video>
         <canvas id="canvas" hidden></canvas>
 
@@ -14,31 +22,85 @@
         <button id="scan-button" disabled>Scan Item</button>
     </div>
 
-    <div id="results" class="results-container" hidden>
-        <div class="result-card">
-            <h2>Recycling</h2>
-            <h3 id="item-name"></h3>
-            <p id="material"></p>
-            <p id="confidence"></p>
-            <h3 id="bin"></h3>
-            <p id="instructions"></p>
+    <!-- Step 2: Confirm material -->
+    <div id="confirmation" class="upload-card" hidden>
+        <h2 id="confirmation-heading">Is this your item?</h2>
 
-            <button id="recycle-button" disabled>I Recycled It</button>
+        <div class="prediction-box">
+            <h3 id="prediction"></h3>
+            <p id="prediction-confidence"></p>
         </div>
 
-        <div class="result-card">
-            <h2>Upcycling Ideas</h2>
-            <h3 id="craft-title"></h3>
-            <p id="craft-description"></p>
+        <div id="confirmation-actions">
+            <button id="accept-material">Yes, that's correct</button>
+            <button id="change-material" class="secondary-button">
+                No, change material
+            </button>
+        </div>
 
-            <div class="craft-navigation">
-                <button id="previous-craft" aria-label="Previous craft">←</button>
-                <span id="craft-count"></span>
-                <button id="next-craft" aria-label="Next craft">→</button>
+        <div id="manual-selection" hidden>
+            <label for="material-select">
+                What material is your item?
+            </label>
+
+            <select id="material-select">
+                <option value="">Select a material</option>
+                <option value="metal">Metal</option>
+                <option value="plastic_bottle">Plastic Bottle</option>
+                <option value="plastic_other">Other Plastic</option>
+                <option value="paper">Paper or Cardboard</option>
+                <option value="glass">Glass</option>
+                <option value="organic">Organic Material</option>
+            </select>
+
+            <button id="confirm-material">Confirm Material</button>
+        </div>
+
+        <p id="confirmation-status"></p>
+
+        <button id="rescan-button" class="text-button">
+            Scan Again
+        </button>
+    </div>
+
+    <!-- Step 3: Recommendations -->
+    <div id="results-section" hidden>
+        <h2>Your Recommendations</h2>
+
+        <div id="results" class="results-container">
+            <div class="result-card">
+                <h2>Recycling</h2>
+                <h3 id="item-name"></h3>
+                <p id="material"></p>
+                <p id="confidence"></p>
+                <h3 id="bin"></h3>
+                <p id="instructions"></p>
+
+                <button id="recycle-button" disabled>
+                    I Recycled It
+                </button>
             </div>
 
-            <button id="repurpose-button" disabled>I Repurposed It</button>
+            <div class="result-card">
+                <h2>Upcycling Ideas</h2>
+                <h3 id="craft-title"></h3>
+                <p id="craft-description"></p>
+
+                <div class="craft-navigation">
+                    <button id="previous-craft" aria-label="Previous craft">←</button>
+                    <span id="craft-count"></span>
+                    <button id="next-craft" aria-label="Next craft">→</button>
+                </div>
+
+                <button id="repurpose-button" disabled>
+                    I Repurposed It
+                </button>
+            </div>
         </div>
+
+        <button id="new-scan-button" class="secondary-button">
+            Scan Another Item
+        </button>
     </div>
 
     <script src="{{ url_for('static', filename='js/scan.js') }}"></script>
