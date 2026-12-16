@@ -2,9 +2,10 @@
 
 {% block content %}
     <h1>Scan an item</h1>
-    <p>Hold an item in front of your camera.</p>
 
     <div class="upload-card">
+        <p>Center one item against a plain background in good lighting.</p>
+
         <video id="camera" autoplay playsinline></video>
         <canvas id="canvas" hidden></canvas>
 
@@ -23,7 +24,9 @@
             <h3 id="bin"></h3>
             <p id="instructions"></p>
 
-            <button id="recycle-button" disabled>I Recycled It</button>
+            <button id="recycle-button" disabled>
+                I Recycled It
+            </button>
         </div>
 
         <div class="result-card">
@@ -37,7 +40,9 @@
                 <button id="next-craft" aria-label="Next craft">→</button>
             </div>
 
-            <button id="repurpose-button" disabled>I Repurposed It</button>
+            <button id="repurpose-button" disabled>
+                I Repurposed It
+            </button>
         </div>
     </div>
 
