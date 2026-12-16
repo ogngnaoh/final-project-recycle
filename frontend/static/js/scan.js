@@ -88,8 +88,6 @@ scanButton.addEventListener("click", () => {
 function displayResults(result) {
     get("item-name").textContent = result.item;
     get("material").textContent = "Material: " + result.material;
-    get("confidence").textContent =
-        "Confidence: " + Math.round(result.confidence * 100) + "%";
     get("bin").textContent = result.disposal.bin;
     get("instructions").textContent = result.disposal.instructions;
 
