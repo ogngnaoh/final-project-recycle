@@ -41,14 +41,13 @@ merged into this branch.
   showed no additional broad-material gain; it did not meet the predeclared
   promotion criterion. `ML_CONTAINER_PROMPTS=on` is for teammate comparison, not
   a validated improvement enabled by default.
-- **Add an opt-in organic-description experiment and independent public testing.**
+- **Add an opt-in organic-description experiment, off by default.**
   The existing food description now has a separate experimental variant covering
   whole fruit/vegetables, leftovers and scraps. It changes one text vector, keeps
   all competing descriptions and gates, and uses the existing encoder. It does
   not add frontend classes or retrain model weights. Development checks did not
   recover additional organic results, so `ML_ORGANIC_PROMPTS` remains off by
-  default. Public sources, labels and hashes were frozen before inference;
-  real-waste and controlled-background produce are reported separately.
+  default. Further webcam validation is required before enabling it by default.
 - **Keep useful detail in the backend.** Reliably recognized plastic bags/film
   return `plastic_other`, with a validated subtype selecting film-specific advice.
   Paper/glass guidance distinguishes material recognition from recycling
@@ -125,28 +124,15 @@ by itself improve model accuracy or prove a correct recycling decision.
 Initial testing provides the following observations:
 
 - Limited local development checks recovered some previously uncertain glass
-  predictions.
-- The evaluated public holdout retained the prior cross-check decisions and did
-  not demonstrate additional glass recovery.
-- Regression checks preserved prior outcomes. Individual samples still show
-  misclassification or uncertainty and require further validation. No thresholds
-  or labels were changed to make these samples pass.
-
-- A new public plastic/metal sample was selected and source-checked independently
-  of model predictions. The existing and candidate description banks produced the
-  same broad-material decisions. No new errors were observed, but there were also
-  no additional correct recoveries; issues with individual development samples
-  remain unresolved.
-  All available cases and source-access/integrity exclusions are retained in the
-  [container evaluation](evaluation/README.md#plasticmetal-container-description-experiment-default-off).
-- The organic experiment recovered some uncertain results on the new public
-  sample by preserving already-correct original-model predictions. These gains
-  were limited to controlled-background produce; there was no gain on the
-  real-waste group or prior webcam organic development inputs. No additional
-  wrong acceptances or loss of currently correct results were observed in this
-  small public comparison. The candidate did not meet its promotion criteria
-  and remains disabled by default. See the
-  [organic evaluation](evaluation/README.md#organic-description-experiment-default-off).
+  predictions; a consistent improvement across conditions has not been established.
+- Regression checks preserved prior outcomes, but material confusion and
+  uncertainty remain limitations. No thresholds or labels were changed to
+  improve the reported results.
+- The container-description experiment did not demonstrate additional
+  broad-material gains in its validation comparison. The organic-description
+  experiment showed limited benefits by retaining correct original-model
+  predictions, but did not improve the evaluated webcam organic results.
+  Neither met its promotion criteria; both remain disabled by default.
 - Follow-up webcam diagnostics found that a fixed framing change helped an
   individual material case but did not recover organic results. A separate
   human-selected target crop did recover one organic result through the original
@@ -155,14 +141,13 @@ Initial testing provides the following observations:
   Full-frame input remains the default. See the
   [capture diagnostic](evaluation/README.md#webcam-framing-diagnostic-and-optional-capture-patch).
 
-These observations come from small samples with limited coverage. Development
-images include repeated objects and shared surroundings. Earlier public checks
-used annotated crops; the new organic check uses source images from RealWaste
-and Fruits-360. None is a validation of the teammate's live webcam environment.
-These results do not establish general accuracy, zero-error performance, or that
-the webcam recognition problem is resolved. Broader testing with unseen objects,
-different cameras, and varied environments is still needed. Detailed methods and
-results remain available in the [evaluation report](evaluation/README.md).
+Validation remains limited in scope, with repeated objects and shared
+surroundings in the development checks. The teammate's live webcam environment
+still needs testing. These results do not establish general accuracy, zero-error
+performance, or that the webcam recognition problem is resolved. Broader testing
+with unseen objects, different cameras, and varied environments is still needed.
+Detailed methods and results remain available in the
+[evaluation report](evaluation/README.md).
 
 Recorded checks: **644 backend tests passed, 97.62% coverage**, Black passed, and
 ML/evaluation Pylint scored 10.00/10. Real-model `/classify` and `/scan` checks
