@@ -3,7 +3,8 @@
 import os
 
 from dotenv import load_dotenv
-from flask import Flask, jsonify
+from bson import ObjectId
+from flask import Flask, jsonify, request
 from pymongo import MongoClient
 from pymongo.errors import PyMongoError
 
@@ -60,3 +61,39 @@ def health():
         return jsonify({"status": "unavailable"}), 503
 
     return jsonify({"status": "ok"})
+
+
+def action_error(status, code, message):
+    return jsonify(error={"code": code, "message": message}), status
+
+
+@app.patch("/scans/<scan_id>/action")
+def record_action(scan_id):
+    if not ObjectId.is_valid(scan_id):
+        return action_error(400, "invalid_scan_id", "Invalid scan ID.")
+
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict) or data.get("action") not in (
+        "Recycled",
+        "Repurposed",
+    ):
+        return action_error(400, "invalid_action", "Choose Recycled or Repurposed.")
+
+    action = data["action"]
+    key = ObjectId(scan_id)
+    try:
+        result = db.scans.update_one(
+            {"_id": key, "action": {"$in": [None, action]}},
+            {"$set": {"action": action}},
+        )
+        if result.matched_count:
+            return jsonify(scan_id=str(key), action=action)
+
+        if db.scans.find_one({"_id": key}, {"_id": 1}) is None:
+            return action_error(404, "scan_not_found", "Scan not found.")
+    except PyMongoError:
+        return action_error(503, "database_unavailable", "Unable to save action.")
+
+    return action_error(
+        409, "action_conflict", "This scan already has a different action."
+    )
