@@ -2,9 +2,7 @@
 
 import os
 import requests
-
 from flask import Flask, jsonify, render_template, request
-from mock_data import MOCK_STATS
 
 app = Flask(__name__)
 
@@ -19,7 +17,7 @@ def home():
 
 @app.route("/results", methods=["POST"])
 def results():
-    """Send a captured image to the backend."""
+    """Send the captured image to the backend."""
     image = request.files.get("image")
 
     if not image or not image.filename:
@@ -27,27 +25,38 @@ def results():
 
     try:
         response = requests.post(
-            f"{BACKEND_URL}/classify",
-            files={
-                "image": (
-                    image.filename,
-                    image.stream,
-                    image.content_type
-                )
-            },
-            timeout=30
+            f"{BACKEND_URL}/scan",
+            files={"image": (image.filename, image.stream, image.mimetype)},
+            timeout=60,
         )
-
         return jsonify(response.json()), response.status_code
-
     except (requests.RequestException, ValueError):
         return jsonify({"error": "Backend unavailable"}), 503
 
 
+@app.route("/scans/<scan_id>/action", methods=["PATCH"])
+def record_action(scan_id):
+    """Send recycling or repurposing actions to the backend."""
+    try:
+        response = requests.patch(
+            f"{BACKEND_URL}/scans/{scan_id}/action",
+            json=request.get_json(),
+            timeout=10,
+        )
+        return jsonify(response.json()), response.status_code
+    except (requests.RequestException, ValueError):
+        return jsonify({"error": "Unable to save action"}), 503
+
+
 @app.route("/dashboard")
 def dashboard():
-    """Display recycling and upcycling statistics."""
-    return render_template("dashboard.html", stats=MOCK_STATS)
+    """Display actual recycling and upcycling statistics."""
+    try:
+        response = requests.get(f"{BACKEND_URL}/stats", timeout=10)
+        response.raise_for_status()
+        return render_template("dashboard.html", stats=response.json())
+    except (requests.RequestException, ValueError):
+        return "Unable to load dashboard statistics.", 503
 
 
 if __name__ == "__main__":
