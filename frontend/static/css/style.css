@@ -180,3 +180,7 @@ th {
         flex-direction: column;
     }
 }
+
+[hidden] {
+    display: none !important;
+}
