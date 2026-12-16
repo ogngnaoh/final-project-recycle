@@ -728,3 +728,62 @@ container runtime experiments is an unsupported configuration and raises an erro
 Latest checks: **644 backend tests passed, 97.62% coverage**; Black passed and
 ML/evaluation Pylint scored **10.00/10**. Unit tests validate behavior/integrity;
 recognition evidence is the real-model comparison above.
+
+## Webcam framing diagnostic and optional capture patch
+
+A further user-supplied webcam image was evaluated as original bytes against
+the original classifier, current default policy, and frozen organic experiment
+before any new framing experiment. All returned uncertain; the original model
+and both views of each cross-check favored organic but lacked sufficient evidence
+under the unchanged gates. This is not a wrong accepted category or a successful
+automatic recognition.
+
+To test the framing hypothesis, the same predeclared transformation was applied
+to every available private webcam development image, including that new image:
+after normal EXIF/RGB decoding, use a centered square with side
+`floor(0.8 * min(width, height))`, floor-centered on each axis. The cropped pixels
+were encoded losslessly as PNG. No object location, model score, category, or
+per-photo coordinate selected the crop, and no thresholds or text banks changed.
+Both original and cropped inputs were run through all three systems.
+
+The current policy recovered one previously uncertain glass result without
+losing a correct acceptance or adding a wrong acceptance in this small local
+comparison. Organic results remained uncertain, including the new input.
+The original classifier alone introduced additional wrong acceptances under
+cropping. Therefore, a blanket crop is not justified as a generally better
+replacement, particularly when the optional cross-check is unavailable.
+
+A separate, single human-selected crop around the new target returned organic
+through the current policy's **baseline fallback**. It did not clear both SigLIP
+evidence gates. The crop was chosen visually once, not searched by model score.
+This diagnostic suggests target prominence is worth testing, but uses human
+location information unavailable to the current automatic pipeline. It must not
+be reported as success on the original image, an automatic detector, an additional
+independent test image, or proof that the model is reliable in varied webcam scenes.
+
+A read-only probe of the existing handheld/context text bank on every organic
+webcam development target also found no cases satisfying the unchanged primary
+agreement and two-view context gates. This positive-only diagnostic cannot
+measure false positives, and no organic context-recovery rule was added.
+
+These inputs share a camera/background and include repeated objects; they are
+development diagnostics, not a holdout or a population accuracy estimate. Local
+protocols record source hashes, transformation coordinates and complete results.
+Private photos, filenames, and detailed per-photo reports remain untracked.
+
+The [optional capture patch](../frontend-webcam-capture.patch), targeting
+`feature/full-integration` at `27a30f0`, turns the capture proposal into reviewable
+code. Full frame is the default. Users may opt into a visible square area and
+reposition the item before capture; the frozen preview is backed by the same
+JPEG blob subsequently uploaded after explicit confirmation. This preserves
+the existing endpoint, six categories and thresholds. It does not select crops
+or frames from model predictions. The diagnostic PNG comparison is not a browser
+JPEG benchmark or an end-to-end live-camera test of the patch.
+
+Before rollout, compare original and framed captures with new physical objects
+across cameras/backgrounds, include nonorganic and unsupported controls, and
+report correct acceptances, wrong acceptances, uncertain outcomes and lost
+correct results. Validate missing-model fallback as well as normal operation.
+The [capture review guide](../FRONTEND_WEBCAM_CAPTURE.md) documents applying the
+candidate and checking coordinate/preview/upload behavior. No automatic crop is
+enabled in the deployed classifier by this change.

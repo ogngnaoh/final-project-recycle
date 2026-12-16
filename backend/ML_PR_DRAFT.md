@@ -105,6 +105,17 @@ validated accuracy improvements. Suggested interface wording:
 > Keep one item fully visible in good light. Reflections, occlusion, and busy
 > backgrounds can reduce recognition reliability. Please confirm the material.
 
+An optional [webcam capture patch](frontend-webcam-capture.patch) now makes part
+of this proposal concrete for integration review: full-frame capture stays the
+default, users can opt into a visible square framing area, and a frozen preview
+lets them retake or explicitly submit the exact captured image. It targets
+integration commit `27a30f0` and is not applied to that branch. See the
+[capture review guide](FRONTEND_WEBCAM_CAPTURE.md) for application and validation.
+Its 23 offline tests and a browser check with synthetic video/mocked responses
+passed; real-camera and live-backend integration testing is still pending.
+It does not implement automatic object detection, stable-frame selection, or
+filtered material suggestions, and is not a validated webcam accuracy fix.
+
 Track automatic recognition accuracy/coverage separately from completion after
 manual confirmation. This confirmation design improves usability; it does not
 by itself improve model accuracy or prove a correct recycling decision.
@@ -136,6 +147,13 @@ Initial testing provides the following observations:
   small public comparison. The candidate did not meet its promotion criteria
   and remains disabled by default. See the
   [organic evaluation](evaluation/README.md#organic-description-experiment-default-off).
+- Follow-up webcam diagnostics found that a fixed framing change helped an
+  individual material case but did not recover organic results. A separate
+  human-selected target crop did recover one organic result through the original
+  model's fallback path. This supports testing user-controlled framing; it does
+  not establish an automatic localization method or general accuracy gain.
+  Full-frame input remains the default. See the
+  [capture diagnostic](evaluation/README.md#webcam-framing-diagnostic-and-optional-capture-patch).
 
 These observations come from small samples with limited coverage. Development
 images include repeated objects and shared surroundings. Earlier public checks

@@ -189,6 +189,16 @@ The inspected integration branch is `feature/full-integration` at `27a30f0`.
 Its live `/classify` call and user confirmation flow are already implemented.
 The frontend in this ML branch's base checkout still uses mock responses.
 
+A separate [webcam capture patch](frontend-webcam-capture.patch) is now available
+for that integration revision; it is not applied to the branch. Full frame stays
+the default, with optional visible square framing and a frozen image preview
+before submission. It leaves the endpoint, model policy and material confirmation
+contract intact. See [capture review and validation](FRONTEND_WEBCAM_CAPTURE.md).
+This is an interaction candidate, not a validated recognition improvement:
+uniform framing recovered an individual glass case in local development but no
+organic cases, while a human-located target crop recovered one organic baseline
+prediction. No automatic locator or per-photo model rule was added.
+
 - Prefer `confidence_label` when present. Accepted cross-check scores are SigLIP
   image/text match scores, not measured accuracy and not comparable to the old
   softmax percentages. The minimal [display patch](frontend-confidence-label.patch)
