@@ -1,0 +1,5 @@
+services:
+  backend:
+    image: ${DOCKERHUB_USERNAME:?set DOCKERHUB_USERNAME}/ecosort-backend:latest
+  frontend:
+    image: ${DOCKERHUB_USERNAME:?set DOCKERHUB_USERNAME}/ecosort-frontend:latest
