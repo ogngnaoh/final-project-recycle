@@ -105,9 +105,10 @@ to a cross-check score in the frontend.
 
 An uncertain result has `category: null`, `material: null`, and
 `item: "Unknown item"`. Ask the user to retake or confirm a material; do not
-silently turn the highest candidate into a confirmed recommendation. Preserve
-the existing user confirmation/correction flow. Recognizing a material alone
-does not establish recycling eligibility, especially for composite packaging.
+silently turn the highest candidate into a confirmed recommendation. The current
+frontend offers retake for uncertain results; material confirmation/correction
+is follow-up frontend work. Recognizing a material alone does not establish
+recycling eligibility, especially for composite packaging.
 
 Errors use `{"error":{"code":"invalid_image","message":"..."}}`:
 
