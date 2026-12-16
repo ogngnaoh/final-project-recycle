@@ -118,6 +118,15 @@ CONTAINER_ITEM_DESCRIPTIONS = tuple(
     for item in ITEM_TYPES
 )
 CONTAINER_BANK_ID = "siglip_material_explicit_containers_v1"
+# This independent opt-in experiment broadens only the existing food row.
+ORGANIC_FOOD_DESCRIPTION = (
+    "food, including whole fruit or vegetables, leftovers and food scraps"
+)
+ORGANIC_ITEM_DESCRIPTIONS = tuple(
+    ORGANIC_FOOD_DESCRIPTION if item.key == "food_scraps" else item.description
+    for item in ITEM_TYPES
+)
+ORGANIC_BANK_ID = "siglip_broad_organic_v1"
 ITEM_MODEL_ID = "onnx-community/siglip2-base-patch16-224-ONNX"
 ITEM_MODEL_REVISION = "dedd1e35000301332db9d8d769b3c0f9d5af72ad"
 ITEM_MODEL_FILE = "onnx/vision_model_fp16.onnx"
@@ -145,6 +154,12 @@ CONTAINER_TEXT_EMBEDDINGS_PATH = (
 )
 CONTAINER_TEXT_EMBEDDINGS_SHA256 = (
     "bc1c27786eb51b4d2a703d8885957721617469aa51c98854b6a34ec12ac749fc"
+)
+ORGANIC_TEXT_EMBEDDINGS_PATH = (
+    Path(__file__).with_name("data") / "organic_text_embeddings.npz"
+)
+ORGANIC_TEXT_EMBEDDINGS_SHA256 = (
+    "c5985e9452a8c5400e072a6c4b76a8a27a3a27ffe168de184c7e9d659df57ef0"
 )
 CONTEXT_TEXT_EMBEDDINGS_PATH = (
     Path(__file__).with_name("data") / "material_context_embeddings.npz"

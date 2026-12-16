@@ -1,8 +1,9 @@
 # Real-model evaluation
 
-The current category cross-check is documented in the
-[v2 evaluation below](#webcam-oriented-category-cross-check-v2). Earlier results
-are retained as historical baselines; they use different policies and artifacts.
+The current default is the [v4 glass policy](#contextual-glass-recovery-current-v4).
+The [organic experiment](#organic-description-experiment-default-off) and container
+experiment remain off by default. Earlier results are retained as historical
+baselines; they use different policies and artifacts.
 
 The current UI contract uses the original six broad item names. Recorded v2 raw
 outputs below predate this display-only change and may contain specific item
@@ -619,3 +620,111 @@ For interactive comparison, use `ML_CONTAINER_PROMPTS=on`; omit it or set it to
 comparison, but further general improvement is unproven. New labeled objects and
 capture conditions are needed before tuning and another independent evaluation;
 this holdout is now seen data and must not be reused as a fresh final test.
+
+## Organic-description experiment (default off)
+
+Recorded on 2026-12-16 UTC / 2026-12-15 EST. This changes **one text vector**, not
+model weights: `food_scraps` has the optional description `food, including whole
+fruit or vegetables, leftovers and food scraps`. All other 26 vectors, the leaf
+entry, negative competitors, six material keys, original model, all gates and
+glass recovery remain unchanged. There is no per-photo exception or new frontend
+category. No training or fine-tuning occurred.
+
+Two generic variants were predefined and evaluated on 122 already-seen mixed
+inputs. Both retained the current 71 correct / 1 wrong / 50 uncertain outcomes;
+all five organic development targets remained uncertain. The production predictor
+reproduced the chosen variant and current status/category/subtype outcomes on all
+122 inputs. This is development regression, not an independent accuracy estimate.
+Neither variant passed the improvement criterion. The simpler single-description
+variant was frozen for exploratory public testing, with default activation ruled
+out by the failed development gate. See the aggregate
+[development record](organic-development-summary.json); private image details are
+omitted and remain local.
+
+### Independent sources and selection
+
+The [source protocol](organic-holdout-protocol.json) fixed 32 selections before
+image download or inference. Within each RealWaste category, evenly spaced numeric
+file positions were selected; Fruits-360 uses one fixed middle-position Test
+frame from each of eight prelisted produce categories. Author revisions are
+pinned. The [provenance](organic-holdout-provenance.json) records all selections,
+source labels, visual review, licenses, exclusions, hashes and attribution.
+
+- [RealWaste, Single, Iranmanesh and Raad](https://github.com/sam-single/realwaste/tree/156e8e9154eeb163df30fcfd767f55b19633bb06):
+  23 retained images, including eight food-organic targets and paper/plastic/metal/
+  glass/unsupported controls. These are waste-facility images, mainly on a light
+  soiled tabletop; they are not household webcam frames.
+- [Fruits-360 original size, Mihai Oltean](https://github.com/fruits-360/fruits-360-original-size/tree/d08d3d5b1abfdace697870b0f6aeee0a4edb74b4):
+  eight retained controlled-background produce images, reported as a separate group.
+
+All downloads passed pinned Git-blob identity, byte-size, dimension and orientation
+checks. One ambiguous source material was excluded **before inference**, without
+replacement; 31 images remained. All labels were reviewed before predictions.
+There were no exact duplicates of previous local evaluation images or within this
+sample. Images remain ignored and are not redistributed in Git. RealWaste's author
+README says CC BY-NC-SA 4.0 while the UCI listing says CC BY 4.0; the provenance
+preserves this discrepancy and the author's notice for these files. Fruits-360
+states CC BY-SA 4.0. Source licenses and citations accompany the download manifest.
+
+### Observed outcomes
+
+All 31 available images were evaluated once with a shared original-model result
+per image. Original source bytes were retained; there were no custom crops or
+retakes. The [validation protocol](organic-validation-protocol.json) froze code,
+banks, gates, manifest and promotion criteria before running. The
+[full results](organic-holdout-results.json) retain every output and the
+[outcome audit](organic-validation-outcome.json) verifies unchanged artifacts.
+
+| Outcome on this small sample | Original classifier | Current default | Organic experiment |
+| --- | ---: | ---: | ---: |
+| Correct automatically accepted | 11 | 9 | 12 |
+| Incorrect automatically accepted | 2 | 0 | 0 |
+| Uncertain | 18 | 22 | 19 |
+| Correct organic accepts, out of 16 targets | 7 | 4 | 7 |
+
+The first three rows partition all 31 cases. The candidate retained every currently
+correct acceptance and added no nonorganic-to-organic false acceptance. **All
+three recoveries came from controlled-background produce**: that group changed
+from three to six correct organic accepts out of eight. RealWaste remained one
+correct organic accept out of eight, with no change to its other material results.
+
+All three recoveries use the existing **baseline fallback**, preserving original
+organic predictions that were already correct but had been vetoed by the current
+cross-check. They do not clear both two-view evidence gates. This is a reduction
+in unnecessary vetoes on these examples, not three independent strong organic
+cross-check confirmations. The original model's correct count and errors remain
+visible in the table so that abstention is not presented as successful recognition.
+
+The development and real-waste improvement gates were not met. **Keep
+`ML_ORGANIC_PROMPTS=off` by default.** The candidate is available for comparison,
+but does not resolve organic recognition in the private webcam development set.
+No model, prompt, gate, source selection or label was changed after this run.
+
+This is a small convenience sample, with only 15 nonorganic controls and no plastic
+film coverage. Backgrounds, source collection and objects are limited. Public
+images may overlap encoder pretraining. Zero observed errors is not a general
+zero-error claim, and these results do not establish webcam accuracy or compost
+eligibility. Further development needs varied-camera, varied-background food
+examples and confusion controls, followed by another unseen object/source split;
+these 31 cases must not be called unseen holdout again after further tuning.
+
+### Reproduce the public comparison
+
+From `backend/`, with the existing models installed:
+
+```sh
+python -m evaluation.prepare_organic_sample
+PYTHON_DOTENV_DISABLED=1 ML_GLASS_CONTEXT=on python -m evaluation.compare_organic --manifest evaluation/organic-holdout-manifest.json --output evaluation/local/organic-review-results.json
+```
+
+Preparation downloads only pinned individual public files, verifies existing files,
+and refuses to replace corrupt data. The comparison runs locally, requires frozen
+input SHA values, selects original/organic banks explicitly with container prompts
+off, verifies availability/provenance, and refuses to overwrite an existing report.
+Historical item/glass/container comparison tools explicitly disable the new profile
+to prevent shell settings contaminating a replay. Enabling both organic and
+container runtime experiments is an unsupported configuration and raises an error.
+
+Latest checks: **644 backend tests passed, 97.62% coverage**; Black passed and
+ML/evaluation Pylint scored **10.00/10**. Unit tests validate behavior/integrity;
+recognition evidence is the real-model comparison above.

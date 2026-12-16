@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "frozen_before_inference_at_utc": "2026-12-16T00:52:56.739731+00:00",
+  "purpose": "Evaluate the frozen broad-food text candidate once on all available new public cases. No tuning, relabeling or replacements from model outcomes.",
+  "candidate": "siglip_broad_organic_v1",
+  "candidate_description": "food, including whole fruit or vegetables, leftovers and food scraps",
+  "candidate_selection": "Neither development variant passed. The simpler predefined variant is an exploratory comparison only; default remains off regardless of public-only gains.",
+  "unchanged": {
+    "frontend_categories": [
+      "metal",
+      "glass",
+      "paper",
+      "plastic_bottle",
+      "plastic_other",
+      "organic"
+    ],
+    "baseline_gates": [
+      0.7,
+      0.15
+    ],
+    "crosscheck_gates": [
+      0.12,
+      0.02
+    ],
+    "candidate_count": 27,
+    "unchanged_original_vectors": 26,
+    "glass_context": "on",
+    "container_experiment": "off",
+    "training": "No training or fine-tuning; both encoder weights unchanged."
+  },
+  "promotion_criteria": {
+    "precondition": "Freeze the candidate and input manifest before holdout inference; never tune from these results.",
+    "required": [
+      "Pass the frozen development comparison before considering promotion.",
+      "Strictly more correct organic acceptances overall.",
+      "Strictly more correct organic acceptances in real_waste.",
+      "No additional total wrong acceptances.",
+      "No additional nonorganic-to-organic false acceptances.",
+      "No lost currently correct acceptances."
+    ],
+    "development_result": "Not passed: the frozen 122-photo development comparison produced no gain; this candidate remains opt-in experimental even if public holdout counts improve.",
+    "scope": "A small sample does not establish general accuracy. Controlled-fruit-only gains remain opt-in experimental."
+  },
+  "source_artifact_sha256": {
+    "organic-holdout-protocol.json": "2c1b2a4abec0bc162b74dba5d5809303dd6012ab4d26edabb0143618776cbb10",
+    "organic-holdout-provenance.json": "26155af5080794a0d64f27a357d4a316a26e0e3d9ff175ec71db5b2991d3e0aa",
+    "organic-holdout-manifest.json": "ade3090667e8af30d01a498413b3f404a46dcd12bbd5dbe29d4534f96700adbf",
+    "organic-development-summary.json": "4df1075d61b653732caa7bd7f7f25be0d8b9f5176da47ab303ee0a0ccaea6e8d"
+  },
+  "frozen_code_and_bank_sha256": {
+    "ml/__init__.py": "60158bb0bc6af1d05e4372fe2b0fc728bb226ad452efb10008edc5be1c46b9a1",
+    "ml/__main__.py": "c2a08d0e1853b4b333118ee6049cdabc9ecfb2c94823df86b9ab15751913e765",
+    "ml/adjudication.py": "a1b3a41d9cc290a6919c1ab8b9e50143ece589787e187b52240070d070070924",
+    "ml/build_item_embeddings.py": "bddc8337b4afd0a25d33674d3d14d2dc12c28f5e39a09e4b926dd76ae83e8cc3",
+    "ml/catalog.py": "d6f5d607681b5a126b69d898ccc0da824d5d0dd0dd3efe1753f89c300ed63911",
+    "ml/classifier.py": "98a65d04ed888f41d226e4f80ffb7beb41dd8c0c0e2ffe5682c221f06072df18",
+    "ml/download_items.py": "6ad3dbc389147a102b850526b1ad525a80ebbad2290efc8cf68f4fb1bdbb7d1e",
+    "ml/download_model.py": "3e10c7c0d045f712bdf7240d68c58115f32d2268f323b389b0d36be81267d422",
+    "ml/errors.py": "eef364fc534b89297efa42ca9532b36e7f0d74729be6abfb4e0a1e836aabfe7b",
+    "ml/item_catalog.py": "820c2ed60bab50a8d1ca7673ad0f38ca303fbf6bd5ee810b53c7d818342d2157",
+    "ml/item_model.py": "741bf650d8615924567da01735fc90db5ced16fd9b1eb44cec73564715eaf109",
+    "ml/model.py": "4bc467f33ab34677c02854496fceece65a15d678efe85c83179049ff469c3835",
+    "ml/preprocessing.py": "f31520b49671e07cc03bb88c2f8c3dded1fe415bb15ceeae5c7dd1594c0e3dbd",
+    "ml/refinement.py": "2a9f237494c4af07892ba864495a8a60f72b3dcf73cbb2f9036a2f9d7b6e7c98",
+    "ml/routes.py": "d9787dc0e24e321573a38c783fe0f5e2fea21de929ad19af5cb44752beaee4f1",
+    "ml/data/container_text_embeddings.npz": "bc1c27786eb51b4d2a703d8885957721617469aa51c98854b6a34ec12ac749fc",
+    "ml/data/item_text_embeddings.npz": "6aaa6645b60b708b53d12dfa35b9e31aef75a869b88be73fdba9cce754250548",
+    "ml/data/material_context_embeddings.npz": "021f491c295ecec1e4137c8dc4ecb1886d0477001fb3dad0fa4be9badf63b3fd",
+    "ml/data/organic_text_embeddings.npz": "c5985e9452a8c5400e072a6c4b76a8a27a3a27ffe168de184c7e9d659df57ef0",
+    "evaluation/compare_items.py": "97e6f6761b865225318b2c758102609dd491ddb360bcbf8f3919b717e55884c5",
+    "evaluation/compare_glass.py": "68a661527e8dd7f4ba27fb96c707b015067b1e833315212c03253297dc6bce87",
+    "evaluation/compare_materials.py": "074ed2200f8e56e52c07945d7bf97c5373d951b774ded9bbb869905e803a813a",
+    "evaluation/compare_organic.py": "ceaa6142f136ede128a0e7f6c98b590110d2e84641a35bd116953cfbd5c9c897",
+    "evaluation/prepare_organic_sample.py": "1ed2918d1f5c7b6814980fb88810dc88009a3ccc4ec0eeec53557b5206487c74"
+  },
+  "available_cases": 31,
+  "private_regression_cases": 122,
+  "inputs": "Original source JPEG bytes, full frame plus existing fixed85%center view; no custom crops or per-photo logic.",
+  "environment": {
+    "python": "3.12.14",
+    "platform": "macOS-15.2-arm64-arm-64bit"
+  },
+  "limits": [
+    "Small deterministic convenience sample; not webcam footage or a general-accuracy estimate.",
+    "RealWaste collection setting has mainly light tabletop backgrounds; controlled Fruits-360 images are a separate source group.",
+    "Independent from project development selection, not proven unseen by pretrained models.",
+    "No plastic-film examples in available sample; user webcam organic coverage remains unresolved."
+  ]
+}

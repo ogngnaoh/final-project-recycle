@@ -251,11 +251,20 @@ def _default_classifiers():
     # pylint: disable=import-outside-toplevel
     from ml.classifier import ImageClassifier
     from ml.adjudication import CategoryAdjudicator
+    from ml.item_model import SiglipPredictor
 
+    primary = SiglipPredictor(use_organic_prompts=False, use_container_prompts=False)
+    enhanced = SiglipPredictor(use_organic_prompts=False, use_container_prompts=False)
     return (
         ImageClassifier(refiner=None),
-        ImageClassifier(refiner=CategoryAdjudicator(enable_glass_context=False)),
-        ImageClassifier(refiner=CategoryAdjudicator()),
+        ImageClassifier(
+            refiner=CategoryAdjudicator(primary, enable_glass_context=False)
+        ),
+        ImageClassifier(
+            refiner=CategoryAdjudicator(
+                enhanced, context_predictor=enhanced.predict_context
+            )
+        ),
     )
 
 

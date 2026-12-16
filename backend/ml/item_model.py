@@ -23,6 +23,10 @@ from .item_catalog import (
     ITEM_MODEL_REVISION,
     ITEM_MODEL_SHA256,
     ITEM_TYPES,
+    ORGANIC_BANK_ID,
+    ORGANIC_ITEM_DESCRIPTIONS,
+    ORGANIC_TEXT_EMBEDDINGS_PATH,
+    ORGANIC_TEXT_EMBEDDINGS_SHA256,
     PROMPT_TEMPLATES,
     TEXT_EMBEDDINGS_PATH,
     TEXT_EMBEDDINGS_SHA256,
@@ -76,7 +80,7 @@ def _read_embeddings(path, templates, *, bank_id=None, sha256=None, descriptions
         if bank_id is not None and str(data["bank_id"]) != bank_id:
             raise ValueError("Unexpected text bank identity.")
         if (
-            bank_id == CONTAINER_BANK_ID
+            bank_id in {CONTAINER_BANK_ID, ORGANIC_BANK_ID}
             and str(data["base_embeddings_sha256"]) != TEXT_EMBEDDINGS_SHA256
         ):
             raise ValueError("Unexpected primary text bank provenance.")
@@ -90,11 +94,18 @@ def _read_embeddings(path, templates, *, bank_id=None, sha256=None, descriptions
     return embeddings
 
 
+def _profile_enabled(value, variable):
+    """Resolve an explicit boolean before the opt-in environment default."""
+    if value is not None and not isinstance(value, bool):
+        raise ValueError("Prompt profile selection must be a boolean or None.")
+    return os.getenv(variable, "off").lower() == "on" if value is None else value
+
+
 # Separate bank paths and caches keep optional failures isolated.
 class SiglipPredictor:  # pylint: disable=too-many-instance-attributes
     """Load one image session; text descriptions are encoded once at build time."""
 
-    def __init__(
+    def __init__(  # pylint: disable=too-many-arguments
         self,
         model_path=None,
         embeddings_path=TEXT_EMBEDDINGS_PATH,
@@ -102,6 +113,8 @@ class SiglipPredictor:  # pylint: disable=too-many-instance-attributes
         context_embeddings_path=CONTEXT_TEXT_EMBEDDINGS_PATH,
         container_embeddings_path=CONTAINER_TEXT_EMBEDDINGS_PATH,
         use_container_prompts=None,
+        organic_embeddings_path=ORGANIC_TEXT_EMBEDDINGS_PATH,
+        use_organic_prompts=None,
     ):
         self.model_path = Path(
             model_path or os.getenv("ML_ITEM_MODEL_PATH") or DEFAULT_ITEM_MODEL_PATH
@@ -109,15 +122,17 @@ class SiglipPredictor:  # pylint: disable=too-many-instance-attributes
         self.embeddings_path = Path(embeddings_path)
         self.context_embeddings_path = Path(context_embeddings_path)
         self.container_embeddings_path = Path(container_embeddings_path)
-        if use_container_prompts is not None and not isinstance(
-            use_container_prompts, bool
-        ):
-            raise ValueError("Container prompt selection must be a boolean or None.")
-        self._use_container_prompts = (
-            os.getenv("ML_CONTAINER_PROMPTS", "off").lower() == "on"
-            if use_container_prompts is None
-            else use_container_prompts
+        self.organic_embeddings_path = Path(organic_embeddings_path)
+        self._use_container_prompts = _profile_enabled(
+            use_container_prompts, "ML_CONTAINER_PROMPTS"
         )
+        self._use_organic_prompts = _profile_enabled(
+            use_organic_prompts, "ML_ORGANIC_PROMPTS"
+        )
+        if self.use_container_prompts and self.use_organic_prompts:
+            raise ValueError(
+                "Container and organic prompt profiles cannot be combined."
+            )
         self._session = None
         self._text_embeddings = None
         self._context_text_embeddings = None
@@ -129,19 +144,37 @@ class SiglipPredictor:  # pylint: disable=too-many-instance-attributes
         return self._use_container_prompts
 
     @property
+    def use_organic_prompts(self):
+        """Keep this independent experimental profile fixed for the cached session."""
+        return self._use_organic_prompts
+
+    @property
     def text_bank(self):
         """Identify the selected bank, including an unavailable requested bank."""
-        if not self.use_container_prompts:
+        if not self.use_container_prompts and not self.use_organic_prompts:
             return None
+        bank_id, sha256 = (
+            (ORGANIC_BANK_ID, ORGANIC_TEXT_EMBEDDINGS_SHA256)
+            if self.use_organic_prompts
+            else (CONTAINER_BANK_ID, CONTAINER_TEXT_EMBEDDINGS_SHA256)
+        )
         return {
-            "id": CONTAINER_BANK_ID,
+            "id": bank_id,
             "templates": list(PROMPT_TEMPLATES),
-            "sha256": CONTAINER_TEXT_EMBEDDINGS_SHA256,
+            "sha256": sha256,
             "base_embeddings_sha256": TEXT_EMBEDDINGS_SHA256,
         }
 
     def _load_selected_embeddings(self):
         """Never silently substitute primary vectors for a requested new bank."""
+        if self.use_organic_prompts:
+            return _read_embeddings(
+                self.organic_embeddings_path,
+                PROMPT_TEMPLATES,
+                bank_id=ORGANIC_BANK_ID,
+                sha256=ORGANIC_TEXT_EMBEDDINGS_SHA256,
+                descriptions=ORGANIC_ITEM_DESCRIPTIONS,
+            )
         if self.use_container_prompts:
             return _read_embeddings(
                 self.container_embeddings_path,

@@ -195,7 +195,9 @@ def _default_classifiers():
 
     policies = []
     for enabled in (False, True):
-        predictor = SiglipPredictor(use_container_prompts=enabled)
+        predictor = SiglipPredictor(
+            use_container_prompts=enabled, use_organic_prompts=False
+        )
         # Validate both primary banks and existing glass context before any photo.
         predictor._load()  # pylint: disable=protected-access
         predictor._load_context()  # pylint: disable=protected-access

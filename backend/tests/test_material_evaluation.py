@@ -275,8 +275,8 @@ def test_factory_explicitly_selects_banks_preflights_and_keeps_glass_context(
     assert compare_materials._default_classifiers() == ("baseline", *policies)
 
     assert predictors.call_args_list == [
-        call(use_container_prompts=False),
-        call(use_container_prompts=True),
+        call(use_container_prompts=False, use_organic_prompts=False),
+        call(use_container_prompts=True, use_organic_prompts=False),
     ]
     assert policy_factory.call_args_list == [
         call(encoder, context_predictor=encoder.predict_context) for encoder in encoders

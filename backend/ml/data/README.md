@@ -158,3 +158,31 @@ python -m ml.build_item_embeddings --profile containers --source-dir /absolute/p
 The candidate's new independent comparison did not show additional material gains,
 so it remains experimental and disabled by default. See the
 [validation record](../../evaluation/container-validation-outcome.json).
+
+## Optional broad organic profile
+
+`organic_text_embeddings.npz` is **off by default**, enabled only by
+`ML_ORGANIC_PROMPTS=on` or an explicit predictor argument. Bank ID:
+`siglip_broad_organic_v1`; SHA-256:
+`c5985e9452a8c5400e072a6c4b76a8a27a3a27ffe168de184c7e9d659df57ef0`.
+
+It replaces only `food_scraps` with the two-template average for
+`food, including whole fruit or vegetables, leftovers and food scraps`.
+Each text embedding is normalized, averaged, and renormalized into one vector.
+The other 26 vectors, including the leaf and all unsupported descriptions, are
+copied exactly from the original bank. There are still 27 competing entries;
+this does not add frontend classes or extra encoder calls. Model weights, gates
+and glass-context logic are unchanged. Loading verifies the artifact hash,
+description metadata, base-bank hash, source revision, shape and normalization.
+
+```sh
+python -m ml.build_item_embeddings --profile organic --source-dir /absolute/path/to/verified-siglip2-sources
+```
+
+This profile cannot be enabled together with the independent container profile;
+the runtime raises a configuration error rather than choosing a hidden priority.
+The builder protects original, context and container output files. The new bank
+exactly matches the frozen single-description development candidate. It did not
+gain correct organic acceptances in the development regression, so it remains an
+experimental comparison rather than an enabled improvement. See the
+[organic evaluation](../../evaluation/README.md#organic-description-experiment-default-off).

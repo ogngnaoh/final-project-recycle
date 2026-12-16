@@ -244,19 +244,51 @@ def test_model_exception_has_image_context_and_no_partial_report(manifest):
 
 
 def test_factory_distinguishes_baseline_primary_and_candidate(monkeypatch):
-    from ml import adjudication, classifier  # pylint: disable=import-outside-toplevel
+    # pylint: disable=import-outside-toplevel
+    from ml import adjudication, classifier, item_model
 
     policies = Mock(side_effect=["primary-policy", "candidate-policy"])
     images = Mock(side_effect=["baseline", "primary", "enhanced"])
+    primary, enhanced = Mock(), Mock()
+    predictors = Mock(side_effect=[primary, enhanced])
     monkeypatch.setattr(adjudication, "CategoryAdjudicator", policies)
     monkeypatch.setattr(classifier, "ImageClassifier", images)
+    monkeypatch.setattr(item_model, "SiglipPredictor", predictors)
     assert compare_glass._default_classifiers() == ("baseline", "primary", "enhanced")
-    assert policies.call_args_list == [call(enable_glass_context=False), call()]
+    assert (
+        predictors.call_args_list
+        == [call(use_organic_prompts=False, use_container_prompts=False)] * 2
+    )
+    assert policies.call_args_list == [
+        call(primary, enable_glass_context=False),
+        call(enhanced, context_predictor=enhanced.predict_context),
+    ]
     assert images.call_args_list == [
         call(refiner=None),
         call(refiner="primary-policy"),
         call(refiner="candidate-policy"),
     ]
+
+
+@pytest.mark.parametrize("context", ["on", "off"])
+def test_real_factory_ignores_experiments_but_preserves_context_switch(
+    monkeypatch, context
+):
+    monkeypatch.setenv("ML_ORGANIC_PROMPTS", "on")
+    monkeypatch.setenv("ML_CONTAINER_PROMPTS", "on")
+    monkeypatch.setenv("ML_GLASS_CONTEXT", context)
+
+    baseline, primary, enhanced = compare_glass._default_classifiers()
+
+    assert baseline.refiner is None
+    assert primary.refiner.context_predictor is None
+    for model in (primary, enhanced):
+        assert model.refiner.predictor.use_organic_prompts is False
+        assert model.refiner.predictor.use_container_prompts is False
+        assert model.refiner.predictor.text_bank is None
+        assert model.refiner.predictor._session is None
+    expected = enhanced.refiner.predictor.predict_context if context == "on" else None
+    assert enhanced.refiner.context_predictor == expected
 
 
 def test_cli_creates_new_report_without_touching_input(manifest, monkeypatch, capsys):

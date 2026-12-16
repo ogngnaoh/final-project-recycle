@@ -22,6 +22,10 @@ from .item_catalog import (
     ITEM_MODEL_ID,
     ITEM_MODEL_REVISION,
     ITEM_TYPES,
+    ORGANIC_BANK_ID,
+    ORGANIC_FOOD_DESCRIPTION,
+    ORGANIC_ITEM_DESCRIPTIONS,
+    ORGANIC_TEXT_EMBEDDINGS_PATH,
     PROMPT_TEMPLATES,
     TEXT_EMBEDDINGS_PATH,
     TEXT_EMBEDDINGS_SHA256,
@@ -156,20 +160,33 @@ def build_embeddings(
     )
 
 
+def _copy_primary_vectors(output, primary_path, protected_paths):
+    """Verify the source and prevent an optional profile overwriting another bank."""
+    primary_path = Path(primary_path)
+    if output.resolve() in {
+        primary_path.resolve(),
+        *(path.resolve() for path in protected_paths),
+    }:
+        raise ValueError("Prompt profile requires its own output artifact.")
+    return _read_embeddings(
+        primary_path, PROMPT_TEMPLATES, sha256=TEXT_EMBEDDINGS_SHA256
+    ).copy()
+
+
 def build_container_embeddings(
     source_dir: Path, output: Path, *, primary_path=TEXT_EMBEDDINGS_PATH
 ) -> Path:
     """Replace four rows while preserving every other pinned primary vector."""
-    output, primary_path = Path(output), Path(primary_path)
-    if output.resolve() in {
-        primary_path.resolve(),
-        TEXT_EMBEDDINGS_PATH.resolve(),
-        CONTEXT_TEXT_EMBEDDINGS_PATH.resolve(),
-    }:
-        raise ValueError("Container profile requires its own output artifact.")
-    vectors = _read_embeddings(
-        primary_path, PROMPT_TEMPLATES, sha256=TEXT_EMBEDDINGS_SHA256
-    ).copy()
+    output = Path(output)
+    vectors = _copy_primary_vectors(
+        output,
+        primary_path,
+        (
+            TEXT_EMBEDDINGS_PATH,
+            CONTEXT_TEXT_EMBEDDINGS_PATH,
+            ORGANIC_TEXT_EMBEDDINGS_PATH,
+        ),
+    )
     indices = [
         index
         for index, item in enumerate(ITEM_TYPES)
@@ -191,18 +208,58 @@ def build_container_embeddings(
     )
 
 
+def build_organic_embeddings(
+    source_dir: Path, output: Path, *, primary_path=TEXT_EMBEDDINGS_PATH
+) -> Path:
+    """Broaden the food row; copy all other rows from the exact original bank."""
+    output = Path(output)
+    vectors = _copy_primary_vectors(
+        output,
+        primary_path,
+        (
+            TEXT_EMBEDDINGS_PATH,
+            CONTEXT_TEXT_EMBEDDINGS_PATH,
+            CONTAINER_TEXT_EMBEDDINGS_PATH,
+        ),
+    )
+    index = next(
+        index for index, item in enumerate(ITEM_TYPES) if item.key == "food_scraps"
+    )
+    vectors[index] = _build_vectors(
+        Path(source_dir), PROMPT_TEMPLATES, descriptions=[ORGANIC_FOOD_DESCRIPTION]
+    )[0]
+    return _write_bank(
+        output,
+        vectors,
+        PROMPT_TEMPLATES,
+        ORGANIC_ITEM_DESCRIPTIONS,
+        {
+            "bank_id": np.asarray(ORGANIC_BANK_ID),
+            "base_embeddings_sha256": np.asarray(TEXT_EMBEDDINGS_SHA256),
+        },
+    )
+
+
 def main():
     """Rebuild the small committed artifact from explicitly downloaded sources."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-dir", type=Path, required=True)
     parser.add_argument("--output", type=Path)
     parser.add_argument(
-        "--profile", choices=("items", "context", "containers"), default="items"
+        "--profile",
+        choices=("items", "context", "containers", "organic"),
+        default="items",
     )
     args = parser.parse_args()
     if args.profile == "containers":
         result = build_container_embeddings(
             args.source_dir, args.output or CONTAINER_TEXT_EMBEDDINGS_PATH
+        )
+        print(f"Built {args.profile} descriptions: {result}")
+        return
+    if args.profile == "organic":
+        result = build_organic_embeddings(
+            args.source_dir, args.output or ORGANIC_TEXT_EMBEDDINGS_PATH
         )
         print(f"Built {args.profile} descriptions: {result}")
         return

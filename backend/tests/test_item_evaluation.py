@@ -50,6 +50,26 @@ def result(category, item_type, baseline, enhanced):
     }
 
 
+@pytest.mark.parametrize("context", ["on", "off"])
+def test_factory_keeps_original_bank_under_experimental_environment(
+    monkeypatch, context
+):
+    monkeypatch.setenv("ML_ORGANIC_PROMPTS", "on")
+    monkeypatch.setenv("ML_CONTAINER_PROMPTS", "on")
+    monkeypatch.setenv("ML_GLASS_CONTEXT", context)
+
+    baseline, enhanced = compare_items._default_classifiers()
+
+    assert baseline.refiner is None
+    predictor = enhanced.refiner.predictor
+    assert predictor.use_organic_prompts is False
+    assert predictor.use_container_prompts is False
+    assert predictor.text_bank is None
+    assert predictor._session is None
+    expected = predictor.predict_context if context == "on" else None
+    assert enhanced.refiner.context_predictor == expected
+
+
 def test_metrics_count_wrong_broad_labels_and_abstentions_honestly():
     rows = [
         result(

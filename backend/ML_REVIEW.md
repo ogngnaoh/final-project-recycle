@@ -45,9 +45,40 @@ ML_GLASS_CONTEXT=on python -m evaluation.compare_materials --manifest evaluation
 ```
 
 The tool verifies input SHA values and actual bank availability before counting results. Include the
-new `container_text_embeddings.npz` if enabling this profile; all three NPZ files
-should ship with the checkout. Rebuild it with `--profile containers` using the
+new `container_text_embeddings.npz` if enabling this profile. Rebuild it with `--profile containers` using the
 verified source artifacts described in [artifact provenance](ml/data/README.md).
+
+## Organic experiment status
+
+`ML_ORGANIC_PROMPTS=on` enables a separate experimental text bank; it is **off by
+default**. Only the existing food descriptor expands to cover whole fruit or
+vegetables, leftovers and food scraps. All other 26 vectors, the six material
+keys, both model weights, thresholds and glass policy remain unchanged. This is
+a text-description experiment, not training or fine-tuning.
+
+Two predefined variants produced no additional correct organic acceptances on
+the already-seen development regression, so neither passed the development gate.
+The simpler variant was frozen for an exploratory public comparison, not promoted
+as a webcam fix. It restored some already-correct baseline organic predictions
+on controlled-background produce, with no gains in the real-waste group or prior
+webcam organic inputs. The promotion criteria were not met, so default stays off.
+See the [organic evaluation](evaluation/README.md#organic-description-experiment-default-off)
+for the independent source groups, all outcomes and limitations.
+
+After obtaining the pinned public images using the preparation command:
+
+```sh
+python -m evaluation.prepare_organic_sample
+ML_GLASS_CONTEXT=on python -m evaluation.compare_organic --manifest evaluation/organic-holdout-manifest.json --output evaluation/local/organic-review-results.json
+```
+
+For a single photo, use `ML_ITEM_REFINEMENT=auto ML_CONTAINER_PROMPTS=off
+ML_ORGANIC_PROMPTS=on python -m ml --require-refinement /absolute/path/to/photo.jpg`
+on one shell line. Ship `organic_text_embeddings.npz` when enabling this profile.
+Use `ML_ORGANIC_PROMPTS=off` to return to the current bank. Enabling both organic
+and container experiments raises a configuration error; their combined behavior
+has not been evaluated. The comparison tool selects its two banks explicitly and
+checks frozen image hashes, model availability and bank identity.
 
 ## What to review
 
@@ -127,7 +158,7 @@ also fails if the optional model is unavailable. Personal phone/webcam photos
 remain private and are not required to reproduce this public comparison.
 The comparison rejects unavailable attempted context inference as well. Include
 the original and context NPZ files for default behavior, plus the optional
-container NPZ when enabling that experiment; rebuild the auxiliary bank with the
+container or organic NPZ when enabling the respective experiment; rebuild the auxiliary bank with the
 embedding builder's `--profile context` and a verified `--source-dir`. See
 [artifact provenance and complete commands](ml/data/README.md).
 The original frozen `webcam-holdout-*` reports remain historical evidence; a run
@@ -136,8 +167,8 @@ of the current policy is a regression replay, not a new held-out evaluation.
 Run the backend checks:
 
 ```sh
-python -m pytest tests --cov=ml --cov=app --cov=scans --cov=recommendations --cov=seed --cov=evaluation.compare_items --cov=evaluation.prepare_item_sample --cov=evaluation.compare_glass --cov=evaluation.compare_materials --cov-report=term-missing --cov-fail-under=80
-python -m black --check ml evaluation/compare_items.py evaluation/prepare_item_sample.py evaluation/compare_glass.py evaluation/compare_materials.py tests
+python -m pytest tests --cov=ml --cov=app --cov=scans --cov=recommendations --cov=seed --cov=evaluation.compare_items --cov=evaluation.prepare_item_sample --cov=evaluation.compare_glass --cov=evaluation.compare_materials --cov=evaluation.compare_organic --cov=evaluation.prepare_organic_sample --cov-report=term-missing --cov-fail-under=80
+python -m black --check ml evaluation/compare_items.py evaluation/prepare_item_sample.py evaluation/compare_glass.py evaluation/compare_materials.py evaluation/compare_organic.py evaluation/prepare_organic_sample.py tests
 ```
 
 Unit tests deliberately use injected models and do not measure recognition
@@ -286,3 +317,8 @@ confirmation must be measured separately.
 Latest container-experiment checks on 2026-12-15: **536 tests passed, 97.23% coverage**;
 Black passed and ML/evaluation Pylint scored 10.00/10. These are behavior/integrity
 checks, not model-accuracy estimates.
+
+Latest organic-experiment checks on 2026-12-15 EST: **644 tests passed, 97.62%
+coverage**; Black passed and ML/evaluation Pylint scored 10.00/10. The real-model
+comparison evaluated all 31 available public cases with no changes to frozen
+artifacts or labels; it did not meet the candidate's promotion criteria.

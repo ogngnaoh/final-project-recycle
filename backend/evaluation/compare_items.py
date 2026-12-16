@@ -233,8 +233,16 @@ def _default_classifiers():
     from ml.adjudication import (  # pylint: disable=import-outside-toplevel
         CategoryAdjudicator,
     )
+    from ml.item_model import (  # pylint: disable=import-outside-toplevel
+        SiglipPredictor,
+    )
 
-    return ImageClassifier(refiner=None), ImageClassifier(refiner=CategoryAdjudicator())
+    predictor = SiglipPredictor(use_organic_prompts=False, use_container_prompts=False)
+    return ImageClassifier(refiner=None), ImageClassifier(
+        refiner=CategoryAdjudicator(
+            predictor, context_predictor=predictor.predict_context
+        )
+    )
 
 
 def main(argv=None):
