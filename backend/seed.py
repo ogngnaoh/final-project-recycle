@@ -37,16 +37,16 @@ RECOMMENDATIONS = [
         "_id": "paper",
         "disposal": {
             "bin": "Mixed paper and cardboard",
-            "instructions": "Recycle clean ordinary paper and cardboard; keep tissues and paper towels out of mixed paper recycling. Flatten shipping boxes and tie them with twine beside the bin.",
+            "instructions": "Put clean paper in the paper bin. Flatten shipping boxes and tie them with twine beside the bin.",
         },
         "crafts": [
             {
                 "title": "Drawer dividers",
-                "description": "If it is clean, dry, sturdy cardboard, cut strips to fit a drawer and slot them together in a grid.",
+                "description": "Cut cardboard strips to fit a drawer and slot them together in a grid.",
             },
             {
                 "title": "Gift tags",
-                "description": "If it is clean, dry, sturdy paper, cut small rectangles, punch a hole in each and thread with string.",
+                "description": "Cut small rectangles, punch a hole in each and thread with string.",
             },
         ],
     },
@@ -59,11 +59,11 @@ RECOMMENDATIONS = [
         "crafts": [
             {
                 "title": "Pencil holder",
-                "description": "If it is an intact, stable glass jar, wash and dry it, decorate it with tape and fill it with pens.",
+                "description": "Wash and dry the jar, decorate it with tape and fill it with pens.",
             },
             {
                 "title": "Lantern",
-                "description": "If it is an intact, stable glass jar, glue tissue paper shapes to the outside and put a battery tea light inside.",
+                "description": "Glue tissue paper shapes to the outside and put a battery tea light inside.",
             },
         ],
     },
@@ -76,11 +76,11 @@ RECOMMENDATIONS = [
         "crafts": [
             {
                 "title": "Supply tray",
-                "description": "If it is a rigid plastic tray, wash it and use its sections to sort beads or buttons.",
+                "description": "Wash a rigid plastic tray and use its sections to sort beads or buttons.",
             },
             {
                 "title": "Plant saucer",
-                "description": "If it is a rigid, shallow plastic lid, wash it and place it under a small pot to catch drips.",
+                "description": "Wash a shallow plastic lid and place it under a small pot to catch drips.",
             },
         ],
     },

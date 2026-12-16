@@ -16,6 +16,9 @@ from .item_catalog import (
     ITEM_MODEL_REVISION,
     ITEM_MODEL_SHA256,
     ITEM_TYPES,
+    ORGANIC_BANK_ID,
+    ORGANIC_CONCEPTS,
+    ORGANIC_TEXT_EMBEDDINGS_SHA256,
     SIGLIP_LOGIT_BIAS,
     SIGLIP_LOGIT_SCALE,
     TEXT_MODEL_SHA256,
@@ -45,10 +48,10 @@ def _match_score(similarity):
     return float(exponential / (1 + exponential))
 
 
-def _validated_scores(values):
+def _validated_scores(values, items=ITEM_TYPES):
     scores = np.asarray(values, dtype=np.float64)
     if (
-        scores.shape != (len(ITEM_TYPES),)
+        scores.shape != (len(items),)
         or not np.all(np.isfinite(scores))
         or np.any(scores < -1)
         or np.any(scores > 1)
@@ -57,13 +60,13 @@ def _validated_scores(values):
     return scores
 
 
-def _category_scores(scores):
+def _category_scores(scores, items=ITEM_TYPES):
     """Maximum avoids favoring categories merely because they have more labels."""
     return {
         category: float(
             max(
                 scores[index]
-                for index, item in enumerate(ITEM_TYPES)
+                for index, item in enumerate(items)
                 if item.category == category
             )
         )
@@ -71,13 +74,13 @@ def _category_scores(scores):
     }
 
 
-def _view_evidence(name, scores, min_similarity, min_margin):
-    categories = _category_scores(scores)
+def _view_evidence(name, scores, min_similarity, min_margin, items=ITEM_TYPES):
+    categories = _category_scores(scores, items)
     competitors = [
         (category, None, score) for category, score in categories.items()
     ] + [
         (None, item.key, float(scores[index]))
-        for index, item in enumerate(ITEM_TYPES)
+        for index, item in enumerate(items)
         if item.category is None
     ]
     competitors.sort(key=lambda value: -value[2])
@@ -87,7 +90,7 @@ def _view_evidence(name, scores, min_similarity, min_margin):
     best_index = max(
         (
             index
-            for index, item in enumerate(ITEM_TYPES)
+            for index, item in enumerate(items)
             if (
                 item.category == category
                 if category is not None
@@ -96,7 +99,7 @@ def _view_evidence(name, scores, min_similarity, min_margin):
         ),
         key=lambda index: scores[index],
     )
-    best = ITEM_TYPES[best_index]
+    best = items[best_index]
     subtype_margin = float(
         scores[best_index]
         - max(scores[index] for index in ranked if index != best_index)
@@ -114,7 +117,7 @@ def _view_evidence(name, scores, min_similarity, min_margin):
         "category_similarities": categories,
         "candidates": [
             {
-                "item_type": ITEM_TYPES[int(index)].key,
+                "item_type": items[int(index)].key,
                 "similarity": float(scores[index]),
             }
             for index in ranked[:3]
@@ -144,6 +147,7 @@ class CategoryAdjudicator:  # pylint: disable=too-few-public-methods
         min_similarity=0.12,
         min_margin=0.02,
         context_predictor=None,
+        organic_predictor=None,
     ):
         if not math.isfinite(min_similarity) or not -1 <= min_similarity <= 1:
             raise ValueError("Minimum similarity must be finite and in [-1, 1].")
@@ -157,6 +161,11 @@ class CategoryAdjudicator:  # pylint: disable=too-few-public-methods
             context_predictor
             if context_predictor is not None
             else self.predictor.predict_context
+        )
+        self.organic_predictor = (
+            organic_predictor
+            if organic_predictor is not None
+            else self.predictor.predict_organic
         )
 
     def _result(self, base_result):
@@ -224,7 +233,57 @@ class CategoryAdjudicator:  # pylint: disable=too-few-public-methods
                 )
         except Exception as exc:
             raise ModelUnavailableError("Material cross-check is unavailable.") from exc
-        return self._recover_glass(self._adjudicate(result), views)
+        primary = self._recover_glass(self._adjudicate(result), views)
+        return self._recover_organic(primary, views)
+
+    def _recover_organic(self, primary, image_views):
+        """Recover weak organic evidence without changing other returned results."""
+        if primary["status"] != "uncertain" or any(
+            view["qualified"] and view["category"] != "organic"
+            for view in primary["decision"]["views"]
+        ):
+            return primary
+        items = ITEM_TYPES + ORGANIC_CONCEPTS
+        views = []
+        try:
+            for name, image in image_views:
+                scores = _validated_scores(self.organic_predictor(image), items)
+                views.append(
+                    _view_evidence(
+                        name, scores, self.min_similarity, self.min_margin, items
+                    )
+                )
+        except Exception as exc:
+            raise ModelUnavailableError(
+                "Organic material inference is unavailable."
+            ) from exc
+        if not all(
+            view["category"] == "organic" and view["qualified"] for view in views
+        ):
+            return primary
+        bank = {
+            "id": ORGANIC_BANK_ID,
+            "templates": list(CONTEXT_PROMPT_TEMPLATES),
+            "sha256": ORGANIC_TEXT_EMBEDDINGS_SHA256,
+            "base_context_sha256": CONTEXT_TEXT_EMBEDDINGS_SHA256,
+        }
+        recovered = deepcopy(primary)
+        decision = recovered["decision"]
+        decision.update(
+            policy_version="siglip_two_view_v5_organic_recovery",
+            views=views,
+            organic_recovery={"primary_decision": deepcopy(primary["decision"])},
+            text_bank=bank,
+            suggested_item="Organic material",
+            suggested_item_type=None,
+            suggested_category="organic",
+        )
+        decision["model"]["text_bank"] = bank
+        recovered = self._accept(recovered)
+        # Broad concepts establish material, not a fine-grained food/plant subtype.
+        recovered["item_type"] = None
+        decision.update(source="siglip_organic_recovery", reason="organic_recovered")
+        return self._complete(recovered)
 
     def _recover_glass(self, primary, image_views):
         """Only reconsider abstentions whose two original winners are glass.

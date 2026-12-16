@@ -99,12 +99,25 @@ ITEM_TYPES = (
     ),
 )
 
+# Supplemental concepts compete alongside the unchanged context bank. They
+# describe broad organic material, not a confidently identified item subtype.
+ORGANIC_CONCEPTS = (
+    ItemType("organic_fruit", "organic", "Fruit", "a fruit"),
+    ItemType("organic_vegetable", "organic", "Vegetable", "a vegetable"),
+    ItemType("organic_food", "organic", "Food", "food"),
+    ItemType("organic_plant", "organic", "Plant", "a plant"),
+    ItemType(
+        "organic_dried_plant", "organic", "Dried plant material", "dried plant material"
+    ),
+)
+
 PROMPT_TEMPLATES = ("this is a photo of {}.", "a photo of {}.")
 CONTEXT_PROMPT_TEMPLATES = PROMPT_TEMPLATES + (
     "a person holding {}.",
     "a close-up photo of {}.",
 )
 CONTEXT_BANK_ID = "siglip_handheld_closeup_v1"
+ORGANIC_BANK_ID = "siglip_organic_concepts_context_v1"
 ITEM_MODEL_ID = "onnx-community/siglip2-base-patch16-224-ONNX"
 ITEM_MODEL_REVISION = "dedd1e35000301332db9d8d769b3c0f9d5af72ad"
 ITEM_MODEL_FILE = "onnx/vision_model_fp16.onnx"
@@ -130,4 +143,10 @@ CONTEXT_TEXT_EMBEDDINGS_PATH = (
 # Updated only when the reproducible context artifact is rebuilt and reviewed.
 CONTEXT_TEXT_EMBEDDINGS_SHA256 = (
     "021f491c295ecec1e4137c8dc4ecb1886d0477001fb3dad0fa4be9badf63b3fd"
+)
+ORGANIC_TEXT_EMBEDDINGS_PATH = (
+    Path(__file__).with_name("data") / "organic_concept_embeddings.npz"
+)
+ORGANIC_TEXT_EMBEDDINGS_SHA256 = (
+    "40052fdbeccb0e9b4c2e243b6e044922dad8da5bc70cf07c9d5c4c9bc507be8a"
 )

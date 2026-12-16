@@ -16,6 +16,10 @@ Recommendation storage, dashboards, Docker, and CI/CD remain separate team work.
 - For uncertain results where both views favor glass, tries descriptions suited
   to handheld/close-up photos. Both checks still must pass the same gates. This
   uses the same SigLIP encoder, so it is correlated evidence, not a third model.
+- For remaining uncertain results without a qualified competing material, checks
+  five broad food/plant concepts against all context-bank competitors. Both views
+  must pass the same gates for organic recovery. Accepted results and unsuccessful
+  recovery outputs stay unchanged; recovery does not assert a specific item subtype.
 - Keeps detailed `item_type` evidence in the backend without adding frontend
   categories. The original prediction is preserved under `baseline`.
 
@@ -40,13 +44,14 @@ On Windows, activate with `.venv\Scripts\Activate.ps1` in PowerShell.
 For runtime-only installation, use `backend/requirements.txt` instead.
 `python -m ml.download_model` verifies or downloads both required models.
 The CLI check must succeed before treating the classifier as available in that
-runtime. It runs the same integrated pipeline as the backend. Glass-context
-embeddings load only when glass recovery is attempted; an image that does not
-exercise that path does not verify the context artifact.
+runtime. It runs the same integrated pipeline as the backend. Auxiliary embeddings
+load when glass or organic recovery is attempted; an image that does not exercise
+those paths does not verify their artifacts.
 
 The baseline model is about **9 MB**; the SigLIP image encoder is about **186 MB**
 (186,039,516 bytes). The first request includes model-load time;
-SigLIP adds two image-encoder calls, or four when glass recovery is attempted.
+SigLIP adds two image-encoder calls, plus two for each attempted recovery step
+(up to six total). Organic recovery therefore adds latency to eligible uncertain results.
 It is not a live-video/frame-rate guarantee. Each worker loads its own models.
 
 Downloads are explicit setup steps with size/SHA-256 verification and atomic
@@ -55,7 +60,7 @@ and does not require Transformers, PyTorch, or the embedding-build dependencies.
 The ML module does not save uploaded photos. Weights are ignored by Git.
 
 Default files are `backend/models/waste-v1.onnx` and
-`backend/models/item-siglip2-fp16.onnx`. The upgrade also uses both committed NPZ
+`backend/models/item-siglip2-fp16.onnx`. The upgrade also uses three committed NPZ
 files under `backend/ml/data/`; rebuilding text embeddings is not needed.
 For an offline deployment, download weights during build/setup and include or
 mount the verified artifacts. Never download weights inside an image request.
@@ -71,7 +76,7 @@ Model paths can be overridden as listed in `.env.example`. The backend loads
 
 Missing/corrupt artifacts or inference failures encountered by the active path
 cause the CLI check to fail and API requests to return `503 model_unavailable`.
-The context artifact and inference are checked when glass recovery is attempted.
+Auxiliary artifacts and inference are checked when their recovery paths are attempted.
 A weak-evidence decision
 that retains the baseline prediction means both models ran successfully.
 Inspect `decision` for the reason. Move a corrupt artifact aside before
@@ -86,9 +91,8 @@ curl -X POST http://127.0.0.1:5001/classify -F 'image=@/absolute/path/to/item.jp
 `POST /classify` accepts multipart field `image` and does not need MongoDB.
 `/health` checks MongoDB, not model readiness. The existing `/scan` route adds
 recommendation/storage behavior and needs MongoDB and seeded recommendations.
-With MongoDB configured, run `python seed.py` from `backend/` to install or
-refresh the six recommendation records, including the updated material guidance.
-This updates recommendations without deleting saved scans.
+With MongoDB configured, the existing `python seed.py` setup installs the six
+recommendation records. Recommendation data and scan storage are unchanged here.
 Reuse one `ml.ImageClassifier()` per process when calling Python directly.
 
 The six category keys stay **`metal`, `glass`, `paper`, `plastic_bottle`,
@@ -121,7 +125,7 @@ Errors use `{"error":{"code":"invalid_image","message":"..."}}`:
 | 400 | `invalid_image` | Empty, corrupt, truncated, or non-image data |
 | 413 | `image_too_large` | More than 8 MiB, 20 megapixels, or 9 MiB total request |
 | 415 | `unsupported_image` | Not decoded JPEG/PNG/WebP, or animated image |
-| 503 | `model_unavailable` | Required artifact missing/corrupt or inference failure, including attempted glass-context inference |
+| 503 | `model_unavailable` | Required artifact missing/corrupt or inference failure, including attempted glass or organic recovery |
 
 Decoded content is checked independently of the filename/MIME type. Images are
 EXIF-oriented and converted to RGB. Baseline preprocessing uses a 224×224 center

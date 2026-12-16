@@ -18,6 +18,8 @@ from ml.item_catalog import (
     CONTEXT_PROMPT_TEMPLATES,
     ITEM_MODEL_REVISION,
     ITEM_TYPES,
+    ORGANIC_BANK_ID,
+    ORGANIC_CONCEPTS,
     PROMPT_TEMPLATES,
     TEXT_MODEL_SHA256,
 )
@@ -37,15 +39,15 @@ def artifact(monkeypatch, tmp_path):
     return path, payload
 
 
-def embedding_data():
+def embedding_data(items=ITEM_TYPES):
     """Orthogonal normalized text vectors make the cosine result unambiguous."""
-    embeddings = np.zeros((len(ITEM_TYPES), 768), dtype=np.float32)
-    for index in range(len(ITEM_TYPES)):
+    embeddings = np.zeros((len(items), 768), dtype=np.float32)
+    for index in range(len(items)):
         embeddings[index, index] = 1
     return {
-        "keys": np.asarray([item.key for item in ITEM_TYPES]),
+        "keys": np.asarray([item.key for item in items]),
         "revision": np.asarray(ITEM_MODEL_REVISION),
-        "descriptions": np.asarray([item.description for item in ITEM_TYPES]),
+        "descriptions": np.asarray([item.description for item in items]),
         "templates": np.asarray(PROMPT_TEMPLATES),
         "embeddings": embeddings,
         "text_model_sha256": np.asarray(TEXT_MODEL_SHA256),
@@ -511,6 +513,210 @@ def test_context_bank_cannot_be_used_as_primary_bank(
         SiglipPredictor(path, context_path).predict(Image.new("RGB", (8, 8)))
 
     session.run.assert_not_called()
+
+
+def organic_embedding_data():
+    """Keep supplemental concept vectors separate from the 27 context rows."""
+    data = embedding_data(ORGANIC_CONCEPTS)
+    data["templates"] = np.asarray(CONTEXT_PROMPT_TEMPLATES)
+    data["bank_id"] = np.asarray(ORGANIC_BANK_ID)
+    return data
+
+
+def save_organic_bank(path, data, monkeypatch):
+    """Pin fixture bytes while retaining independent organic digest validation."""
+    np.savez(path, **data)
+    monkeypatch.setattr(
+        item_model,
+        "ORGANIC_TEXT_EMBEDDINGS_SHA256",
+        hashlib.sha256(path.read_bytes()).hexdigest(),
+    )
+
+
+@pytest.fixture
+def supplemental_banks(tmp_path, monkeypatch):
+    context_path = tmp_path / "context.npz"
+    organic_path = tmp_path / "organic.npz"
+    save_context_bank(context_path, context_embedding_data(), monkeypatch)
+    save_organic_bank(organic_path, organic_embedding_data(), monkeypatch)
+    return {
+        "context_embeddings_path": context_path,
+        "organic_embeddings_path": organic_path,
+    }
+
+
+def test_organic_scoring_keeps_all_context_competitors_and_primary_unchanged(
+    artifact, embeddings_path, runtime, supplemental_banks
+):
+    path, _ = artifact
+    _, factory = runtime
+    predictor = SiglipPredictor(path, embeddings_path, **supplemental_banks)
+    image = Image.new("RGB", (8, 8))
+    primary = predictor.predict(image)
+    context = predictor.predict_context(image)
+
+    organic = predictor.predict_organic(image)
+
+    assert organic.shape == (len(ITEM_TYPES) + len(ORGANIC_CONCEPTS),)
+    np.testing.assert_array_equal(organic[: len(ITEM_TYPES)], context)
+    np.testing.assert_array_equal(organic[len(ITEM_TYPES) :], [1, 0, 0, 0, 0])
+    np.testing.assert_array_equal(predictor.predict(image), primary)
+    np.testing.assert_array_equal(predictor.predict_context(image), context)
+    factory.assert_called_once()
+
+
+def test_concurrent_primary_context_and_organic_load_share_one_session(
+    artifact, embeddings_path, runtime, supplemental_banks
+):
+    path, _ = artifact
+    _, factory = runtime
+    predictor = SiglipPredictor(path, embeddings_path, **supplemental_banks)
+    image = Image.new("RGB", (8, 8))
+    methods = [predictor.predict, predictor.predict_context, predictor.predict_organic]
+
+    with ThreadPoolExecutor(max_workers=8) as executor:
+        results = list(executor.map(lambda predict: predict(image), methods * 8))
+
+    factory.assert_called_once()
+    for offset in range(0, len(results), 3):
+        primary, context, organic = results[offset : offset + 3]
+        assert np.argmax(primary) == 0
+        assert np.argmax(context) == 1
+        np.testing.assert_array_equal(organic[: len(ITEM_TYPES)], context)
+        np.testing.assert_array_equal(organic[len(ITEM_TYPES) :], [1, 0, 0, 0, 0])
+
+
+@pytest.mark.parametrize(
+    "invalid",
+    [
+        "keys",
+        "descriptions",
+        "revision",
+        "templates",
+        "text_model_sha256",
+        "bank_id",
+        "missing_metadata",
+        "row_count",
+        "shape",
+        "nan",
+        "infinity",
+        "unnormalized",
+        "zero_vector",
+    ],
+)
+def test_invalid_organic_bank_cannot_replace_primary_or_context(
+    artifact, embeddings_path, runtime, supplemental_banks, monkeypatch, invalid
+):
+    path, _ = artifact
+    session, factory = runtime
+    data = organic_embedding_data()
+    if invalid in {"keys", "descriptions"}:
+        data[invalid] = data[invalid][::-1]
+    elif invalid == "templates":
+        data[invalid] = np.asarray(PROMPT_TEMPLATES)
+    elif invalid in {"revision", "text_model_sha256", "bank_id"}:
+        data[invalid] = np.asarray("wrong-bank-metadata")
+    elif invalid == "missing_metadata":
+        del data["bank_id"]
+    elif invalid == "row_count":
+        data["embeddings"] = data["embeddings"][:-1]
+    elif invalid == "shape":
+        data["embeddings"] = data["embeddings"][:, :-1]
+    elif invalid in {"nan", "infinity"}:
+        data["embeddings"][0, 0] = np.nan if invalid == "nan" else np.inf
+    elif invalid == "unnormalized":
+        data["embeddings"][0] *= 2
+    else:
+        data["embeddings"][0] = 0
+    save_organic_bank(supplemental_banks["organic_embeddings_path"], data, monkeypatch)
+    predictor = SiglipPredictor(path, embeddings_path, **supplemental_banks)
+    image = Image.new("RGB", (8, 8))
+    primary = predictor.predict(image)
+    context = predictor.predict_context(image)
+
+    with pytest.raises(ModelUnavailableError, match="load organic"):
+        predictor.predict_organic(image)
+
+    assert predictor._organic_text_embeddings is None
+    np.testing.assert_array_equal(predictor.predict(image), primary)
+    np.testing.assert_array_equal(predictor.predict_context(image), context)
+    assert session.run.call_count == 4
+    factory.assert_called_once()
+
+
+@pytest.mark.parametrize("damage", ["missing", "wrong_digest", "corrupt_npz"])
+def test_unavailable_organic_bank_fails_without_fallback_or_disabling_other_banks(
+    artifact, embeddings_path, runtime, supplemental_banks, monkeypatch, damage
+):
+    path, _ = artifact
+    session, _ = runtime
+    organic_path = supplemental_banks["organic_embeddings_path"]
+    if damage == "missing":
+        organic_path.unlink()
+    elif damage == "wrong_digest":
+        organic_path.write_bytes(organic_path.read_bytes() + b"changed")
+    else:
+        organic_path.write_bytes(b"not an npz")
+        monkeypatch.setattr(
+            item_model,
+            "ORGANIC_TEXT_EMBEDDINGS_SHA256",
+            hashlib.sha256(organic_path.read_bytes()).hexdigest(),
+        )
+    predictor = SiglipPredictor(path, embeddings_path, **supplemental_banks)
+    image = Image.new("RGB", (8, 8))
+
+    with pytest.raises(ModelUnavailableError, match="load organic"):
+        predictor.predict_organic(image)
+    session.run.assert_not_called()
+    assert predictor.predict(image)[0] == 1
+    assert predictor.predict_context(image)[1] == 1
+
+
+def test_organic_load_can_retry_after_artifact_becomes_available(
+    artifact, embeddings_path, runtime, supplemental_banks, monkeypatch
+):
+    path, _ = artifact
+    _, factory = runtime
+    organic_path = supplemental_banks["organic_embeddings_path"]
+    organic_path.unlink()
+    predictor = SiglipPredictor(path, embeddings_path, **supplemental_banks)
+    image = Image.new("RGB", (8, 8))
+
+    with pytest.raises(ModelUnavailableError, match="load organic"):
+        predictor.predict_organic(image)
+    save_organic_bank(organic_path, organic_embedding_data(), monkeypatch)
+
+    assert predictor.predict_organic(image)[len(ITEM_TYPES)] == 1
+    factory.assert_called_once()
+
+
+def test_organic_scoring_requires_verified_context_bank(
+    artifact, embeddings_path, runtime, supplemental_banks
+):
+    path, _ = artifact
+    session, _ = runtime
+    supplemental_banks["context_embeddings_path"].unlink()
+    predictor = SiglipPredictor(path, embeddings_path, **supplemental_banks)
+
+    with pytest.raises(ModelUnavailableError, match="load context"):
+        predictor.predict_organic(Image.new("RGB", (8, 8)))
+
+    assert predictor._organic_text_embeddings is None
+    session.run.assert_not_called()
+
+
+def test_organic_inference_failure_has_no_partial_scores_or_fallback(
+    artifact, embeddings_path, runtime, supplemental_banks
+):
+    path, _ = artifact
+    session, _ = runtime
+    session.run.side_effect = RuntimeError("private runtime error")
+    predictor = SiglipPredictor(path, embeddings_path, **supplemental_banks)
+
+    with pytest.raises(ModelUnavailableError, match="inference failed") as raised:
+        predictor.predict_organic(Image.new("RGB", (8, 8)))
+
+    assert "private runtime" not in str(raised.value)
 
 
 def test_existing_valid_download_is_reused_without_network(artifact, monkeypatch):

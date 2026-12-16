@@ -19,6 +19,10 @@ from .item_catalog import (
     ITEM_MODEL_REVISION,
     ITEM_MODEL_SHA256,
     ITEM_TYPES,
+    ORGANIC_BANK_ID,
+    ORGANIC_CONCEPTS,
+    ORGANIC_TEXT_EMBEDDINGS_PATH,
+    ORGANIC_TEXT_EMBEDDINGS_SHA256,
     PROMPT_TEMPLATES,
     TEXT_EMBEDDINGS_PATH,
     TEXT_MODEL_SHA256,
@@ -48,18 +52,18 @@ def preprocess_item_image(image: Image.Image) -> np.ndarray:
     )
 
 
-def _read_embeddings(path, templates, *, bank_id=None, sha256=None):
+def _read_embeddings(path, templates, *, items=ITEM_TYPES, bank_id=None, sha256=None):
     """Validate a complete text bank before making any of its vectors available."""
     if sha256 is not None:
         with Path(path).open("rb") as stream:
             if hashlib.file_digest(stream, "sha256").hexdigest() != sha256:
-                raise ValueError("Unverified context text embeddings.")
+                raise ValueError("Unverified text embeddings.")
     with np.load(path, allow_pickle=False) as data:
         if (
-            np.asarray(data["keys"]).tolist() != [item.key for item in ITEM_TYPES]
+            np.asarray(data["keys"]).tolist() != [item.key for item in items]
             or str(data["revision"]) != ITEM_MODEL_REVISION
             or np.asarray(data["descriptions"]).tolist()
-            != [item.description for item in ITEM_TYPES]
+            != [item.description for item in items]
             or np.asarray(data["templates"]).tolist() != list(templates)
             or str(data["text_model_sha256"]) != TEXT_MODEL_SHA256
         ):
@@ -68,7 +72,7 @@ def _read_embeddings(path, templates, *, bank_id=None, sha256=None):
             raise ValueError("Unexpected text bank identity.")
         embeddings = np.asarray(data["embeddings"], dtype=np.float32)
     if (
-        embeddings.shape != (len(ITEM_TYPES), 768)
+        embeddings.shape != (len(items), 768)
         or not np.all(np.isfinite(embeddings))
         or not np.allclose(np.linalg.norm(embeddings, axis=1), 1, atol=1e-4)
     ):
@@ -76,7 +80,7 @@ def _read_embeddings(path, templates, *, bank_id=None, sha256=None):
     return embeddings
 
 
-class SiglipPredictor:  # pylint: disable=too-few-public-methods
+class SiglipPredictor:  # pylint: disable=too-many-instance-attributes
     """Load one image session; text descriptions are encoded once at build time."""
 
     def __init__(
@@ -85,15 +89,18 @@ class SiglipPredictor:  # pylint: disable=too-few-public-methods
         embeddings_path=TEXT_EMBEDDINGS_PATH,
         *,
         context_embeddings_path=CONTEXT_TEXT_EMBEDDINGS_PATH,
+        organic_embeddings_path=ORGANIC_TEXT_EMBEDDINGS_PATH,
     ):
         self.model_path = Path(
             model_path or os.getenv("ML_ITEM_MODEL_PATH") or DEFAULT_ITEM_MODEL_PATH
         )
         self.embeddings_path = Path(embeddings_path)
         self.context_embeddings_path = Path(context_embeddings_path)
+        self.organic_embeddings_path = Path(organic_embeddings_path)
         self._session = None
         self._text_embeddings = None
         self._context_text_embeddings = None
+        self._organic_text_embeddings = None
         self._lock = Lock()
 
     def _load(self):
@@ -167,6 +174,32 @@ class SiglipPredictor:  # pylint: disable=too-few-public-methods
     def predict_context(self, image: Image.Image) -> np.ndarray:
         """Score the auxiliary bank with the same verified image encoder session."""
         embeddings = self._load_context()
+        return self._predict_scores(self._session, image, embeddings)
+
+    def _load_organic(self):
+        """Append verified organic concepts to all unchanged context competitors."""
+        context = self._load_context()
+        with self._lock:
+            if self._organic_text_embeddings is None:
+                try:
+                    concepts = _read_embeddings(
+                        self.organic_embeddings_path,
+                        CONTEXT_PROMPT_TEMPLATES,
+                        items=ORGANIC_CONCEPTS,
+                        bank_id=ORGANIC_BANK_ID,
+                        sha256=ORGANIC_TEXT_EMBEDDINGS_SHA256,
+                    )
+                    embeddings = np.concatenate((context, concepts), axis=0)
+                except Exception as exc:  # pylint: disable=broad-exception-caught
+                    raise ModelUnavailableError(
+                        "Unable to load organic text embeddings."
+                    ) from exc
+                self._organic_text_embeddings = embeddings
+        return self._organic_text_embeddings
+
+    def predict_organic(self, image: Image.Image) -> np.ndarray:
+        """Score all context items plus five concepts with the shared image encoder."""
+        embeddings = self._load_organic()
         return self._predict_scores(self._session, image, embeddings)
 
     @staticmethod

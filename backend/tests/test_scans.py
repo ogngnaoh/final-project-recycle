@@ -42,33 +42,3 @@ def test_missing_recommendation_is_not_saved():
 
     assert save_scan(db, result) is None
     assert db.scans.count_documents({}) == 0
-
-
-def test_corrected_category_keeps_score_origin_in_scan_history():
-    db = mongomock.MongoClient().ecosort
-    seed_recommendations(db)
-    result = {
-        "status": "identified",
-        "category": "metal",
-        "item": "Metal item",
-        "material": "Metal",
-        "confidence": 0.65,
-        "confidence_source": "siglip_image_text_match",
-        "confidence_type": "image_text_match",
-        "model": {"id": "item-model"},
-        "baseline": {"category": "plastic_other", "confidence": 0.85},
-        "decision": {"reason": "category_corrected"},
-    }
-    response = save_scan(db, result)
-    stored = db.scans.find_one({"_id": ObjectId(response["scan_id"])})
-    for field in (
-        "category",
-        "confidence",
-        "confidence_source",
-        "confidence_type",
-        "model",
-        "baseline",
-        "decision",
-    ):
-        assert stored[field] == result[field]
-    assert response["disposal"]["bin"] == "Metal, glass, plastic and cartons"

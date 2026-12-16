@@ -18,6 +18,9 @@ from .item_catalog import (
     ITEM_MODEL_ID,
     ITEM_MODEL_REVISION,
     ITEM_TYPES,
+    ORGANIC_BANK_ID,
+    ORGANIC_CONCEPTS,
+    ORGANIC_TEXT_EMBEDDINGS_PATH,
     PROMPT_TEMPLATES,
     TEXT_EMBEDDINGS_PATH,
     TEXT_MODEL_FILE,
@@ -46,7 +49,9 @@ def _verify_sources(source_dir: Path) -> None:
             raise ValueError(f"Unverified source artifact: {name}")
 
 
-def _tokenize_prompts(source_dir: Path, templates=PROMPT_TEMPLATES) -> np.ndarray:
+def _tokenize_prompts(
+    source_dir: Path, templates=PROMPT_TEMPLATES, *, items=ITEM_TYPES
+) -> np.ndarray:
     """Use the pinned tokenizer to encode the fixed item/template ordering."""
     from tokenizers import Tokenizer  # pylint: disable=import-outside-toplevel
 
@@ -54,9 +59,7 @@ def _tokenize_prompts(source_dir: Path, templates=PROMPT_TEMPLATES) -> np.ndarra
     tokenizer.enable_padding(length=64, pad_id=0, pad_token="<pad>")
     tokenizer.enable_truncation(max_length=64)
     prompts = [
-        template.format(item.description)
-        for item in ITEM_TYPES
-        for template in templates
+        template.format(item.description) for item in items for template in templates
     ]
     return np.asarray(
         [encoding.ids for encoding in tokenizer.encode_batch(prompts)], dtype=np.int64
@@ -91,7 +94,12 @@ def _encode_vectors(
 
 
 def build_embeddings(
-    source_dir: Path, output: Path, *, templates=PROMPT_TEMPLATES, bank_id=None
+    source_dir: Path,
+    output: Path,
+    *,
+    templates=PROMPT_TEMPLATES,
+    bank_id=None,
+    items=ITEM_TYPES,
 ) -> Path:
     """Encode each fixed description with one explicit, reproducible template bank."""
     # This import is deliberately optional outside the serving path.
@@ -100,9 +108,10 @@ def build_embeddings(
     source_dir, output = Path(source_dir), Path(output)
     _verify_sources(source_dir)
     templates = tuple(templates)
+    items = tuple(items)
     if not templates:
         raise ValueError("At least one prompt template is required.")
-    tokens = _tokenize_prompts(source_dir, templates)
+    tokens = _tokenize_prompts(source_dir, templates, items=items)
     options = ort.SessionOptions()
     options.intra_op_num_threads = 1
     session = ort.InferenceSession(
@@ -116,8 +125,8 @@ def build_embeddings(
     np.savez_compressed(
         output,
         embeddings=vectors,
-        keys=np.asarray([item.key for item in ITEM_TYPES]),
-        descriptions=np.asarray([item.description for item in ITEM_TYPES]),
+        keys=np.asarray([item.key for item in items]),
+        descriptions=np.asarray([item.description for item in items]),
         templates=np.asarray(templates),
         revision=np.asarray(ITEM_MODEL_REVISION),
         source=np.asarray(ITEM_MODEL_ID),
@@ -132,17 +141,32 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-dir", type=Path, required=True)
     parser.add_argument("--output", type=Path)
-    parser.add_argument("--profile", choices=("items", "context"), default="items")
-    args = parser.parse_args()
-    context = args.profile == "context"
-    output = args.output or (
-        CONTEXT_TEXT_EMBEDDINGS_PATH if context else TEXT_EMBEDDINGS_PATH
+    parser.add_argument(
+        "--profile", choices=("items", "context", "organic"), default="items"
     )
+    args = parser.parse_args()
+    profiles = {
+        "items": (TEXT_EMBEDDINGS_PATH, PROMPT_TEMPLATES, None, ITEM_TYPES),
+        "context": (
+            CONTEXT_TEXT_EMBEDDINGS_PATH,
+            CONTEXT_PROMPT_TEMPLATES,
+            CONTEXT_BANK_ID,
+            ITEM_TYPES,
+        ),
+        "organic": (
+            ORGANIC_TEXT_EMBEDDINGS_PATH,
+            CONTEXT_PROMPT_TEMPLATES,
+            ORGANIC_BANK_ID,
+            ORGANIC_CONCEPTS,
+        ),
+    }
+    default_output, templates, bank_id, items = profiles[args.profile]
     result = build_embeddings(
         args.source_dir,
-        output,
-        templates=CONTEXT_PROMPT_TEMPLATES if context else PROMPT_TEMPLATES,
-        bank_id=CONTEXT_BANK_ID if context else None,
+        args.output or default_output,
+        templates=templates,
+        bank_id=bank_id,
+        items=items,
     )
     print(f"Built {args.profile} descriptions: {result}")
 

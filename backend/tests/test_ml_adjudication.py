@@ -23,6 +23,8 @@ from ml.item_catalog import (
     ITEM_MODEL_REVISION,
     ITEM_MODEL_SHA256,
     ITEM_TYPES,
+    ORGANIC_BANK_ID,
+    ORGANIC_CONCEPTS,
     SIGLIP_LOGIT_BIAS,
     SIGLIP_LOGIT_SCALE,
     TEXT_MODEL_SHA256,
@@ -64,7 +66,16 @@ def predictor(*views):
     instance = Mock()
     instance.predict.side_effect = list(views)
     instance.predict_context.return_value = similarities()
+    instance.predict_organic.return_value = organic_similarities()
     return instance
+
+
+def organic_similarities(**values):
+    items = ITEM_TYPES + ORGANIC_CONCEPTS
+    scores = np.full(len(items), 0.03, dtype=np.float64)
+    for key, value in values.items():
+        scores[next(i for i, item in enumerate(items) if item.key == key)] = value
+    return scores
 
 
 def assert_original_fields(result, original):
@@ -379,6 +390,7 @@ def test_existing_item_evidence_retains_legacy_weak_baseline_fallback(image_byte
     result = CategoryAdjudicator(model).refine(image_bytes, original)
     assert_original_fields(result, original)
     assert result["decision"]["status"] == "fallback"
+    model.predict_organic.assert_not_called()
 
 
 def test_context_recovers_only_glass_and_preserves_primary_evidence(image_bytes):
@@ -387,9 +399,10 @@ def test_context_recovers_only_glass_and_preserves_primary_evidence(image_bytes)
         side_effect=[similarities(glass_jar=0.16), similarities(glass_jar=0.15)]
     )
     original = baseline("organic")
-    result = CategoryAdjudicator(
-        predictor(weak, weak), context_predictor=context
-    ).refine(image_bytes, original)
+    model = predictor(weak, weak)
+    result = CategoryAdjudicator(model, context_predictor=context).refine(
+        image_bytes, original
+    )
 
     assert result["status"] == "identified"
     assert result["category"] == "glass"
@@ -419,6 +432,7 @@ def test_context_recovers_only_glass_and_preserves_primary_evidence(image_bytes)
     assert result["refinement"]["reason"] == decision["reason"]
     assert result["model"] == decision["model"] == result["refinement"]["model"]
     assert context.call_count == 2
+    model.predict_organic.assert_not_called()
     json.dumps(result, allow_nan=False)
 
 
@@ -790,3 +804,135 @@ def test_invalid_image_is_rejected_before_either_model_view():
         CategoryAdjudicator(model).refine(b"not an image", baseline())
     model.predict.assert_not_called()
     model.predict_context.assert_not_called()
+    model.predict_organic.assert_not_called()
+
+
+def test_organic_recovery_requires_two_views_and_returns_only_broad_material(
+    image_bytes,
+):
+    original = baseline("organic", uncertain=True)
+    unchanged = deepcopy(original)
+    weak = similarities(food_scraps=0.09)
+    model = predictor(weak, weak)
+    model.predict_organic.side_effect = [
+        organic_similarities(organic_fruit=0.16),
+        organic_similarities(organic_vegetable=0.15),
+    ]
+
+    result = CategoryAdjudicator(model).refine(image_bytes, original)
+
+    assert result["status"] == "identified"
+    assert result["category"] == "organic"
+    assert result["item"] == "Organic material"
+    assert result["item_type"] is None
+    assert result["baseline"] == unchanged == original
+    assert result["decision"]["source"] == "siglip_organic_recovery"
+    assert result["decision"]["text_bank"]["id"] == ORGANIC_BANK_ID
+    assert (
+        result["decision"]["organic_recovery"]["primary_decision"]["views"][0][
+            "similarity"
+        ]
+        == 0.09
+    )
+    assert result["confidence_category"] == "organic"
+    assert result["confidence"] == pytest.approx(
+        1 / (1 + math.exp(-(SIGLIP_LOGIT_SCALE * 0.15 + SIGLIP_LOGIT_BIAS)))
+    )
+    assert [call.args[0].size for call in model.predict_organic.call_args_list] == [
+        (100, 80),
+        (85, 68),
+    ]
+    json.dumps(result, allow_nan=False)
+
+
+@pytest.mark.parametrize("concept", [item.key for item in ORGANIC_CONCEPTS])
+def test_generic_organic_concept_is_not_exposed_as_confirmed_subtype(
+    image_bytes, concept
+):
+    weak = similarities(food_scraps=0.09)
+    model = predictor(weak, weak)
+    model.predict_organic.return_value = organic_similarities(**{concept: 0.2})
+    result = CategoryAdjudicator(model).refine(
+        image_bytes, baseline("organic", uncertain=True)
+    )
+    assert result["category"] == "organic"
+    assert result["item_type"] is None
+
+
+@pytest.mark.parametrize("kind", ["similarity", "margin", "other_material", "negative"])
+def test_one_failed_organic_view_preserves_complete_previous_result(image_bytes, kind):
+    weak = similarities(food_scraps=0.09)
+    original = baseline("organic", uncertain=True)
+    expected = CategoryAdjudicator(predictor(weak, weak)).refine(image_bytes, original)
+    first = organic_similarities(organic_fruit=0.2)
+    second = {
+        "similarity": organic_similarities(organic_fruit=0.119),
+        "margin": organic_similarities(organic_fruit=0.2, paper_sheet=0.19),
+        "other_material": organic_similarities(organic_fruit=0.2, plastic_bag=0.23),
+        "negative": organic_similarities(organic_fruit=0.2, clothing=0.23),
+    }[kind]
+    model = predictor(weak, weak)
+    model.predict_organic.side_effect = [first, second]
+    assert CategoryAdjudicator(model).refine(image_bytes, original) == expected
+
+
+@pytest.mark.parametrize(
+    "winner",
+    [
+        "beverage_can",
+        "glass_bottle",
+        "paper_sheet",
+        "plastic_bottle",
+        "plastic_bag",
+        "food_scraps",
+    ],
+)
+def test_organic_recovery_never_changes_already_accepted_results(image_bytes, winner):
+    strong = similarities(**{winner: 0.2})
+    original = baseline("organic", uncertain=True)
+    expected = CategoryAdjudicator(predictor(strong, strong)).refine(
+        image_bytes, original
+    )
+    model = predictor(strong, strong)
+    model.predict_organic.side_effect = AssertionError(
+        "Must not recheck an accepted result"
+    )
+    assert CategoryAdjudicator(model).refine(image_bytes, original) == expected
+    model.predict_organic.assert_not_called()
+
+
+@pytest.mark.parametrize("winner", ["plastic_bag", "background", "beverage_carton"])
+def test_organic_recovery_does_not_override_a_qualified_nonorganic_view(
+    image_bytes, winner
+):
+    model = predictor(similarities(**{winner: 0.2}), similarities(food_scraps=0.1))
+    result = CategoryAdjudicator(model).refine(
+        image_bytes, baseline("organic", uncertain=True)
+    )
+    assert result["status"] == "uncertain"
+    model.predict_organic.assert_not_called()
+
+
+@pytest.mark.parametrize("failure", ["exception", "length", "nan"])
+def test_organic_inference_failures_return_model_unavailable_not_partial_success(
+    image_bytes, failure
+):
+    weak = similarities(food_scraps=0.09)
+    model = predictor(weak, weak)
+    good = organic_similarities(organic_fruit=0.2)
+    bad = good.copy()
+    if failure == "exception":
+        bad = RuntimeError("private model path")
+    elif failure == "length":
+        bad = bad[:-1]
+    else:
+        bad[-1] = np.nan
+    model.predict_organic.side_effect = [good, bad]
+    original = baseline("organic", uncertain=True)
+    unchanged = deepcopy(original)
+    with pytest.raises(
+        ModelUnavailableError, match="Organic material inference"
+    ) as error:
+        CategoryAdjudicator(model).refine(image_bytes, original)
+    assert "private model path" not in str(error.value)
+    assert original == unchanged
