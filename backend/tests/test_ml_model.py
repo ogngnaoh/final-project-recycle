@@ -242,14 +242,53 @@ def test_failed_download_removes_partial_file(weights, tmp_path, monkeypatch, fa
 
 def test_download_cli_accepts_explicit_output(tmp_path, monkeypatch, capsys):
     destination = tmp_path / "model.onnx"
+    cross_check = tmp_path / "cross-check.onnx"
     installer = Mock(return_value=destination)
+    cross_check_installer = Mock(return_value=cross_check)
     monkeypatch.setattr(download, "download_model", installer)
+    monkeypatch.setattr(download, "download_item_model", cross_check_installer)
+    monkeypatch.setenv("ML_ITEM_MODEL_PATH", str(cross_check))
     monkeypatch.setattr(sys, "argv", ["download_model", "--output", str(destination)])
 
     download.main()
 
     installer.assert_called_once_with(destination)
-    assert str(destination) in capsys.readouterr().out
+    cross_check_installer.assert_called_once_with(cross_check)
+    output = capsys.readouterr().out
+    assert str(destination) in output
+    assert str(cross_check) in output
+
+
+def test_download_cli_verifies_both_default_models(monkeypatch):
+    baseline = Mock(return_value=download.DEFAULT_MODEL_PATH)
+    cross_check = Mock(return_value=download.DEFAULT_ITEM_MODEL_PATH)
+    monkeypatch.setattr(download, "download_model", baseline)
+    monkeypatch.setattr(download, "download_item_model", cross_check)
+    monkeypatch.delenv("ML_MODEL_PATH", raising=False)
+    monkeypatch.delenv("ML_ITEM_MODEL_PATH", raising=False)
+    monkeypatch.setattr(sys, "argv", ["download_model"])
+
+    download.main()
+
+    baseline.assert_called_once_with(download.DEFAULT_MODEL_PATH)
+    cross_check.assert_called_once_with(download.DEFAULT_ITEM_MODEL_PATH)
+
+
+def test_download_cli_does_not_report_success_for_partial_install(monkeypatch, capsys):
+    monkeypatch.setattr(
+        download, "download_model", Mock(return_value=Path("base.onnx"))
+    )
+    monkeypatch.setattr(
+        download,
+        "download_item_model",
+        Mock(side_effect=ModelUnavailableError("Cross-check model unavailable")),
+    )
+    monkeypatch.setattr(sys, "argv", ["download_model"])
+
+    with pytest.raises(ModelUnavailableError, match="Cross-check model unavailable"):
+        download.main()
+
+    assert capsys.readouterr().out == ""
 
 
 def test_classification_cli_bounds_read_and_prints_json(tmp_path, monkeypatch, capsys):

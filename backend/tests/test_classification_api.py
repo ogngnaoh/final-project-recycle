@@ -11,6 +11,7 @@ from flask import Flask
 from PIL import Image, PngImagePlugin
 
 from ml import preprocessing
+from ml.adjudication import CategoryAdjudicator
 from ml.classifier import ImageClassifier
 from ml.errors import (
     ImageTooLargeError,
@@ -18,6 +19,7 @@ from ml.errors import (
     ModelUnavailableError,
     UnsupportedImageError,
 )
+from ml.item_catalog import ITEM_TYPES
 from ml.preprocessing import MAX_IMAGE_BYTES
 from ml.routes import MAX_REQUEST_BYTES, create_classification_blueprint
 
@@ -214,12 +216,96 @@ def predictor_fixture():
 
 
 @pytest.fixture(name="decoding_client")
-def decoding_client_fixture(predictor):
+def decoding_client_fixture(predictor, baseline_refiner):
     """Build a route with real image validation and probability interpretation."""
     app = Flask(__name__)
     app.config["TESTING"] = True
-    app.register_blueprint(create_classification_blueprint(ImageClassifier(predictor)))
+    app.register_blueprint(
+        create_classification_blueprint(
+            ImageClassifier(predictor, refiner=baseline_refiner)
+        )
+    )
     return app.test_client()
+
+
+def item_scores(item_type, similarity):
+    """Supply one deterministic item winner without installed model weights."""
+    scores = np.full(len(ITEM_TYPES), 0.03)
+    index = next(
+        index for index, item in enumerate(ITEM_TYPES) if item.key == item_type
+    )
+    scores[index] = similarity
+    return scores
+
+
+@pytest.mark.parametrize("failure_stage", ["primary", "context"])
+def test_required_model_failure_returns_safe_503(predictor, failure_stage):
+    """Required adjudication failures cannot escape as baseline HTTP successes."""
+    private_detail = "/private/model/path: internal failure details"
+    item_predictor = Mock()
+    context_predictor = Mock()
+    if failure_stage == "primary":
+        item_predictor.predict.side_effect = ModelUnavailableError(private_detail)
+    else:
+        item_predictor.predict.return_value = item_scores("glass_bottle", 0.11)
+        context_predictor.side_effect = ModelUnavailableError(private_detail)
+    classifier = ImageClassifier(
+        predictor,
+        refiner=CategoryAdjudicator(
+            item_predictor, context_predictor=context_predictor
+        ),
+    )
+    app = Flask(__name__)
+    app.config["TESTING"] = True
+    app.register_blueprint(create_classification_blueprint(classifier))
+
+    response = upload(app.test_client(), encoded_image())
+
+    assert response.status_code == 503
+    assert response.is_json
+    assert response.get_json() == {
+        "error": {
+            "code": "model_unavailable",
+            "message": (
+                "Image classification is temporarily unavailable. Please try again later."
+            ),
+        }
+    }
+    assert private_detail not in response.get_data(as_text=True)
+    predictor.predict.assert_called_once()
+    if failure_stage == "primary":
+        item_predictor.predict.assert_called_once()
+        context_predictor.assert_not_called()
+    else:
+        assert item_predictor.predict.call_count == 2
+        context_predictor.assert_called_once()
+
+
+def test_api_returns_required_adjudication_result(predictor):
+    """The real classifier exposes the adjudicated category and baseline evidence."""
+    item_predictor = Mock()
+    item_predictor.predict.return_value = item_scores("plastic_bottle", 0.2)
+    context_predictor = Mock()
+    classifier = ImageClassifier(
+        predictor,
+        refiner=CategoryAdjudicator(
+            item_predictor, context_predictor=context_predictor
+        ),
+    )
+    app = Flask(__name__)
+    app.config["TESTING"] = True
+    app.register_blueprint(create_classification_blueprint(classifier))
+
+    response = upload(app.test_client(), encoded_image())
+
+    assert response.status_code == 200
+    result = response.get_json()
+    assert result["status"] == "identified"
+    assert result["category"] == "plastic_bottle"
+    assert result["baseline"]["category"] == "metal"
+    assert result["decision"]["reason"] == "category_corrected"
+    assert item_predictor.predict.call_count == 2
+    context_predictor.assert_not_called()
 
 
 @pytest.mark.parametrize("image_format", ["PNG", "JPEG"])
@@ -279,13 +365,18 @@ def test_real_pixel_limit_preserves_413(decoding_client, predictor, monkeypatch)
     predictor.predict.assert_not_called()
 
 
-def test_backend_registers_classifier_without_querying_database(predictor):
+def test_backend_registers_classifier_without_querying_database(
+    predictor, baseline_refiner
+):
     """The actual backend app exposes classification independently of MongoDB."""
     backend_file = Path(__file__).resolve().parents[1] / "app.py"
     with (
         patch("dotenv.load_dotenv"),
         patch("pymongo.MongoClient") as mongo,
-        patch("ml.routes.ImageClassifier", return_value=ImageClassifier(predictor)),
+        patch(
+            "ml.routes.ImageClassifier",
+            return_value=ImageClassifier(predictor, refiner=baseline_refiner),
+        ),
     ):
         namespace = runpy.run_path(
             str(backend_file), run_name="ecosort_classification_registration_test"

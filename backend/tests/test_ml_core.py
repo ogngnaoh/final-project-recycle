@@ -153,14 +153,14 @@ def test_animated_png_is_rejected():
     ],
 )
 def test_every_model_label_has_a_conservative_public_mapping(
-    image_bytes, index, label, category, item, material
+    image_bytes, baseline_refiner, index, label, category, item, material
 ):
     probabilities = np.zeros((1, 7))
     probabilities[0, index] = 1
     predictor = Mock()
     predictor.predict.return_value = probabilities
 
-    result = ImageClassifier(predictor).classify(image_bytes)
+    result = ImageClassifier(predictor, refiner=baseline_refiner).classify(image_bytes)
 
     assert result["category"] == category
     assert result["item"] == item
@@ -192,11 +192,13 @@ def test_every_model_label_has_a_conservative_public_mapping(
     ],
 )
 def test_uncertain_results_hide_recommendation_keys(
-    image_bytes, scores, thresholds, reason
+    image_bytes, baseline_refiner, scores, thresholds, reason
 ):
     predictor = Mock()
     predictor.predict.return_value = [scores]
-    result = ImageClassifier(predictor, **thresholds).classify(image_bytes)
+    result = ImageClassifier(
+        predictor, refiner=baseline_refiner, **thresholds
+    ).classify(image_bytes)
 
     assert result["status"] == "uncertain"
     assert result["reason"] == reason
@@ -205,10 +207,14 @@ def test_uncertain_results_hide_recommendation_keys(
     assert result["confidence"] == max(scores)
 
 
-def test_threshold_boundaries_are_inclusive_and_scores_are_not_softmaxed(image_bytes):
+def test_threshold_boundaries_are_inclusive_and_scores_are_not_softmaxed(
+    image_bytes, baseline_refiner
+):
     predictor = Mock()
     predictor.predict.return_value = [[0.75, 0.25, 0, 0, 0, 0, 0]]
-    classifier = ImageClassifier(predictor, min_confidence=0.75, min_margin=0.5)
+    classifier = ImageClassifier(
+        predictor, min_confidence=0.75, min_margin=0.5, refiner=baseline_refiner
+    )
 
     result = classifier.classify(image_bytes)
 
@@ -217,10 +223,12 @@ def test_threshold_boundaries_are_inclusive_and_scores_are_not_softmaxed(image_b
     assert result["candidates"][1]["score"] == 0.25
 
 
-def test_ties_use_stable_order_and_abstain(image_bytes):
+def test_ties_use_stable_order_and_abstain(image_bytes, baseline_refiner):
     predictor = Mock()
     predictor.predict.return_value = [[0.5, 0.5, 0, 0, 0, 0, 0]]
-    result = ImageClassifier(predictor, min_confidence=0.4).classify(image_bytes)
+    result = ImageClassifier(
+        predictor, min_confidence=0.4, refiner=baseline_refiner
+    ).classify(image_bytes)
     assert result["reason"] == "ambiguous_prediction"
     assert [value["label"] for value in result["candidates"]] == [
         "can",
@@ -246,11 +254,14 @@ def test_ties_use_stable_order_and_abstain(image_bytes):
         {"scores": [1, 0, 0, 0, 0, 0, 0]},
     ],
 )
-def test_invalid_model_outputs_fail_closed(image_bytes, probabilities):
+def test_invalid_model_outputs_fail_closed(
+    image_bytes, baseline_refiner, probabilities
+):
     predictor = Mock()
     predictor.predict.return_value = probabilities
     with pytest.raises(ModelUnavailableError, match="invalid probabilities"):
-        ImageClassifier(predictor).classify(image_bytes)
+        ImageClassifier(predictor, refiner=baseline_refiner).classify(image_bytes)
+    baseline_refiner.refine.assert_not_called()
 
 
 @pytest.mark.parametrize("name", ["min_confidence", "min_margin"])
@@ -260,8 +271,9 @@ def test_invalid_thresholds_are_rejected(name, value):
         ImageClassifier(Mock(), **{name: value})
 
 
-def test_invalid_image_never_calls_predictor():
+def test_invalid_image_never_calls_either_stage(baseline_refiner):
     predictor = Mock()
     with pytest.raises(InvalidImageError):
-        ImageClassifier(predictor).classify(b"not an image")
+        ImageClassifier(predictor, refiner=baseline_refiner).classify(b"not an image")
     predictor.predict.assert_not_called()
+    baseline_refiner.refine.assert_not_called()
