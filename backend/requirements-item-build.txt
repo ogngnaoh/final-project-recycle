@@ -1,3 +1,0 @@
-# Optional: only needed when changing item descriptions and rebuilding embeddings.
--r requirements.txt
-tokenizers==0.22.2

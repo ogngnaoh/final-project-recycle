@@ -56,7 +56,7 @@ It is not a live-video/frame-rate guarantee. Each worker loads its own models.
 
 Downloads are explicit setup steps with size/SHA-256 verification and atomic
 installation. Classification runs offline, uses ONNX Runtime, needs no API key,
-and does not require Transformers, PyTorch, or the embedding-build dependencies.
+and does not require Transformers, PyTorch, or a tokenizer.
 The ML module does not save uploaded photos. Weights are ignored by Git.
 
 Default files are `backend/models/waste-v1.onnx` and
@@ -64,7 +64,7 @@ Default files are `backend/models/waste-v1.onnx` and
 files under `backend/ml/data/`; rebuilding text embeddings is not needed.
 For an offline deployment, download weights during build/setup and include or
 mount the verified artifacts. Never download weights inside an image request.
-See [embedding provenance](ml/data/README.md) only if rebuilding those artifacts.
+The bundled text vectors are described under Model attribution below.
 
 Model paths can be overridden as listed in `.env.example`. The backend loads
 `.env`; standalone CLI commands require exported variables for these overrides:
@@ -168,3 +168,24 @@ still required on the deployment target.
   **Apache-2.0**, pinned revision `dedd1e35000301332db9d8d769b3c0f9d5af72ad`.
   Model hashes are pinned in `ml/catalog.py` and `ml/item_catalog.py`.
   Preserve attribution and upstream license notices when distributing artifacts.
+
+The three bundled NPZ files contain normalized 768-dimensional text vectors:
+27 primary descriptions, 27 context descriptions, and five supplemental organic
+concepts (fruit, vegetable, food, plant, dried plant material). They were generated
+from the pinned SigLIP text encoder using the descriptions/templates in
+`ml/item_catalog.py`: normalize each template vector, average per description,
+then normalize again. Context templates add handheld and close-up phrasing.
+No project photos or model training were used. The inference encoder is shared,
+so these checks provide correlated evidence. Rebuild tooling and experimental
+reports are outside this runtime change; deployment uses the committed vectors.
+
+| Artifact under `ml/data/` | SHA-256 |
+|---|---|
+| `item_text_embeddings.npz` | `6aaa6645b60b708b53d12dfa35b9e31aef75a869b88be73fdba9cce754250548` |
+| `material_context_embeddings.npz` | `021f491c295ecec1e4137c8dc4ecb1886d0477001fb3dad0fa4be9badf63b3fd` |
+| `organic_concept_embeddings.npz` | `40052fdbeccb0e9b4c2e243b6e044922dad8da5bc70cf07c9d5c4c9bc507be8a` |
+
+The display-score constants in `ml/item_catalog.py` come from `/Exp_output_0`
+and `onnx::Add_3869` in the same revision's `onnx/model_quantized.onnx`
+(SHA-256 `87fb1dbb1c091ea083e71a6c6a92fb2a39dd360ef1415314d9d645ca2b22057d`).
+That combined graph is not needed for serving; its score is not calibrated accuracy.
