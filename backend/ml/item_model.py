@@ -35,7 +35,7 @@ def verify_item_model(path: Path) -> None:
         if digest != ITEM_MODEL_SHA256:
             raise ModelUnavailableError("Item model verification failed.")
     except OSError as exc:
-        raise ModelUnavailableError("Install the optional item model first.") from exc
+        raise ModelUnavailableError("Install the required item model first.") from exc
 
 
 def preprocess_item_image(image: Image.Image) -> np.ndarray:
@@ -141,7 +141,7 @@ class SiglipPredictor:  # pylint: disable=too-few-public-methods
         return self._session
 
     def _load_context(self):
-        """Load the optional bank independently without replacing the primary bank."""
+        """Load the glass-context bank without replacing the primary bank."""
         self._load()
         with self._lock:
             if self._context_text_embeddings is None:

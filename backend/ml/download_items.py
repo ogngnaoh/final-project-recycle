@@ -1,6 +1,6 @@
-"""Explicit optional model installation: python -m ml.download_items."""
+"""Install the required cross-check model: python -m ml.download_items."""
 
-# Keep this optional install path independent of the existing model downloader.
+# Keep this install path independent of the existing model downloader.
 # Their small atomic-install sequences deliberately have the same safety checks.
 # pylint: disable=duplicate-code
 

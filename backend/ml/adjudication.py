@@ -1,12 +1,12 @@
-"""Two-view material checks with optional local SigLIP image inference."""
+"""Two-view material checks with required local SigLIP image inference."""
 
 from copy import deepcopy
 import math
-import os
 
 import numpy as np
 
 from .catalog import LABELS
+from .errors import ModelUnavailableError
 from .item_catalog import (
     CONTEXT_BANK_ID,
     CONTEXT_PROMPT_TEMPLATES,
@@ -143,7 +143,6 @@ class CategoryAdjudicator:  # pylint: disable=too-few-public-methods
         *,
         min_similarity=0.12,
         min_margin=0.02,
-        enable_glass_context=True,
         context_predictor=None,
     ):
         if not math.isfinite(min_similarity) or not -1 <= min_similarity <= 1:
@@ -153,17 +152,12 @@ class CategoryAdjudicator:  # pylint: disable=too-few-public-methods
         self.predictor = predictor if predictor is not None else SiglipPredictor()
         self.min_similarity = min_similarity
         self.min_margin = min_margin
-        self.context_predictor = None
-        if (
-            enable_glass_context
-            and os.getenv("ML_GLASS_CONTEXT", "on").lower() != "off"
-        ):
-            # Injected predictors opt in explicitly; the production encoder
-            # shares its session across the two independently validated banks.
-            if context_predictor is not None:
-                self.context_predictor = context_predictor
-            elif predictor is None:
-                self.context_predictor = self.predictor.predict_context
+        # The encoder shares its session across independently validated banks.
+        self.context_predictor = (
+            context_predictor
+            if context_predictor is not None
+            else self.predictor.predict_context
+        )
 
     def _result(self, base_result):
         result = deepcopy(base_result)
@@ -194,7 +188,7 @@ class CategoryAdjudicator:  # pylint: disable=too-few-public-methods
 
     @staticmethod
     def _complete(result):
-        """Keep existing refinement availability checks compatible."""
+        """Keep the existing refinement evidence fields compatible."""
         decision = result["decision"]
         result["refinement"] = {
             "status": (
@@ -212,10 +206,9 @@ class CategoryAdjudicator:  # pylint: disable=too-few-public-methods
         """Adjudicate both base states; never infer from only one available view."""
         result = self._result(base_result)
         image = decode_image(image_bytes)
-        width, height = image.size
-        crop_width = max(1, int(width * CROP_FRACTION))
-        crop_height = max(1, int(height * CROP_FRACTION))
-        left, top = (width - crop_width) // 2, (height - crop_height) // 2
+        crop_width = max(1, int(image.width * CROP_FRACTION))
+        crop_height = max(1, int(image.height * CROP_FRACTION))
+        left, top = (image.width - crop_width) // 2, (image.height - crop_height) // 2
         views = (
             ("full_frame", image),
             (
@@ -229,9 +222,8 @@ class CategoryAdjudicator:  # pylint: disable=too-few-public-methods
                 result["decision"]["views"].append(
                     _view_evidence(name, scores, self.min_similarity, self.min_margin)
                 )
-        except Exception:  # pylint: disable=broad-exception-caught
-            result["decision"].update(status="unavailable", reason="model_unavailable")
-            return self._complete(result)
+        except Exception as exc:
+            raise ModelUnavailableError("Material cross-check is unavailable.") from exc
         return self._recover_glass(self._adjudicate(result), views)
 
     def _recover_glass(self, primary, image_views):
@@ -242,8 +234,7 @@ class CategoryAdjudicator:  # pylint: disable=too-few-public-methods
         decision and every non-glass primary candidate remains unchanged.
         """
         if (
-            self.context_predictor is None
-            or primary["status"] != "uncertain"
+            primary["status"] != "uncertain"
             or len(primary["decision"]["views"]) != 2
             or any(view["category"] != "glass" for view in primary["decision"]["views"])
         ):
@@ -265,10 +256,10 @@ class CategoryAdjudicator:  # pylint: disable=too-few-public-methods
                 evidence["views"].append(
                     _view_evidence(name, scores, self.min_similarity, self.min_margin)
                 )
-        except Exception:  # pylint: disable=broad-exception-caught
-            evidence["status"] = "unavailable"
-            primary["decision"]["contextual_glass"] = evidence
-            return primary
+        except Exception as exc:
+            raise ModelUnavailableError(
+                "Glass context inference is unavailable."
+            ) from exc
         if not all(
             view["category"] == "glass" and view["qualified"]
             for view in evidence["views"]

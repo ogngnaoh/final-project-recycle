@@ -1,6 +1,6 @@
 # Bundled text embeddings
 
-These two small files are runtime inputs for the optional SigLIP cross-check:
+These two small files are required runtime inputs for the SigLIP cross-check:
 
 | File | Use |
 | --- | --- |

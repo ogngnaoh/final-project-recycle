@@ -63,6 +63,7 @@ def similarities(**values):
 def predictor(*views):
     instance = Mock()
     instance.predict.side_effect = list(views)
+    instance.predict_context.return_value = similarities()
     return instance
 
 
@@ -73,42 +74,80 @@ def assert_original_fields(result, original):
     json.dumps(result, allow_nan=False)
 
 
-@pytest.mark.parametrize("disable_with", ["argument", "environment"])
-def test_disabled_cross_check_keeps_original_classifier_contract(
-    image_bytes, monkeypatch, disable_with
+def test_injected_refiner_receives_original_classifier_evidence(
+    image_bytes, baseline_refiner
 ):
     broad = Mock()
     broad.predict.return_value = [[0.9, 0.1, 0, 0, 0, 0, 0]]
-    monkeypatch.setenv(
-        "ML_ITEM_REFINEMENT", "auto" if disable_with == "argument" else "off"
-    )
-    kwargs = {"refiner": None} if disable_with == "argument" else {}
 
-    result = ImageClassifier(broad, **kwargs).classify(image_bytes)
+    result = ImageClassifier(broad, refiner=baseline_refiner).classify(image_bytes)
 
+    baseline_refiner.refine.assert_called_once_with(image_bytes, result)
     assert result["status"] == "identified"
     assert result["category"] == "metal"
     assert result["item"] == "Metal item"
     assert result["confidence"] == 0.9
-    assert "item_type" not in result
     assert "decision" not in result
-    assert "refinement" not in result
 
 
-def test_auto_mode_keeps_baseline_when_optional_weights_are_absent(
-    image_bytes, monkeypatch, tmp_path
+@pytest.mark.parametrize("obsolete_setting", [None, "off", "auto"])
+@pytest.mark.parametrize("explicit_none", [False, True])
+def test_production_pipeline_always_constructs_both_models(
+    image_bytes, baseline_refiner, monkeypatch, obsolete_setting, explicit_none
 ):
-    monkeypatch.delenv("ML_ITEM_REFINEMENT", raising=False)
+    if obsolete_setting is None:
+        monkeypatch.delenv("ML_ITEM_REFINEMENT", raising=False)
+    else:
+        monkeypatch.setenv("ML_ITEM_REFINEMENT", obsolete_setting)
+    broad = Mock()
+    broad.predict.return_value = [[0.9, 0.1, 0, 0, 0, 0, 0]]
+    broad_factory = Mock(return_value=broad)
+    monkeypatch.setattr("ml.classifier.OnnxPredictor", broad_factory)
+    model = predictor(
+        similarities(plastic_bottle=0.2), similarities(plastic_bottle=0.2)
+    )
+    item_factory = Mock(return_value=model)
+    monkeypatch.setattr("ml.adjudication.SiglipPredictor", item_factory)
+    original = ImageClassifier(broad, refiner=baseline_refiner).classify(image_bytes)
+
+    kwargs = {"refiner": None} if explicit_none else {}
+    result = ImageClassifier(**kwargs).classify(image_bytes)
+
+    broad_factory.assert_called_once_with()
+    item_factory.assert_called_once_with()
+    assert model.predict.call_count == 2
+    assert result["status"] == "identified"
+    assert result["category"] == "plastic_bottle"
+    assert result["decision"]["reason"] == "category_corrected"
+    assert result["baseline"] == original
+
+
+@pytest.mark.parametrize("obsolete_setting", [None, "off"])
+def test_missing_cross_check_weights_fail_instead_of_returning_baseline(
+    image_bytes, monkeypatch, tmp_path, obsolete_setting
+):
+    if obsolete_setting is None:
+        monkeypatch.delenv("ML_ITEM_REFINEMENT", raising=False)
+    else:
+        monkeypatch.setenv("ML_ITEM_REFINEMENT", obsolete_setting)
     monkeypatch.setenv("ML_ITEM_MODEL_PATH", str(tmp_path / "absent.onnx"))
     broad = Mock()
     broad.predict.return_value = [[0.9, 0.1, 0, 0, 0, 0, 0]]
-    original = ImageClassifier(broad, refiner=None).classify(image_bytes)
 
-    result = ImageClassifier(broad).classify(image_bytes)
+    with pytest.raises(
+        ModelUnavailableError, match="Material cross-check is unavailable"
+    ):
+        ImageClassifier(broad).classify(image_bytes)
 
-    assert result["decision"]["status"] == "unavailable"
-    assert result["refinement"]["status"] == "unavailable"
-    assert_original_fields(result, original)
+
+def test_invalid_image_is_rejected_before_loading_either_production_model(
+    monkeypatch, tmp_path
+):
+    monkeypatch.setenv("ML_MODEL_PATH", str(tmp_path / "absent-baseline.onnx"))
+    monkeypatch.setenv("ML_ITEM_MODEL_PATH", str(tmp_path / "absent-items.onnx"))
+
+    with pytest.raises(InvalidImageError):
+        ImageClassifier().classify(b"not an image")
 
 
 def test_corrects_confident_glass_error_to_plastic_with_real_match_score(image_bytes):
@@ -420,6 +459,7 @@ def test_context_requires_two_qualified_glass_views(image_bytes, second):
     weak = similarities(glass_bottle=0.11)
     original = baseline("glass", uncertain=True)
     expected = CategoryAdjudicator(predictor(weak, weak)).refine(image_bytes, original)
+    expected["decision"].pop("contextual_glass")
     context = Mock(side_effect=[similarities(glass_bottle=0.2), second])
     result = CategoryAdjudicator(
         predictor(weak, weak), context_predictor=context
@@ -437,17 +477,15 @@ def test_context_requires_two_qualified_glass_views(image_bytes, second):
         [0.1],
     ],
 )
-def test_context_failure_preserves_primary_abstention(image_bytes, bad_output):
+def test_context_failure_raises_instead_of_returning_primary(image_bytes, bad_output):
     weak = similarities(glass_bottle=0.11)
     original = baseline("glass", uncertain=True)
-    expected = CategoryAdjudicator(predictor(weak, weak)).refine(image_bytes, original)
     context = Mock(side_effect=[similarities(glass_bottle=0.2), bad_output])
-    result = CategoryAdjudicator(
-        predictor(weak, weak), context_predictor=context
-    ).refine(image_bytes, original)
-    evidence = result["decision"].pop("contextual_glass")
-    assert evidence["status"] == "unavailable"
-    assert result == expected
+    with pytest.raises(ModelUnavailableError, match="Glass context inference"):
+        CategoryAdjudicator(predictor(weak, weak), context_predictor=context).refine(
+            image_bytes, original
+        )
+    assert context.call_count == 2
 
 
 def test_context_subtype_disagreement_accepts_broad_glass_only(image_bytes):
@@ -462,22 +500,25 @@ def test_context_subtype_disagreement_accepts_broad_glass_only(image_bytes):
     assert result["item_type"] is None
 
 
-@pytest.mark.parametrize("disable_with_env", [False, True])
-def test_context_can_be_disabled_without_changing_primary(
-    image_bytes, monkeypatch, disable_with_env
+@pytest.mark.parametrize("obsolete_setting", [None, "off"])
+def test_production_context_cannot_be_disabled_by_obsolete_setting(
+    image_bytes, monkeypatch, obsolete_setting
 ):
     weak = similarities(glass_bottle=0.11)
-    context = Mock(return_value=similarities(glass_bottle=0.2))
-    if disable_with_env:
-        monkeypatch.setenv("ML_GLASS_CONTEXT", "off")
-    result = CategoryAdjudicator(
-        predictor(weak, weak),
-        context_predictor=context,
-        enable_glass_context=disable_with_env,
-    ).refine(image_bytes, baseline("glass", uncertain=True))
-    assert result["status"] == "uncertain"
-    assert "contextual_glass" not in result["decision"]
-    context.assert_not_called()
+    model = predictor(weak, weak)
+    model.predict_context.return_value = similarities(glass_bottle=0.2)
+    monkeypatch.setattr("ml.adjudication.SiglipPredictor", Mock(return_value=model))
+    if obsolete_setting is None:
+        monkeypatch.delenv("ML_GLASS_CONTEXT", raising=False)
+    else:
+        monkeypatch.setenv("ML_GLASS_CONTEXT", obsolete_setting)
+    result = CategoryAdjudicator().refine(
+        image_bytes, baseline("glass", uncertain=True)
+    )
+    assert result["status"] == "identified"
+    assert result["category"] == "glass"
+    assert result["decision"]["reason"] == "contextual_glass_recovered"
+    assert model.predict_context.call_count == 2
 
 
 @pytest.mark.parametrize(
@@ -509,11 +550,11 @@ def test_context_leaves_every_strong_accepted_category_unchanged(
 
 def test_primary_model_failure_does_not_trigger_context(image_bytes):
     context = Mock()
-    result = CategoryAdjudicator(
-        predictor(similarities(glass_bottle=0.1), ModelUnavailableError("offline")),
-        context_predictor=context,
-    ).refine(image_bytes, baseline("glass", uncertain=True))
-    assert result["decision"]["status"] == "unavailable"
+    with pytest.raises(ModelUnavailableError, match="Material cross-check"):
+        CategoryAdjudicator(
+            predictor(similarities(glass_bottle=0.1), ModelUnavailableError("offline")),
+            context_predictor=context,
+        ).refine(image_bytes, baseline("glass", uncertain=True))
     context.assert_not_called()
 
 
@@ -653,7 +694,7 @@ def test_two_views_are_rgb_and_crop_retains_85_percent_of_both_dimensions(image_
 
 
 @pytest.mark.parametrize("failed_view", [0, 1])
-def test_unavailable_view_preserves_base_and_never_leaks_exception(
+def test_unavailable_view_raises_without_mutating_baseline_or_leaking_details(
     image_bytes, failed_view
 ):
     scores = similarities(plastic_bottle=0.2)
@@ -662,21 +703,19 @@ def test_unavailable_view_preserves_base_and_never_leaks_exception(
         predictor(failure, scores) if failed_view == 0 else predictor(scores, failure)
     )
     original = baseline("glass")
+    unchanged = deepcopy(original)
 
-    result = CategoryAdjudicator(model).refine(image_bytes, original)
+    with pytest.raises(ModelUnavailableError, match="Material cross-check") as error:
+        CategoryAdjudicator(model).refine(image_bytes, original)
 
-    assert_original_fields(result, original)
-    assert result["decision"]["status"] == "unavailable"
-    assert result["refinement"]["status"] == "unavailable"
-    assert "private model path" not in json.dumps(result)
+    assert original == unchanged
+    assert "private model path" not in str(error.value)
 
 
 @pytest.mark.parametrize(
     "invalid", ["empty", "batch", "length", "nan", "infinity", "high", "low", "text"]
 )
-def test_invalid_numeric_outputs_preserve_base_with_unavailable_metadata(
-    image_bytes, invalid
-):
+def test_invalid_numeric_outputs_fail_without_returning_baseline(image_bytes, invalid):
     scores = similarities(plastic_bottle=0.2)
     if invalid == "empty":
         scores = []
@@ -692,11 +731,9 @@ def test_invalid_numeric_outputs_preserve_base_with_unavailable_metadata(
         ]
     original = baseline("paper", uncertain=True)
 
-    result = CategoryAdjudicator(predictor(scores)).refine(image_bytes, original)
-
-    assert_original_fields(result, original)
-    assert result["decision"]["status"] == "unavailable"
-    assert "private model output" not in json.dumps(result)
+    with pytest.raises(ModelUnavailableError, match="Material cross-check") as error:
+        CategoryAdjudicator(predictor(scores)).refine(image_bytes, original)
+    assert "private model output" not in str(error.value)
 
 
 @pytest.mark.parametrize(
@@ -752,3 +789,4 @@ def test_invalid_image_is_rejected_before_either_model_view():
     with pytest.raises(InvalidImageError):
         CategoryAdjudicator(model).refine(b"not an image", baseline())
     model.predict.assert_not_called()
+    model.predict_context.assert_not_called()

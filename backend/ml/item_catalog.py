@@ -1,4 +1,4 @@
-"""Fixed item descriptions for the optional, local SigLIP 2 refinement stage."""
+"""Fixed item descriptions for the local SigLIP 2 material-checking stage."""
 
 from dataclasses import dataclass
 from pathlib import Path

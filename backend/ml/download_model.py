@@ -1,4 +1,4 @@
-"""Explicit, checksum-verified model installation: python -m ml.download_model."""
+"""Install both verified classification models: python -m ml.download_model."""
 
 import argparse
 import os
@@ -7,6 +7,8 @@ import tempfile
 from urllib.request import urlopen
 
 from .catalog import DEFAULT_MODEL_PATH, MODEL_BYTES, MODEL_URL
+from .download_items import download_item_model
+from .item_catalog import DEFAULT_ITEM_MODEL_PATH
 from .model import verify_model
 
 
@@ -47,7 +49,12 @@ def main():
         default=Path(os.getenv("ML_MODEL_PATH") or DEFAULT_MODEL_PATH),
     )
     args = parser.parse_args()
-    print(f"Verified model: {download_model(args.output)}")
+    baseline = download_model(args.output)
+    cross_check = download_item_model(
+        Path(os.getenv("ML_ITEM_MODEL_PATH") or DEFAULT_ITEM_MODEL_PATH)
+    )
+    print(f"Verified model: {baseline}")
+    print(f"Verified cross-check model: {cross_check}")
 
 
 if __name__ == "__main__":

@@ -1,9 +1,13 @@
-"""Unit tests stay independent of any model weights installed on this machine."""
+"""Explicit inference doubles for tests of the original classifier stage."""
+
+from unittest.mock import Mock
 
 import pytest
 
 
-@pytest.fixture(autouse=True)
-def disable_optional_item_model(monkeypatch):
-    """Test refinements by explicit injection, not a developer's optional weights."""
-    monkeypatch.setenv("ML_ITEM_REFINEMENT", "off")
+@pytest.fixture
+def baseline_refiner():
+    """Keep original-stage tests independent of installed cross-check weights."""
+    refiner = Mock()
+    refiner.refine.side_effect = lambda _image_bytes, result: result
+    return refiner
