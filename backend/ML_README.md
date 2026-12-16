@@ -101,15 +101,13 @@ Existing response fields remain `status`, `category`, `item`, `material`,
 `confidence`, `reason`, `candidates`, and `model`. Cross-checking adds `baseline`,
 `item_type`, `decision`, `refinement`, and score-source metadata.
 
-**Score display:** frontend code is unchanged and continues to display numeric
-`confidence` (in `[0, 1]`) as a percentage. That value is a raw model score,
-not measured accuracy or a calibrated probability. When `confidence_type` is
-`image_text_match`, the score is a transformed image/text similarity. An accepted
-refined result can have a low numeric score because its evidence gates differ
-from the baseline's 0.70 threshold. Acceptance is represented by `status`.
-Scores are not fabricated or rescaled to fit the existing percentage display.
-The backend provides `confidence_type` and `confidence_label` metadata, which
-the existing frontend does not use. No frontend changes are required for this PR.
+**Score display:** the frontend displays identification results without a
+confidence percentage. The API retains numeric `confidence` and the
+`confidence_type` / `confidence_label` metadata for integrations. These values
+are raw model scores, not measured accuracy or calibrated probabilities. When
+`confidence_type` is `image_text_match`, the score is a transformed image/text
+similarity. Acceptance is represented by `status`; clients should use that field
+to decide whether to show recommendations.
 
 An uncertain result has `category: null`, `material: null`, and
 `item: "Unknown item"`. The existing frontend offers retake for uncertain results.
