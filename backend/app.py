@@ -7,6 +7,7 @@ from flask import Flask, jsonify
 from pymongo import MongoClient
 from pymongo.errors import PyMongoError
 
+from dashboard import get_stats
 from ml.routes import create_classification_blueprint
 from scans import save_scan
 
@@ -38,6 +39,16 @@ def handle_scan(result):
 
 
 app.register_blueprint(create_classification_blueprint(scan_handler=handle_scan))
+
+
+@app.get("/stats")
+def dashboard_stats():
+    try:
+        return jsonify(get_stats(db))
+    except PyMongoError:
+        return jsonify(
+            error={"code": "database_unavailable", "message": "Unable to load stats."}
+        ), 503
 
 
 @app.get("/health")
