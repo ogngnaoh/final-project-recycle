@@ -1,0 +1,65 @@
+name: backend ci/cd
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backend-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: build backend image
+        run: docker build -t ecosort-backend:ci ./backend
+
+      - name: run tests with coverage
+        run: |
+          docker run --rm -v "$PWD/backend/tests:/app/tests:ro" ecosort-backend:ci \
+            python -m pytest -q --cov=app --cov=dashboard --cov=ml \
+            --cov=recommendations --cov=scans --cov=seed --cov-fail-under=80
+
+      - name: verify bundled model offline
+        run: docker run --rm --network none ecosort-backend:ci python -m ml.download_model
+
+      - name: publish to docker hub
+        id: publish
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: |
+          echo "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
+          image="$DOCKERHUB_USERNAME/ecosort-backend"
+          docker tag ecosort-backend:ci "$image:$GITHUB_SHA"
+          docker tag ecosort-backend:ci "$image:latest"
+          docker push "$image:$GITHUB_SHA"
+          docker push "$image:latest"
+
+      - name: deploy to digitalocean
+        if: steps.publish.outcome == 'success' && vars.DEPLOY_TO_DROPLET == 'true'
+        env:
+          DO_HOST: ${{ vars.DO_HOST }}
+          DO_USER: ${{ vars.DO_USER }}
+          DO_SSH_KEY: ${{ secrets.DO_SSH_KEY }}
+          DO_KNOWN_HOSTS: ${{ secrets.DO_KNOWN_HOSTS }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          umask 077
+          printf '%s\n' "$DO_SSH_KEY" > ~/.ssh/id_deploy
+          printf '%s\n' "$DO_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          ssh -i ~/.ssh/id_deploy -o StrictHostKeyChecking=yes -o BatchMode=yes "$DO_USER@$DO_HOST" \
+            'cd ~/ecosort && docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --no-deps --no-build --pull always --wait backend'
