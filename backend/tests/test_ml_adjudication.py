@@ -12,10 +12,9 @@ import pytest
 
 from ml.adjudication import CategoryAdjudicator, POLICY_VERSION
 from ml.catalog import LABELS
+from ml.classifier import ImageClassifier
 from ml.errors import InvalidImageError, ModelUnavailableError
 from ml.item_catalog import (
-    CONTAINER_BANK_ID,
-    CONTAINER_TEXT_EMBEDDINGS_SHA256,
     CONTEXT_BANK_ID,
     CONTEXT_PROMPT_TEMPLATES,
     CONTEXT_TEXT_EMBEDDINGS_SHA256,
@@ -28,7 +27,6 @@ from ml.item_catalog import (
     SIGLIP_LOGIT_SCALE,
     TEXT_MODEL_SHA256,
 )
-from ml.item_model import SiglipPredictor
 
 
 @pytest.fixture
@@ -73,6 +71,44 @@ def assert_original_fields(result, original):
         assert result[key] == value
     assert result["baseline"] == original
     json.dumps(result, allow_nan=False)
+
+
+@pytest.mark.parametrize("disable_with", ["argument", "environment"])
+def test_disabled_cross_check_keeps_original_classifier_contract(
+    image_bytes, monkeypatch, disable_with
+):
+    broad = Mock()
+    broad.predict.return_value = [[0.9, 0.1, 0, 0, 0, 0, 0]]
+    monkeypatch.setenv(
+        "ML_ITEM_REFINEMENT", "auto" if disable_with == "argument" else "off"
+    )
+    kwargs = {"refiner": None} if disable_with == "argument" else {}
+
+    result = ImageClassifier(broad, **kwargs).classify(image_bytes)
+
+    assert result["status"] == "identified"
+    assert result["category"] == "metal"
+    assert result["item"] == "Metal item"
+    assert result["confidence"] == 0.9
+    assert "item_type" not in result
+    assert "decision" not in result
+    assert "refinement" not in result
+
+
+def test_auto_mode_keeps_baseline_when_optional_weights_are_absent(
+    image_bytes, monkeypatch, tmp_path
+):
+    monkeypatch.delenv("ML_ITEM_REFINEMENT", raising=False)
+    monkeypatch.setenv("ML_ITEM_MODEL_PATH", str(tmp_path / "absent.onnx"))
+    broad = Mock()
+    broad.predict.return_value = [[0.9, 0.1, 0, 0, 0, 0, 0]]
+    original = ImageClassifier(broad, refiner=None).classify(image_bytes)
+
+    result = ImageClassifier(broad).classify(image_bytes)
+
+    assert result["decision"]["status"] == "unavailable"
+    assert result["refinement"]["status"] == "unavailable"
+    assert_original_fields(result, original)
 
 
 def test_corrects_confident_glass_error_to_plastic_with_real_match_score(image_bytes):
@@ -148,87 +184,6 @@ def test_confirms_same_category_and_preserves_original_evidence(image_bytes):
     assert result["candidates"][0]["label"] == "can"
     assert result["baseline"]["model"] == original["model"]
     assert result["baseline"]["confidence"] == 0.99
-
-
-@pytest.mark.parametrize("outcome", ["accepted", "rejected", "fallback", "unavailable"])
-def test_container_provenance_follows_actual_selected_bank_on_every_path(
-    image_bytes, outcome
-):
-    bank = SiglipPredictor(use_container_prompts=True).text_bank
-    original = baseline("paper")
-    if outcome == "accepted":
-        scores = similarities(plastic_food_container=0.2)
-    elif outcome == "rejected":
-        scores = similarities(beverage_carton=0.2)
-    else:
-        scores = similarities(paper_sheet=0.1)
-    model = predictor(scores, scores)
-    model.text_bank = deepcopy(bank)
-    if outcome == "unavailable":
-        model.predict.side_effect = ModelUnavailableError("private container path")
-
-    result = CategoryAdjudicator(model).refine(image_bytes, original)
-
-    assert result["decision"]["text_bank"] == bank
-    assert result["decision"]["model"]["text_bank"] == bank
-    assert bank["id"] == CONTAINER_BANK_ID
-    assert bank["sha256"] == CONTAINER_TEXT_EMBEDDINGS_SHA256
-    assert result["baseline"] == original
-    assert result["decision"]["thresholds"] == {
-        "min_similarity": 0.12,
-        "min_margin": 0.02,
-    }
-    if outcome == "accepted":
-        assert result["category"] == "plastic_other"
-        assert result["model"]["text_bank"] == bank
-        assert result["confidence_source"] == "siglip_image_text_match"
-        assert result["candidates"][0]["score"] == result["confidence"]
-    elif outcome in {"fallback", "unavailable"}:
-        assert_original_fields(result, original)
-        assert "text_bank" not in result["model"]
-        assert result["decision"]["status"] == outcome
-    else:
-        assert result["status"] == "uncertain"
-        assert result["item_type"] is None
-    model.text_bank["id"] = "changed after prediction"
-    assert result["decision"]["text_bank"] == bank
-    assert "private container path" not in json.dumps(result)
-
-
-def test_container_off_keeps_existing_response_provenance(image_bytes, monkeypatch):
-    monkeypatch.setenv("ML_CONTAINER_PROMPTS", "on")
-    scores = similarities(food_can=0.2)
-    model = predictor(scores, scores)
-    model.text_bank = SiglipPredictor(use_container_prompts=False).text_bank
-
-    result = CategoryAdjudicator(model).refine(image_bytes, baseline("metal"))
-
-    assert "text_bank" not in result["decision"]
-    assert "text_bank" not in result["decision"]["model"]
-    assert "text_bank" not in result["model"]
-
-
-def test_glass_context_keeps_container_primary_evidence_and_uses_context_scores(
-    image_bytes,
-):
-    primary_scores = similarities(glass_bottle=0.11, plastic_bottle=0.10)
-    context_scores = similarities(glass_bottle=0.2)
-    bank = SiglipPredictor(use_container_prompts=True).text_bank
-    model = predictor(primary_scores, primary_scores)
-    model.text_bank = bank
-    context = Mock(side_effect=[context_scores, context_scores])
-
-    result = CategoryAdjudicator(model, context_predictor=context).refine(
-        image_bytes, baseline("glass", uncertain=True)
-    )
-
-    assert result["decision"]["source"] == "siglip_contextual_glass"
-    assert result["model"]["text_bank"]["id"] == CONTEXT_BANK_ID
-    primary = result["decision"]["contextual_glass"]["primary_decision"]
-    assert primary["model"]["text_bank"] == bank
-    assert primary["text_bank"] == bank
-    assert primary["views"][0]["similarity"] == 0.11
-    assert result["decision"]["confidence_similarity"] == 0.2
 
 
 @pytest.mark.parametrize("switch_winner", [False, True])

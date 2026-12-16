@@ -15,7 +15,7 @@ class ItemType:
 
 
 # All candidates compete globally. Material labels are separate from disposal
-# eligibility; recommendations may specialize a category using its item type.
+# eligibility; internal descriptions do not add frontend category choices.
 # Negative descriptions prevent forcing unrelated objects into the six classes.
 ITEM_TYPES = (
     ItemType("beverage_can", "metal", "Beverage can", "a soda can"),
@@ -105,28 +105,6 @@ CONTEXT_PROMPT_TEMPLATES = PROMPT_TEMPLATES + (
     "a close-up photo of {}.",
 )
 CONTEXT_BANK_ID = "siglip_handheld_closeup_v1"
-# A separate, opt-in bank changes only these four material descriptions. The
-# remaining rows are copied exactly from the pinned primary embedding artifact.
-CONTAINER_DESCRIPTION_OVERRIDES = {
-    "beverage_can": "an aluminum beverage can",
-    "food_can": "a metal food can",
-    "plastic_food_container": "a plastic food tub",
-    "plastic_cup": "a disposable plastic cup",
-}
-CONTAINER_ITEM_DESCRIPTIONS = tuple(
-    CONTAINER_DESCRIPTION_OVERRIDES.get(item.key, item.description)
-    for item in ITEM_TYPES
-)
-CONTAINER_BANK_ID = "siglip_material_explicit_containers_v1"
-# This independent opt-in experiment broadens only the existing food row.
-ORGANIC_FOOD_DESCRIPTION = (
-    "food, including whole fruit or vegetables, leftovers and food scraps"
-)
-ORGANIC_ITEM_DESCRIPTIONS = tuple(
-    ORGANIC_FOOD_DESCRIPTION if item.key == "food_scraps" else item.description
-    for item in ITEM_TYPES
-)
-ORGANIC_BANK_ID = "siglip_broad_organic_v1"
 ITEM_MODEL_ID = "onnx-community/siglip2-base-patch16-224-ONNX"
 ITEM_MODEL_REVISION = "dedd1e35000301332db9d8d769b3c0f9d5af72ad"
 ITEM_MODEL_FILE = "onnx/vision_model_fp16.onnx"
@@ -146,21 +124,6 @@ DEFAULT_ITEM_MODEL_PATH = (
     Path(__file__).resolve().parents[1] / "models" / "item-siglip2-fp16.onnx"
 )
 TEXT_EMBEDDINGS_PATH = Path(__file__).with_name("data") / "item_text_embeddings.npz"
-TEXT_EMBEDDINGS_SHA256 = (
-    "6aaa6645b60b708b53d12dfa35b9e31aef75a869b88be73fdba9cce754250548"
-)
-CONTAINER_TEXT_EMBEDDINGS_PATH = (
-    Path(__file__).with_name("data") / "container_text_embeddings.npz"
-)
-CONTAINER_TEXT_EMBEDDINGS_SHA256 = (
-    "bc1c27786eb51b4d2a703d8885957721617469aa51c98854b6a34ec12ac749fc"
-)
-ORGANIC_TEXT_EMBEDDINGS_PATH = (
-    Path(__file__).with_name("data") / "organic_text_embeddings.npz"
-)
-ORGANIC_TEXT_EMBEDDINGS_SHA256 = (
-    "c5985e9452a8c5400e072a6c4b76a8a27a3a27ffe168de184c7e9d659df57ef0"
-)
 CONTEXT_TEXT_EMBEDDINGS_PATH = (
     Path(__file__).with_name("data") / "material_context_embeddings.npz"
 )

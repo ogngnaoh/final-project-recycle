@@ -1,4 +1,4 @@
-"""Experimental two-view category decisions using the existing local image encoder."""
+"""Two-view material checks with optional local SigLIP image inference."""
 
 from copy import deepcopy
 import math
@@ -45,9 +45,6 @@ def _match_score(similarity):
     return float(exponential / (1 + exponential))
 
 
-# The legacy subtype-only policy remains independently usable; both policies
-# deliberately enforce the same small similarity contract.
-# pylint: disable=duplicate-code
 def _validated_scores(values):
     scores = np.asarray(values, dtype=np.float64)
     if (
@@ -58,9 +55,6 @@ def _validated_scores(values):
     ):
         raise ValueError("Invalid item similarities.")
     return scores
-
-
-# pylint: enable=duplicate-code
 
 
 def _category_scores(scores):
@@ -152,8 +146,6 @@ class CategoryAdjudicator:  # pylint: disable=too-few-public-methods
         enable_glass_context=True,
         context_predictor=None,
     ):
-        # Shared bounds are intentionally identical to the legacy policy.
-        # pylint: disable=duplicate-code
         if not math.isfinite(min_similarity) or not -1 <= min_similarity <= 1:
             raise ValueError("Minimum similarity must be finite and in [-1, 1].")
         if not math.isfinite(min_margin) or not 0 <= min_margin <= 2:
@@ -161,7 +153,6 @@ class CategoryAdjudicator:  # pylint: disable=too-few-public-methods
         self.predictor = predictor if predictor is not None else SiglipPredictor()
         self.min_similarity = min_similarity
         self.min_margin = min_margin
-        # pylint: enable=duplicate-code
         self.context_predictor = None
         if (
             enable_glass_context
@@ -199,10 +190,6 @@ class CategoryAdjudicator:  # pylint: disable=too-few-public-methods
             "score_type": "cosine_similarity",
             "views": [],
         }
-        text_bank = getattr(self.predictor, "text_bank", None)
-        if isinstance(text_bank, dict):
-            result["decision"]["text_bank"] = deepcopy(text_bank)
-            result["decision"]["model"]["text_bank"] = deepcopy(text_bank)
         return result
 
     @staticmethod
