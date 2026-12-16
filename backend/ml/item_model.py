@@ -10,6 +10,10 @@ from PIL import Image
 
 from .errors import ModelUnavailableError
 from .item_catalog import (
+    CONTAINER_BANK_ID,
+    CONTAINER_ITEM_DESCRIPTIONS,
+    CONTAINER_TEXT_EMBEDDINGS_PATH,
+    CONTAINER_TEXT_EMBEDDINGS_SHA256,
     CONTEXT_BANK_ID,
     CONTEXT_PROMPT_TEMPLATES,
     CONTEXT_TEXT_EMBEDDINGS_PATH,
@@ -21,6 +25,7 @@ from .item_catalog import (
     ITEM_TYPES,
     PROMPT_TEMPLATES,
     TEXT_EMBEDDINGS_PATH,
+    TEXT_EMBEDDINGS_SHA256,
     TEXT_MODEL_SHA256,
 )
 
@@ -48,24 +53,33 @@ def preprocess_item_image(image: Image.Image) -> np.ndarray:
     )
 
 
-def _read_embeddings(path, templates, *, bank_id=None, sha256=None):
+def _read_embeddings(path, templates, *, bank_id=None, sha256=None, descriptions=None):
     """Validate a complete text bank before making any of its vectors available."""
     if sha256 is not None:
         with Path(path).open("rb") as stream:
             if hashlib.file_digest(stream, "sha256").hexdigest() != sha256:
-                raise ValueError("Unverified context text embeddings.")
+                raise ValueError("Unverified text embeddings.")
+    descriptions = (
+        [item.description for item in ITEM_TYPES]
+        if descriptions is None
+        else list(descriptions)
+    )
     with np.load(path, allow_pickle=False) as data:
         if (
             np.asarray(data["keys"]).tolist() != [item.key for item in ITEM_TYPES]
             or str(data["revision"]) != ITEM_MODEL_REVISION
-            or np.asarray(data["descriptions"]).tolist()
-            != [item.description for item in ITEM_TYPES]
+            or np.asarray(data["descriptions"]).tolist() != descriptions
             or np.asarray(data["templates"]).tolist() != list(templates)
             or str(data["text_model_sha256"]) != TEXT_MODEL_SHA256
         ):
             raise ValueError("Stale item text metadata.")
         if bank_id is not None and str(data["bank_id"]) != bank_id:
             raise ValueError("Unexpected text bank identity.")
+        if (
+            bank_id == CONTAINER_BANK_ID
+            and str(data["base_embeddings_sha256"]) != TEXT_EMBEDDINGS_SHA256
+        ):
+            raise ValueError("Unexpected primary text bank provenance.")
         embeddings = np.asarray(data["embeddings"], dtype=np.float32)
     if (
         embeddings.shape != (len(ITEM_TYPES), 768)
@@ -76,7 +90,8 @@ def _read_embeddings(path, templates, *, bank_id=None, sha256=None):
     return embeddings
 
 
-class SiglipPredictor:  # pylint: disable=too-few-public-methods
+# Separate bank paths and caches keep optional failures isolated.
+class SiglipPredictor:  # pylint: disable=too-many-instance-attributes
     """Load one image session; text descriptions are encoded once at build time."""
 
     def __init__(
@@ -85,16 +100,57 @@ class SiglipPredictor:  # pylint: disable=too-few-public-methods
         embeddings_path=TEXT_EMBEDDINGS_PATH,
         *,
         context_embeddings_path=CONTEXT_TEXT_EMBEDDINGS_PATH,
+        container_embeddings_path=CONTAINER_TEXT_EMBEDDINGS_PATH,
+        use_container_prompts=None,
     ):
         self.model_path = Path(
             model_path or os.getenv("ML_ITEM_MODEL_PATH") or DEFAULT_ITEM_MODEL_PATH
         )
         self.embeddings_path = Path(embeddings_path)
         self.context_embeddings_path = Path(context_embeddings_path)
+        self.container_embeddings_path = Path(container_embeddings_path)
+        if use_container_prompts is not None and not isinstance(
+            use_container_prompts, bool
+        ):
+            raise ValueError("Container prompt selection must be a boolean or None.")
+        self._use_container_prompts = (
+            os.getenv("ML_CONTAINER_PROMPTS", "off").lower() == "on"
+            if use_container_prompts is None
+            else use_container_prompts
+        )
         self._session = None
         self._text_embeddings = None
         self._context_text_embeddings = None
         self._lock = Lock()
+
+    @property
+    def use_container_prompts(self):
+        """Keep the chosen bank stable for this predictor's cached session."""
+        return self._use_container_prompts
+
+    @property
+    def text_bank(self):
+        """Identify the selected bank, including an unavailable requested bank."""
+        if not self.use_container_prompts:
+            return None
+        return {
+            "id": CONTAINER_BANK_ID,
+            "templates": list(PROMPT_TEMPLATES),
+            "sha256": CONTAINER_TEXT_EMBEDDINGS_SHA256,
+            "base_embeddings_sha256": TEXT_EMBEDDINGS_SHA256,
+        }
+
+    def _load_selected_embeddings(self):
+        """Never silently substitute primary vectors for a requested new bank."""
+        if self.use_container_prompts:
+            return _read_embeddings(
+                self.container_embeddings_path,
+                PROMPT_TEMPLATES,
+                bank_id=CONTAINER_BANK_ID,
+                sha256=CONTAINER_TEXT_EMBEDDINGS_SHA256,
+                descriptions=CONTAINER_ITEM_DESCRIPTIONS,
+            )
+        return _read_embeddings(self.embeddings_path, PROMPT_TEMPLATES)
 
     def _load(self):
         with self._lock:
@@ -104,7 +160,7 @@ class SiglipPredictor:  # pylint: disable=too-few-public-methods
             try:
                 import onnxruntime as ort  # pylint: disable=import-outside-toplevel
 
-                embeddings = _read_embeddings(self.embeddings_path, PROMPT_TEMPLATES)
+                embeddings = self._load_selected_embeddings()
                 # Preserve the baseline's CPU/thread setup without coupling the
                 # two loaders, which have different tensor and metadata checks.
                 # pylint: disable=duplicate-code

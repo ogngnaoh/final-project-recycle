@@ -1,15 +1,17 @@
 # Item description embeddings
 
-Both bundled NPZ files contain one normalized 768-dimensional float32 text vector
+All three bundled NPZ files contain one normalized 768-dimensional float32 text vector
 for each of the same **27** entries in `ml.item_catalog.ITEM_TYPES`: 16 supported
 item types and 11 negative competitors, including unsupported `beverage_carton`.
-They share the pinned text encoder and item descriptions but use different
-prompt templates:
+They share the pinned text encoder and catalog keys. The original and context
+banks share descriptions with different templates; the optional container bank
+changes four descriptions while retaining the original two templates:
 
 | Artifact | Templates applied to every catalog entry | Purpose |
 |---|---|---|
 | `item_text_embeddings.npz` | `this is a photo of {}.`; `a photo of {}.` | Original primary bank, unchanged by v4 |
 | `material_context_embeddings.npz` | Both primary templates; `a person holding {}.`; `a close-up photo of {}.` | Optional v4 glass-context recovery |
+| `container_text_embeddings.npz` | Both primary templates; four material-explicit descriptions | Container experiment, disabled by default |
 
 The auxiliary bank does not replace the primary bank or remove negative
 competitors. It is attempted only after an uncertain primary result whose two
@@ -21,7 +23,7 @@ behavior. See the [policy and API contract](../../ITEM_REFINEMENT.md).
 
 The film and common-material mapping updates retained the original vectors:
 `plastic_bag` maps to `plastic_other`, `other_paper` to `paper`, and `other_glass`
-to `glass`. Those mapping changes require no embedding rebuild. To build either
+to `glass`. Those mapping changes require no embedding rebuild. To build the primary or context
 bank, the project encodes each fixed description with every selected template,
 normalizes each template vector, averages them, and normalizes the resulting
 item vector. No project photos are used in this build; it does not train the model.
@@ -132,3 +134,27 @@ The score uses the lower category similarity across the two accepted views. For
 a context recovery, this similarity and the candidate scores come from the
 auxiliary bank, and response metadata records its ID, templates, and checksum
 alongside the preserved primary decision.
+
+## Optional material-explicit container profile
+
+`container_text_embeddings.npz` is **off by default**, enabled only by
+`ML_CONTAINER_PROMPTS=on` or an explicit predictor argument. Bank ID:
+`siglip_material_explicit_containers_v1`; SHA-256:
+`bc1c27786eb51b4d2a703d8885957721617469aa51c98854b6a34ec12ac749fc`.
+
+It replaces four rows with two-template averages: `an aluminum beverage can`,
+`a metal food can`, `a plastic food tub`, and `a disposable plastic cup`.
+All other 23 rows are copied exactly from the pinned original bank, whose checksum
+is saved in the new artifact. It adds no candidate labels or encoder calls. Loading
+validates its checksum, bank identity, descriptions, templates, base-bank identity,
+encoder revision and normalized shape; failure is reported as unavailable.
+
+Rebuild from the same verified sources, without replacing the original/context files:
+
+```sh
+python -m ml.build_item_embeddings --profile containers --source-dir /absolute/path/to/verified-siglip2-sources
+```
+
+The candidate's new independent comparison did not show additional material gains,
+so it remains experimental and disabled by default. See the
+[validation record](../../evaluation/container-validation-outcome.json).

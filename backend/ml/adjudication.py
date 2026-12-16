@@ -199,6 +199,10 @@ class CategoryAdjudicator:  # pylint: disable=too-few-public-methods
             "score_type": "cosine_similarity",
             "views": [],
         }
+        text_bank = getattr(self.predictor, "text_bank", None)
+        if isinstance(text_bank, dict):
+            result["decision"]["text_bank"] = deepcopy(text_bank)
+            result["decision"]["model"]["text_bank"] = deepcopy(text_bank)
         return result
 
     @staticmethod

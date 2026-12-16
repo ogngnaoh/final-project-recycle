@@ -1,0 +1,1500 @@
+{
+  "dataset": "TACO",
+  "purpose": "Independent plastic-versus-metal material recognition holdout, selected without model outputs or model-assisted labels; not for prompt selection.",
+  "frozen_before_download_and_inference_at_utc": "2026-12-15T23:51:53.212805+00:00",
+  "annotation_revision": "70479ad9adc3da971a8ae75ac97eb1026910eec7",
+  "annotation_sha256": "812c2e3f0d336b437f276597715de2abb08bb8a641599c45f593d233ec66457b",
+  "mirror_revision": "bfac5b10c53ae66922a252bd00a4eacb95a43591",
+  "prior_artifacts": [
+    {
+      "file": "glass-holdout-manifest.json",
+      "sha256": "04c09d1159cdaccada13f3f8386aa8e62290248cd26a67d23d002d7d34c8f57c",
+      "source_image_ids": [
+        14,
+        15,
+        23,
+        43,
+        205,
+        206,
+        207,
+        209,
+        249,
+        314,
+        377,
+        380,
+        388,
+        394,
+        395,
+        397,
+        404,
+        411,
+        416,
+        418,
+        429,
+        440,
+        443,
+        449,
+        502,
+        651,
+        685,
+        689,
+        706,
+        793,
+        850,
+        1121,
+        1253,
+        1337,
+        1498
+      ]
+    },
+    {
+      "file": "glass-holdout-provenance.json",
+      "sha256": "5e6cea5e8e9b0279714c85a52891dc03bd70d05231e68ebdb69ef55530918f1f",
+      "source_image_ids": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        9,
+        12,
+        13,
+        14,
+        15,
+        16,
+        19,
+        20,
+        21,
+        22,
+        23,
+        25,
+        26,
+        29,
+        34,
+        35,
+        41,
+        42,
+        43,
+        44,
+        45,
+        54,
+        67,
+        70,
+        72,
+        73,
+        81,
+        99,
+        100,
+        132,
+        199,
+        201,
+        204,
+        205,
+        206,
+        207,
+        209,
+        223,
+        226,
+        229,
+        249,
+        291,
+        295,
+        309,
+        313,
+        314,
+        340,
+        354,
+        368,
+        369,
+        370,
+        372,
+        373,
+        377,
+        380,
+        381,
+        388,
+        390,
+        392,
+        394,
+        395,
+        397,
+        399,
+        404,
+        405,
+        409,
+        411,
+        416,
+        417,
+        418,
+        420,
+        429,
+        440,
+        443,
+        449,
+        456,
+        460,
+        468,
+        502,
+        539,
+        540,
+        562,
+        573,
+        582,
+        598,
+        617,
+        651,
+        685,
+        689,
+        706,
+        793,
+        825,
+        838,
+        839,
+        850,
+        1121,
+        1253,
+        1337,
+        1498
+      ]
+    },
+    {
+      "file": "glass-validation-protocol.json",
+      "sha256": "f29e802c6bc3d6fdc6eb036710f7e2ca75a6fcff781885a806d17fb36abb8ae6",
+      "source_image_ids": []
+    },
+    {
+      "file": "item-sample-manifest.json",
+      "sha256": "a3d27678a0deaeb83f29a3bfd0f05c2ba970e95609324c876df7bfc84efdd20a",
+      "source_image_ids": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        9,
+        12,
+        16,
+        19,
+        20,
+        22,
+        25,
+        26,
+        34,
+        35,
+        54,
+        67,
+        70,
+        72,
+        73,
+        81,
+        100,
+        132,
+        223,
+        226,
+        368,
+        373,
+        390,
+        456,
+        825,
+        838,
+        839
+      ]
+    },
+    {
+      "file": "item-sample-provenance.json",
+      "sha256": "d9631a3738b68b75dfddfcd3945d9494b5c253262968c8a19fe0af60d5877fcf",
+      "source_image_ids": [
+        229
+      ]
+    },
+    {
+      "file": "material-scope-regression-protocol.json",
+      "sha256": "8f80165956d782898e6b1234c39c0124eba2afa49d1956a6a56d12e69d1a6d45",
+      "source_image_ids": []
+    },
+    {
+      "file": "plastic-film-regression-manifest.json",
+      "sha256": "9b31b3d456e45c31620dfab93311281b543ac39459d85376b33facb5e87c575a",
+      "source_image_ids": [
+        13,
+        21,
+        29,
+        41,
+        42,
+        44,
+        45,
+        99,
+        199,
+        201,
+        204,
+        291,
+        369,
+        370,
+        381,
+        392,
+        399,
+        405,
+        409,
+        417,
+        420,
+        468
+      ]
+    },
+    {
+      "file": "plastic-film-regression-protocol.json",
+      "sha256": "4fc93f061eed24c8eb9d0c6faef0683316c92fe3b3e6939774560042287a7758",
+      "source_image_ids": []
+    },
+    {
+      "file": "webcam-holdout-manifest.json",
+      "sha256": "1ed074ffde75ac805997480689eb00f57e1dceb03609f58ed96e078258e7ccd4",
+      "source_image_ids": [
+        13,
+        21,
+        29,
+        41,
+        42,
+        44,
+        45,
+        99,
+        199,
+        201,
+        204,
+        291,
+        369,
+        370,
+        381,
+        392,
+        399,
+        405,
+        409,
+        417,
+        420,
+        468
+      ]
+    },
+    {
+      "file": "webcam-holdout-provenance.json",
+      "sha256": "885bd325e15aa7e636c1894d8a36b712383e036b2c24362024582344df73fead",
+      "source_image_ids": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        9,
+        12,
+        13,
+        16,
+        19,
+        20,
+        21,
+        22,
+        25,
+        26,
+        29,
+        34,
+        35,
+        41,
+        42,
+        44,
+        45,
+        54,
+        67,
+        70,
+        72,
+        73,
+        81,
+        99,
+        100,
+        132,
+        199,
+        201,
+        204,
+        223,
+        226,
+        229,
+        291,
+        295,
+        340,
+        368,
+        369,
+        370,
+        373,
+        381,
+        390,
+        392,
+        399,
+        405,
+        409,
+        417,
+        420,
+        456,
+        460,
+        468,
+        562,
+        825,
+        838,
+        839
+      ]
+    },
+    {
+      "file": "webcam-validation-protocol.json",
+      "sha256": "c81d52ce2024ccab1eb711cf79e99bd0c89026fa0938813788b669262c55581a",
+      "source_image_ids": []
+    }
+  ],
+  "excluded_prior_source_image_ids": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    9,
+    12,
+    13,
+    14,
+    15,
+    16,
+    19,
+    20,
+    21,
+    22,
+    23,
+    25,
+    26,
+    29,
+    34,
+    35,
+    41,
+    42,
+    43,
+    44,
+    45,
+    54,
+    67,
+    70,
+    72,
+    73,
+    81,
+    99,
+    100,
+    132,
+    199,
+    201,
+    204,
+    205,
+    206,
+    207,
+    209,
+    223,
+    226,
+    229,
+    249,
+    291,
+    295,
+    309,
+    313,
+    314,
+    340,
+    354,
+    368,
+    369,
+    370,
+    372,
+    373,
+    377,
+    380,
+    381,
+    388,
+    390,
+    392,
+    394,
+    395,
+    397,
+    399,
+    404,
+    405,
+    409,
+    411,
+    416,
+    417,
+    418,
+    420,
+    429,
+    440,
+    443,
+    449,
+    456,
+    460,
+    468,
+    502,
+    539,
+    540,
+    562,
+    573,
+    582,
+    598,
+    617,
+    651,
+    685,
+    689,
+    706,
+    793,
+    825,
+    838,
+    839,
+    850,
+    1121,
+    1253,
+    1337,
+    1498
+  ],
+  "selection": "All existing manifest/provenance/protocol source IDs, including previously excluded selections, are excluded. Require distinct source image IDs, bbox sides >=100px, bbox area >=5% of source area. Crop with 10% of longest bbox side as padding, clipped to image bounds with nonnegative coordinates truncated to integers. Exclude any candidate whose padded crop intersects another annotated bbox by >=10% of crop area. Sort remaining annotations by single-annotation source image first, then ascending annotation ID; take each fixed category quota. All samples use split=test.",
+  "requested_counts_by_source_category": {
+    "Clear plastic bottle": 6,
+    "Other plastic bottle": 4,
+    "Disposable plastic cup": 4,
+    "Drink can": 11,
+    "Food Can": 3
+  },
+  "selected_count": 26,
+  "selected_counts_by_source_category": {
+    "Clear plastic bottle": 6,
+    "Disposable plastic cup": 4,
+    "Drink can": 10,
+    "Food Can": 2,
+    "Other plastic bottle": 4
+  },
+  "single_annotation_source_count": 16,
+  "source_category_mapping": {
+    "Clear plastic bottle": {
+      "category": "plastic_bottle",
+      "item_type": "plastic_bottle"
+    },
+    "Other plastic bottle": {
+      "category": "plastic_bottle",
+      "item_type": "plastic_bottle"
+    },
+    "Disposable plastic cup": {
+      "category": "plastic_other",
+      "item_type": "plastic_cup"
+    },
+    "Drink can": {
+      "category": "metal",
+      "item_type": "beverage_can"
+    },
+    "Food Can": {
+      "category": "metal",
+      "item_type": "food_can"
+    }
+  },
+  "pre_download_shortfalls": {
+    "Drink can": {
+      "requested": 11,
+      "selected": 10,
+      "reason": "Insufficient eligible distinct unconfounded source images."
+    },
+    "Food Can": {
+      "requested": 3,
+      "selected": 2,
+      "reason": "Insufficient eligible distinct unconfounded source images."
+    }
+  },
+  "container_scope_limitation": "Other plastic container has no unused source images meeting bbox>=100px and area>=5%; no such category is substituted or relabeled. Plastic bottle and cup categories are evaluated explicitly.",
+  "preselection_confounded_exclusions": [
+    {
+      "annotation_id": 253,
+      "source_image_id": 98,
+      "source_category": "Food Can",
+      "reason": "Another annotated object intersects at least 10% of the padded crop area.",
+      "interference": [
+        {
+          "annotation_id": 255,
+          "source_category": "Plastic film",
+          "intersection_fraction_of_crop": 0.3080752789808558
+        },
+        {
+          "annotation_id": 256,
+          "source_category": "Plastic film",
+          "intersection_fraction_of_crop": 0.7940267765190525
+        }
+      ]
+    },
+    {
+      "annotation_id": 254,
+      "source_image_id": 98,
+      "source_category": "Food Can",
+      "reason": "Another annotated object intersects at least 10% of the padded crop area.",
+      "interference": [
+        {
+          "annotation_id": 255,
+          "source_category": "Plastic film",
+          "intersection_fraction_of_crop": 0.17835497835497835
+        },
+        {
+          "annotation_id": 256,
+          "source_category": "Plastic film",
+          "intersection_fraction_of_crop": 0.48847926267281105
+        },
+        {
+          "annotation_id": 258,
+          "source_category": "Other carton",
+          "intersection_fraction_of_crop": 0.17511520737327188
+        },
+        {
+          "annotation_id": 260,
+          "source_category": "Disposable food container",
+          "intersection_fraction_of_crop": 0.1348345203183913
+        }
+      ]
+    },
+    {
+      "annotation_id": 1692,
+      "source_image_id": 496,
+      "source_category": "Clear plastic bottle",
+      "reason": "Another annotated object intersects at least 10% of the padded crop area.",
+      "interference": [
+        {
+          "annotation_id": 1693,
+          "source_category": "Clear plastic bottle",
+          "intersection_fraction_of_crop": 0.1295473504550073
+        }
+      ]
+    },
+    {
+      "annotation_id": 1693,
+      "source_image_id": 496,
+      "source_category": "Clear plastic bottle",
+      "reason": "Another annotated object intersects at least 10% of the padded crop area.",
+      "interference": [
+        {
+          "annotation_id": 1692,
+          "source_category": "Clear plastic bottle",
+          "intersection_fraction_of_crop": 0.1296667880724833
+        }
+      ]
+    },
+    {
+      "annotation_id": 1777,
+      "source_image_id": 549,
+      "source_category": "Clear plastic bottle",
+      "reason": "Another annotated object intersects at least 10% of the padded crop area.",
+      "interference": [
+        {
+          "annotation_id": 1778,
+          "source_category": "Plastic film",
+          "intersection_fraction_of_crop": 0.22579872096878528
+        }
+      ]
+    },
+    {
+      "annotation_id": 1816,
+      "source_image_id": 580,
+      "source_category": "Clear plastic bottle",
+      "reason": "Another annotated object intersects at least 10% of the padded crop area.",
+      "interference": [
+        {
+          "annotation_id": 1817,
+          "source_category": "Drink can",
+          "intersection_fraction_of_crop": 0.16301682525484631
+        }
+      ]
+    },
+    {
+      "annotation_id": 2181,
+      "source_image_id": 679,
+      "source_category": "Drink can",
+      "reason": "Another annotated object intersects at least 10% of the padded crop area.",
+      "interference": [
+        {
+          "annotation_id": 2183,
+          "source_category": "Other plastic bottle",
+          "intersection_fraction_of_crop": 0.1529065000865241
+        },
+        {
+          "annotation_id": 2184,
+          "source_category": "Paper bag",
+          "intersection_fraction_of_crop": 0.3171327619906781
+        }
+      ]
+    },
+    {
+      "annotation_id": 2233,
+      "source_image_id": 703,
+      "source_category": "Disposable plastic cup",
+      "reason": "Another annotated object intersects at least 10% of the padded crop area.",
+      "interference": [
+        {
+          "annotation_id": 2234,
+          "source_category": "Plastic lid",
+          "intersection_fraction_of_crop": 0.39483979902808664
+        },
+        {
+          "annotation_id": 2235,
+          "source_category": "Plastic straw",
+          "intersection_fraction_of_crop": 0.11289961994187346
+        }
+      ]
+    },
+    {
+      "annotation_id": 2269,
+      "source_image_id": 715,
+      "source_category": "Drink can",
+      "reason": "Another annotated object intersects at least 10% of the padded crop area.",
+      "interference": [
+        {
+          "annotation_id": 2270,
+          "source_category": "Other plastic wrapper",
+          "intersection_fraction_of_crop": 0.16156747278922817
+        }
+      ]
+    },
+    {
+      "annotation_id": 3683,
+      "source_image_id": 1193,
+      "source_category": "Clear plastic bottle",
+      "reason": "Another annotated object intersects at least 10% of the padded crop area.",
+      "interference": [
+        {
+          "annotation_id": 3684,
+          "source_category": "Clear plastic bottle",
+          "intersection_fraction_of_crop": 0.2598990349943336
+        }
+      ]
+    },
+    {
+      "annotation_id": 4054,
+      "source_image_id": 1307,
+      "source_category": "Clear plastic bottle",
+      "reason": "Another annotated object intersects at least 10% of the padded crop area.",
+      "interference": [
+        {
+          "annotation_id": 4055,
+          "source_category": "Clear plastic bottle",
+          "intersection_fraction_of_crop": 0.22053597558426355
+        }
+      ]
+    }
+  ],
+  "source_verification": "Download both the official annotation source_url and the pinned mirror download_url with a 64MiB bound per response. Each decoded image must exactly match annotation width/height and have default EXIF orientation=1. Require identical decoded RGB pixel hashes between official source and mirror; record both raw SHA256 hashes. Do not rescale, rotate, align or infer transformations to repair a mismatch.",
+  "visual_review": "Before any inference inspect every source-verified crop and its original source. Include only when the target is visible and the official material label is unambiguous from visible bottle/cup/can construction. Exclude severe occlusion, ambiguous material, mismatched target, or distracting second dominant object. Retain official category unchanged; record per-image decision and reason. No model inference or predictions are used.",
+  "exclusions_and_replacement": "Download failure, dimensions/orientation mismatch, different decoded source/mirror pixels, or ambiguous visual label cause a documented exclusion without replacement. No new candidates are selected after this freeze. Keep all selected IDs reserved for future split exclusions.",
+  "initial_selection_manifest_sha256": "5cf1ec4010aa01160efcb37e389614d32c86f6cc132d194dd3c3210e6cd81d4f",
+  "selection_records_sha256": "435926dd7b6dd84eeb06e797e9ba533ae331e1ebfd423b283d6ae13caeabf87b",
+  "selection_records": [
+    {
+      "image": "local/plastic-metal-holdout/746.jpg",
+      "category": "plastic_bottle",
+      "item_type": "plastic_bottle",
+      "split": "test",
+      "item_id": "taco-image-222",
+      "annotation_id": 746,
+      "source_category_id": 4,
+      "source_category": "Other plastic bottle",
+      "source_url": "https://olm-s3.s3.eu-west-1.amazonaws.com/1048/YjUri6Yy6qV6JQuy7FSg4qJGfvjDBtYz6Ld0W1s6.jpeg",
+      "source_file_name": "batch_11/000021.jpg",
+      "source_image_id": 222,
+      "source_width": 6000,
+      "source_height": 4000,
+      "source_image_annotation_count": 1,
+      "bbox": [
+        1859.0,
+        1248.8448,
+        2577.0,
+        1217.6991999999998
+      ],
+      "bbox_area_fraction": 0.13075045159999998,
+      "crop_box": [
+        1601,
+        991,
+        4693,
+        2724
+      ],
+      "download_url": "https://huggingface.co/datasets/pictograph/taco/resolve/bfac5b10c53ae66922a252bd00a4eacb95a43591/train/batch_11_000021.jpg",
+      "license": "ODBL (c) OpenLitterMap & Contributors"
+    },
+    {
+      "image": "local/plastic-metal-holdout/772.jpg",
+      "category": "plastic_bottle",
+      "item_type": "plastic_bottle",
+      "split": "test",
+      "item_id": "taco-image-235",
+      "annotation_id": 772,
+      "source_category_id": 4,
+      "source_category": "Other plastic bottle",
+      "source_url": "https://olm-s3.s3.eu-west-1.amazonaws.com/1043/GT9QQVorw1u1OkGEPJcZmM4ti3kp4hVYP8FMRB7e.jpeg",
+      "source_file_name": "batch_11/000034.jpg",
+      "source_image_id": 235,
+      "source_width": 2448,
+      "source_height": 3264,
+      "source_image_annotation_count": 1,
+      "bbox": [
+        58.0,
+        371.0,
+        2304.0,
+        2511.0
+      ],
+      "bbox_area_fraction": 0.7240484429065744,
+      "crop_box": [
+        0,
+        119,
+        2448,
+        3133
+      ],
+      "download_url": "https://huggingface.co/datasets/pictograph/taco/resolve/bfac5b10c53ae66922a252bd00a4eacb95a43591/train/batch_11_000034.jpg",
+      "license": "ODBL (c) OpenLitterMap & Contributors"
+    },
+    {
+      "image": "local/plastic-metal-holdout/774.jpg",
+      "category": "plastic_bottle",
+      "item_type": "plastic_bottle",
+      "split": "test",
+      "item_id": "taco-image-237",
+      "annotation_id": 774,
+      "source_category_id": 4,
+      "source_category": "Other plastic bottle",
+      "source_url": "https://olm-s3.s3.eu-west-1.amazonaws.com/1043/LrnhyQKzpgHndB5I5XVTWh1t20cmsDkjhOShFWfQ.jpeg",
+      "source_file_name": "batch_11/000036.jpg",
+      "source_image_id": 237,
+      "source_width": 2448,
+      "source_height": 3264,
+      "source_image_annotation_count": 1,
+      "bbox": [
+        61.0,
+        503.0,
+        2214.0,
+        2390.0
+      ],
+      "bbox_area_fraction": 0.6622377811418685,
+      "crop_box": [
+        0,
+        264,
+        2448,
+        3132
+      ],
+      "download_url": "https://huggingface.co/datasets/pictograph/taco/resolve/bfac5b10c53ae66922a252bd00a4eacb95a43591/train/batch_11_000036.jpg",
+      "license": "ODBL (c) OpenLitterMap & Contributors"
+    },
+    {
+      "image": "local/plastic-metal-holdout/1564.jpg",
+      "category": "metal",
+      "item_type": "beverage_can",
+      "split": "test",
+      "item_id": "taco-image-438",
+      "annotation_id": 1564,
+      "source_category_id": 12,
+      "source_category": "Drink can",
+      "source_url": "https://olm-s3.s3.eu-west-1.amazonaws.com/2019/05/05/KZmAacU0Ys2XPmG4IAzJFPDVwSBO95MkgvE2IKXi.jpeg",
+      "source_file_name": "batch_13/000037.jpg",
+      "source_image_id": 438,
+      "source_width": 3120,
+      "source_height": 4160,
+      "source_image_annotation_count": 1,
+      "bbox": [
+        1226.0156,
+        1623.1406,
+        570.0,
+        1518.0000000000002
+      ],
+      "bbox_area_fraction": 0.06666512573964498,
+      "crop_box": [
+        1074,
+        1471,
+        1947,
+        3292
+      ],
+      "download_url": "https://huggingface.co/datasets/pictograph/taco/resolve/bfac5b10c53ae66922a252bd00a4eacb95a43591/train/batch_13_000037.jpg",
+      "license": "ODBL (c) OpenLitterMap & Contributors"
+    },
+    {
+      "image": "local/plastic-metal-holdout/1662.jpg",
+      "category": "metal",
+      "item_type": "beverage_can",
+      "split": "test",
+      "item_id": "taco-image-483",
+      "annotation_id": 1662,
+      "source_category_id": 12,
+      "source_category": "Drink can",
+      "source_url": "https://olm-s3.s3.eu-west-1.amazonaws.com/2018/09/20/cHh1GNgWOouPPlPkGnA6WKqGruLShzjl9jnQYqRx.jpeg",
+      "source_file_name": "batch_13/000082.jpg",
+      "source_image_id": 483,
+      "source_width": 3120,
+      "source_height": 4160,
+      "source_image_annotation_count": 1,
+      "bbox": [
+        893.0,
+        831.0,
+        1190.0,
+        2525.0
+      ],
+      "bbox_area_fraction": 0.23150502342209073,
+      "crop_box": [
+        640,
+        578,
+        2335,
+        3608
+      ],
+      "download_url": "https://huggingface.co/datasets/pictograph/taco/resolve/bfac5b10c53ae66922a252bd00a4eacb95a43591/train/batch_13_000082.jpg",
+      "license": "ODBL (c) OpenLitterMap & Contributors"
+    },
+    {
+      "image": "local/plastic-metal-holdout/1677.jpg",
+      "category": "plastic_bottle",
+      "item_type": "plastic_bottle",
+      "split": "test",
+      "item_id": "taco-image-487",
+      "annotation_id": 1677,
+      "source_category_id": 5,
+      "source_category": "Clear plastic bottle",
+      "source_url": "https://olm-s3.s3.eu-west-1.amazonaws.com/2018/10/20/jBeYE4Wpn4QCr3ae93lPE3Zw4cep79bRZtyhcCf2.jpeg",
+      "source_file_name": "batch_13/000086.jpg",
+      "source_image_id": 487,
+      "source_width": 3120,
+      "source_height": 4160,
+      "source_image_annotation_count": 1,
+      "bbox": [
+        990.0,
+        628.0,
+        1360.0,
+        2420.0
+      ],
+      "bbox_area_fraction": 0.2535749506903353,
+      "crop_box": [
+        748,
+        386,
+        2592,
+        3290
+      ],
+      "download_url": "https://huggingface.co/datasets/pictograph/taco/resolve/bfac5b10c53ae66922a252bd00a4eacb95a43591/train/batch_13_000086.jpg",
+      "license": "ODBL (c) OpenLitterMap & Contributors"
+    },
+    {
+      "image": "local/plastic-metal-holdout/1681.jpg",
+      "category": "metal",
+      "item_type": "beverage_can",
+      "split": "test",
+      "item_id": "taco-image-489",
+      "annotation_id": 1681,
+      "source_category_id": 12,
+      "source_category": "Drink can",
+      "source_url": "https://olm-s3.s3.eu-west-1.amazonaws.com/2018/09/04/OQbTQ4L7ov6EgcOMOruR7kdodyjV9IN96EVSPzuH.jpeg",
+      "source_file_name": "batch_13/000088.jpg",
+      "source_image_id": 489,
+      "source_width": 4160,
+      "source_height": 3120,
+      "source_image_annotation_count": 1,
+      "bbox": [
+        807.0,
+        512.0,
+        2247.0,
+        1260.0
+      ],
+      "bbox_area_fraction": 0.21813517011834319,
+      "crop_box": [
+        582,
+        287,
+        3278,
+        1996
+      ],
+      "download_url": "https://huggingface.co/datasets/pictograph/taco/resolve/bfac5b10c53ae66922a252bd00a4eacb95a43591/train/batch_13_000088.jpg",
+      "license": "ODBL (c) OpenLitterMap & Contributors"
+    },
+    {
+      "image": "local/plastic-metal-holdout/1689.jpg",
+      "category": "plastic_bottle",
+      "item_type": "plastic_bottle",
+      "split": "test",
+      "item_id": "taco-image-494",
+      "annotation_id": 1689,
+      "source_category_id": 5,
+      "source_category": "Clear plastic bottle",
+      "source_url": "https://olm-s3.s3.eu-west-1.amazonaws.com/2018/10/06/6pfV9U9ltKWx76dMSj0uopUQeb8XWs9jTE04DahQ.jpeg",
+      "source_file_name": "batch_13/000093.jpg",
+      "source_image_id": 494,
+      "source_width": 4160,
+      "source_height": 3120,
+      "source_image_annotation_count": 1,
+      "bbox": [
+        40.0,
+        450.0,
+        3688.0,
+        1498.0
+      ],
+      "bbox_area_fraction": 0.42565212031558186,
+      "crop_box": [
+        0,
+        81,
+        4096,
+        2316
+      ],
+      "download_url": "https://huggingface.co/datasets/pictograph/taco/resolve/bfac5b10c53ae66922a252bd00a4eacb95a43591/train/batch_13_000093.jpg",
+      "license": "ODBL (c) OpenLitterMap & Contributors"
+    },
+    {
+      "image": "local/plastic-metal-holdout/1741.jpg",
+      "category": "metal",
+      "item_type": "beverage_can",
+      "split": "test",
+      "item_id": "taco-image-525",
+      "annotation_id": 1741,
+      "source_category_id": 12,
+      "source_category": "Drink can",
+      "source_url": "https://olm-s3.s3.eu-west-1.amazonaws.com/2018/12/02/lfkSqW2Rty5f3ClVo0gpzW3ktQdUeGhftSPjcA6a.jpeg",
+      "source_file_name": "batch_14/000024.jpg",
+      "source_image_id": 525,
+      "source_width": 3120,
+      "source_height": 4160,
+      "source_image_annotation_count": 1,
+      "bbox": [
+        1221.0,
+        2156.0,
+        806.0,
+        1030.0
+      ],
+      "bbox_area_fraction": 0.06396233974358974,
+      "crop_box": [
+        1118,
+        2053,
+        2130,
+        3289
+      ],
+      "download_url": "https://huggingface.co/datasets/pictograph/taco/resolve/bfac5b10c53ae66922a252bd00a4eacb95a43591/train/batch_14_000024.jpg",
+      "license": "ODBL (c) OpenLitterMap & Contributors"
+    },
+    {
+      "image": "local/plastic-metal-holdout/1749.jpg",
+      "category": "plastic_other",
+      "item_type": "plastic_cup",
+      "split": "test",
+      "item_id": "taco-image-532",
+      "annotation_id": 1749,
+      "source_category_id": 21,
+      "source_category": "Disposable plastic cup",
+      "source_url": "https://olm-s3.s3.eu-west-1.amazonaws.com/107/c5RwXDDv1uoEvuVwiI0JH3FBLjhKExdNLAuWTyIS.jpeg",
+      "source_file_name": "batch_14/000031.jpg",
+      "source_image_id": 532,
+      "source_width": 3024,
+      "source_height": 4032,
+      "source_image_annotation_count": 1,
+      "bbox": [
+        1137.0,
+        2010.0,
+        1883.0,
+        1484.0
+      ],
+      "bbox_area_fraction": 0.22918274176954734,
+      "crop_box": [
+        948,
+        1821,
+        3024,
+        3682
+      ],
+      "download_url": "https://huggingface.co/datasets/pictograph/taco/resolve/bfac5b10c53ae66922a252bd00a4eacb95a43591/train/batch_14_000031.jpg",
+      "license": "ODBL (c) OpenLitterMap & Contributors"
+    },
+    {
+      "image": "local/plastic-metal-holdout/1798.jpg",
+      "category": "plastic_other",
+      "item_type": "plastic_cup",
+      "split": "test",
+      "item_id": "taco-image-567",
+      "annotation_id": 1798,
+      "source_category_id": 21,
+      "source_category": "Disposable plastic cup",
+      "source_url": "https://olm-s3.s3.eu-west-1.amazonaws.com/700/LW3pyjbPtWQndYKEQt5xtHN4s2cpT5NzX4CW97wR.jpeg",
+      "source_file_name": "batch_14/000066.jpg",
+      "source_image_id": 567,
+      "source_width": 3024,
+      "source_height": 4032,
+      "source_image_annotation_count": 1,
+      "bbox": [
+        386.0,
+        1415.0,
+        1562.0,
+        1231.0
+      ],
+      "bbox_area_fraction": 0.15770184424078273,
+      "crop_box": [
+        229,
+        1258,
+        2104,
+        2802
+      ],
+      "download_url": "https://huggingface.co/datasets/pictograph/taco/resolve/bfac5b10c53ae66922a252bd00a4eacb95a43591/train/batch_14_000066.jpg",
+      "license": "ODBL (c) OpenLitterMap & Contributors"
+    },
+    {
+      "image": "local/plastic-metal-holdout/2514.jpg",
+      "category": "plastic_bottle",
+      "item_type": "plastic_bottle",
+      "split": "test",
+      "item_id": "taco-image-794",
+      "annotation_id": 2514,
+      "source_category_id": 5,
+      "source_category": "Clear plastic bottle",
+      "source_url": "https://img.tacodataset.org/img/47066317984.jpg",
+      "source_file_name": "batch_3/IMG_5043.JPG",
+      "source_image_id": 794,
+      "source_width": 2448,
+      "source_height": 3264,
+      "source_image_annotation_count": 1,
+      "bbox": [
+        383.0,
+        1252.0,
+        1417.0,
+        699.0
+      ],
+      "bbox_area_fraction": 0.1239611117118416,
+      "crop_box": [
+        241,
+        1110,
+        1941,
+        2092
+      ],
+      "download_url": "https://huggingface.co/datasets/pictograph/taco/resolve/bfac5b10c53ae66922a252bd00a4eacb95a43591/train/batch_3_IMG_5043.JPG",
+      "license": null
+    },
+    {
+      "image": "local/plastic-metal-holdout/2609.jpg",
+      "category": "plastic_bottle",
+      "item_type": "plastic_bottle",
+      "split": "test",
+      "item_id": "taco-image-840",
+      "annotation_id": 2609,
+      "source_category_id": 4,
+      "source_category": "Other plastic bottle",
+      "source_url": "https://img.tacodataset.org/img/47855803151.jpg",
+      "source_file_name": "batch_3/IMG_4915.JPG",
+      "source_image_id": 840,
+      "source_width": 2448,
+      "source_height": 3264,
+      "source_image_annotation_count": 1,
+      "bbox": [
+        774.0,
+        33.0,
+        938.0,
+        2969.0
+      ],
+      "bbox_area_fraction": 0.3485390735133923,
+      "crop_box": [
+        477,
+        0,
+        2008,
+        3264
+      ],
+      "download_url": "https://huggingface.co/datasets/pictograph/taco/resolve/bfac5b10c53ae66922a252bd00a4eacb95a43591/train/batch_3_IMG_4915.JPG",
+      "license": null
+    },
+    {
+      "image": "local/plastic-metal-holdout/3545.jpg",
+      "category": "plastic_bottle",
+      "item_type": "plastic_bottle",
+      "split": "test",
+      "item_id": "taco-image-1155",
+      "annotation_id": 3545,
+      "source_category_id": 5,
+      "source_category": "Clear plastic bottle",
+      "source_url": "https://img.tacodataset.org/img/47804038842.jpg",
+      "source_file_name": "batch_6/000021.JPG",
+      "source_image_id": 1155,
+      "source_width": 2448,
+      "source_height": 3264,
+      "source_image_annotation_count": 1,
+      "bbox": [
+        685.0,
+        422.0,
+        807.0,
+        1190.0
+      ],
+      "bbox_area_fraction": 0.12018739787581699,
+      "crop_box": [
+        566,
+        303,
+        1611,
+        1731
+      ],
+      "download_url": "https://huggingface.co/datasets/pictograph/taco/resolve/bfac5b10c53ae66922a252bd00a4eacb95a43591/train/batch_6_000021.JPG",
+      "license": null
+    },
+    {
+      "image": "local/plastic-metal-holdout/3564.jpg",
+      "category": "plastic_bottle",
+      "item_type": "plastic_bottle",
+      "split": "test",
+      "item_id": "taco-image-1164",
+      "annotation_id": 3564,
+      "source_category_id": 5,
+      "source_category": "Clear plastic bottle",
+      "source_url": "https://img.tacodataset.org/img/33978955328.jpg",
+      "source_file_name": "batch_6/000010.JPG",
+      "source_image_id": 1164,
+      "source_width": 2448,
+      "source_height": 3264,
+      "source_image_annotation_count": 1,
+      "bbox": [
+        534.0,
+        1591.0,
+        610.0,
+        725.0
+      ],
+      "bbox_area_fraction": 0.05534855384147123,
+      "crop_box": [
+        461,
+        1518,
+        1216,
+        2388
+      ],
+      "download_url": "https://huggingface.co/datasets/pictograph/taco/resolve/bfac5b10c53ae66922a252bd00a4eacb95a43591/train/batch_6_000010.JPG",
+      "license": null
+    },
+    {
+      "image": "local/plastic-metal-holdout/3696.jpg",
+      "category": "plastic_other",
+      "item_type": "plastic_cup",
+      "split": "test",
+      "item_id": "taco-image-1198",
+      "annotation_id": 3696,
+      "source_category_id": 21,
+      "source_category": "Disposable plastic cup",
+      "source_url": "https://img.tacodataset.org/img/46940032185.jpg",
+      "source_file_name": "batch_7/000030.JPG",
+      "source_image_id": 1198,
+      "source_width": 960,
+      "source_height": 1280,
+      "source_image_annotation_count": 1,
+      "bbox": [
+        125.0,
+        565.0,
+        455.0,
+        575.0
+      ],
+      "bbox_area_fraction": 0.21291097005208334,
+      "crop_box": [
+        67,
+        507,
+        637,
+        1197
+      ],
+      "download_url": "https://huggingface.co/datasets/pictograph/taco/resolve/bfac5b10c53ae66922a252bd00a4eacb95a43591/train/batch_7_000030.JPG",
+      "license": null
+    },
+    {
+      "image": "local/plastic-metal-holdout/121.jpg",
+      "category": "metal",
+      "item_type": "food_can",
+      "split": "test",
+      "item_id": "taco-image-46",
+      "annotation_id": 121,
+      "source_category_id": 10,
+      "source_category": "Food Can",
+      "source_url": "https://img.tacodataset.org/img/47855512471.jpg",
+      "source_file_name": "batch_1/000038.jpg",
+      "source_image_id": 46,
+      "source_width": 2049,
+      "source_height": 1537,
+      "source_image_annotation_count": 6,
+      "bbox": [
+        238.0,
+        686.0,
+        401.0,
+        475.0
+      ],
+      "bbox_area_fraction": 0.060481444683332525,
+      "crop_box": [
+        190,
+        638,
+        686,
+        1208
+      ],
+      "download_url": "https://huggingface.co/datasets/pictograph/taco/resolve/bfac5b10c53ae66922a252bd00a4eacb95a43591/train/batch_1_000038.jpg",
+      "license": null
+    },
+    {
+      "image": "local/plastic-metal-holdout/162.jpg",
+      "category": "metal",
+      "item_type": "food_can",
+      "split": "test",
+      "item_id": "taco-image-68",
+      "annotation_id": 162,
+      "source_category_id": 10,
+      "source_category": "Food Can",
+      "source_url": "https://img.tacodataset.org/img/46939272735.jpg",
+      "source_file_name": "batch_1/000090.JPG",
+      "source_image_id": 68,
+      "source_width": 2448,
+      "source_height": 3264,
+      "source_image_annotation_count": 2,
+      "bbox": [
+        608.0,
+        439.0,
+        931.0,
+        1192.0
+      ],
+      "bbox_area_fraction": 0.13888788767140844,
+      "crop_box": [
+        488,
+        319,
+        1658,
+        1750
+      ],
+      "download_url": "https://huggingface.co/datasets/pictograph/taco/resolve/bfac5b10c53ae66922a252bd00a4eacb95a43591/train/batch_1_000090.JPG",
+      "license": null
+    },
+    {
+      "image": "local/plastic-metal-holdout/1327.jpg",
+      "category": "metal",
+      "item_type": "beverage_can",
+      "split": "test",
+      "item_id": "taco-image-378",
+      "annotation_id": 1327,
+      "source_category_id": 12,
+      "source_category": "Drink can",
+      "source_url": "https://olm-s3.s3.eu-west-1.amazonaws.com/2019/07/13/En9fAOM6gMuB2OdTQAZm1HrUlQjsfXzBEmXI2VZY.jpeg",
+      "source_file_name": "batch_12/000077.jpg",
+      "source_image_id": 378,
+      "source_width": 3120,
+      "source_height": 4160,
+      "source_image_annotation_count": 2,
+      "bbox": [
+        726.0,
+        3214.0,
+        1309.0,
+        861.0
+      ],
+      "bbox_area_fraction": 0.08683501294378698,
+      "crop_box": [
+        595,
+        3083,
+        2165,
+        4160
+      ],
+      "download_url": "https://huggingface.co/datasets/pictograph/taco/resolve/bfac5b10c53ae66922a252bd00a4eacb95a43591/train/batch_12_000077.jpg",
+      "license": "ODBL (c) OpenLitterMap & Contributors"
+    },
+    {
+      "image": "local/plastic-metal-holdout/1546.jpg",
+      "category": "metal",
+      "item_type": "beverage_can",
+      "split": "test",
+      "item_id": "taco-image-428",
+      "annotation_id": 1546,
+      "source_category_id": 12,
+      "source_category": "Drink can",
+      "source_url": "https://olm-s3.s3.eu-west-1.amazonaws.com/2019/05/05/uDr6txuRRKBSV9UpZLP8ZdEHVPmHuxQ05Rsalb1u.jpeg",
+      "source_file_name": "batch_13/000027.jpg",
+      "source_image_id": 428,
+      "source_width": 3120,
+      "source_height": 4160,
+      "source_image_annotation_count": 2,
+      "bbox": [
+        398.0,
+        1433.0,
+        2082.0,
+        1407.0
+      ],
+      "bbox_area_fraction": 0.2256975776627219,
+      "crop_box": [
+        189,
+        1224,
+        2688,
+        3048
+      ],
+      "download_url": "https://huggingface.co/datasets/pictograph/taco/resolve/bfac5b10c53ae66922a252bd00a4eacb95a43591/train/batch_13_000027.jpg",
+      "license": "ODBL (c) OpenLitterMap & Contributors"
+    },
+    {
+      "image": "local/plastic-metal-holdout/1572.jpg",
+      "category": "plastic_bottle",
+      "item_type": "plastic_bottle",
+      "split": "test",
+      "item_id": "taco-image-444",
+      "annotation_id": 1572,
+      "source_category_id": 5,
+      "source_category": "Clear plastic bottle",
+      "source_url": "https://olm-s3.s3.eu-west-1.amazonaws.com/2019/04/17/0fb36NSU5KbLHR2pGlVkzb3k5a87u7fzBGemYvNk.jpeg",
+      "source_file_name": "batch_13/000043.jpg",
+      "source_image_id": 444,
+      "source_width": 3120,
+      "source_height": 4160,
+      "source_image_annotation_count": 2,
+      "bbox": [
+        1199.0,
+        657.0,
+        820.0,
+        1775.0
+      ],
+      "bbox_area_fraction": 0.11214096400394477,
+      "crop_box": [
+        1021,
+        479,
+        2196,
+        2609
+      ],
+      "download_url": "https://huggingface.co/datasets/pictograph/taco/resolve/bfac5b10c53ae66922a252bd00a4eacb95a43591/train/batch_13_000043.jpg",
+      "license": "ODBL (c) OpenLitterMap & Contributors"
+    },
+    {
+      "image": "local/plastic-metal-holdout/1690.jpg",
+      "category": "metal",
+      "item_type": "beverage_can",
+      "split": "test",
+      "item_id": "taco-image-495",
+      "annotation_id": 1690,
+      "source_category_id": 12,
+      "source_category": "Drink can",
+      "source_url": "https://olm-s3.s3.eu-west-1.amazonaws.com/2018/10/20/UWaxrCrKikB1Xzt86AwAKcCJ0bFLV7OiffX9fSQm.jpeg",
+      "source_file_name": "batch_13/000094.jpg",
+      "source_image_id": 495,
+      "source_width": 4160,
+      "source_height": 3120,
+      "source_image_annotation_count": 2,
+      "bbox": [
+        727.0,
+        821.0,
+        3082.0,
+        1437.0
+      ],
+      "bbox_area_fraction": 0.341225499260355,
+      "crop_box": [
+        418,
+        512,
+        4117,
+        2566
+      ],
+      "download_url": "https://huggingface.co/datasets/pictograph/taco/resolve/bfac5b10c53ae66922a252bd00a4eacb95a43591/train/batch_13_000094.jpg",
+      "license": "ODBL (c) OpenLitterMap & Contributors"
+    },
+    {
+      "image": "local/plastic-metal-holdout/1803.jpg",
+      "category": "metal",
+      "item_type": "beverage_can",
+      "split": "test",
+      "item_id": "taco-image-570",
+      "annotation_id": 1803,
+      "source_category_id": 12,
+      "source_category": "Drink can",
+      "source_url": "https://olm-s3.s3.eu-west-1.amazonaws.com/700/GlZPJi0OK5hFWLsKGmsCU9T9eRp6FvvBl960Zgxy.jpeg",
+      "source_file_name": "batch_14/000069.jpg",
+      "source_image_id": 570,
+      "source_width": 3024,
+      "source_height": 4032,
+      "source_image_annotation_count": 2,
+      "bbox": [
+        25.0,
+        1561.0,
+        2315.0,
+        1374.0
+      ],
+      "bbox_area_fraction": 0.26087677547871,
+      "crop_box": [
+        0,
+        1329,
+        2571,
+        3166
+      ],
+      "download_url": "https://huggingface.co/datasets/pictograph/taco/resolve/bfac5b10c53ae66922a252bd00a4eacb95a43591/train/batch_14_000069.jpg",
+      "license": "ODBL (c) OpenLitterMap & Contributors"
+    },
+    {
+      "image": "local/plastic-metal-holdout/2097.jpg",
+      "category": "plastic_other",
+      "item_type": "plastic_cup",
+      "split": "test",
+      "item_id": "taco-image-649",
+      "annotation_id": 2097,
+      "source_category_id": 21,
+      "source_category": "Disposable plastic cup",
+      "source_url": "https://olm-s3.s3.eu-west-1.amazonaws.com/2018/10/30/gWCEkivbkjMctYnCFqD1NaV8UWreSrTTxE4D1swx.jpeg",
+      "source_file_name": "batch_15/000048.jpg",
+      "source_image_id": 649,
+      "source_width": 3024,
+      "source_height": 4032,
+      "source_image_annotation_count": 2,
+      "bbox": [
+        1245.0,
+        1410.0,
+        1028.0,
+        1745.0
+      ],
+      "bbox_area_fraction": 0.14712491864029562,
+      "crop_box": [
+        1070,
+        1235,
+        2447,
+        3329
+      ],
+      "download_url": "https://huggingface.co/datasets/pictograph/taco/resolve/bfac5b10c53ae66922a252bd00a4eacb95a43591/train/batch_15_000048.jpg",
+      "license": "ODBL (c) OpenLitterMap & Contributors"
+    },
+    {
+      "image": "local/plastic-metal-holdout/2268.jpg",
+      "category": "metal",
+      "item_type": "beverage_can",
+      "split": "test",
+      "item_id": "taco-image-715",
+      "annotation_id": 2268,
+      "source_category_id": 12,
+      "source_category": "Drink can",
+      "source_url": "https://img.tacodataset.org/img/40889054403.jpg",
+      "source_file_name": "batch_2/000035.JPG",
+      "source_image_id": 715,
+      "source_width": 2448,
+      "source_height": 3264,
+      "source_image_annotation_count": 5,
+      "bbox": [
+        1395.0,
+        1281.0,
+        753.0,
+        606.0
+      ],
+      "bbox_area_fraction": 0.057109194780853516,
+      "crop_box": [
+        1319,
+        1205,
+        2223,
+        1962
+      ],
+      "download_url": "https://huggingface.co/datasets/pictograph/taco/resolve/bfac5b10c53ae66922a252bd00a4eacb95a43591/train/batch_2_000035.JPG",
+      "license": null
+    },
+    {
+      "image": "local/plastic-metal-holdout/2559.jpg",
+      "category": "metal",
+      "item_type": "beverage_can",
+      "split": "test",
+      "item_id": "taco-image-818",
+      "annotation_id": 2559,
+      "source_category_id": 12,
+      "source_category": "Drink can",
+      "source_url": "https://img.tacodataset.org/img/46939504865.jpg",
+      "source_file_name": "batch_3/IMG_4868.JPG",
+      "source_image_id": 818,
+      "source_width": 2448,
+      "source_height": 3264,
+      "source_image_annotation_count": 2,
+      "bbox": [
+        712.0,
+        363.0,
+        692.0,
+        1147.0
+      ],
+      "bbox_area_fraction": 0.09933629293220556,
+      "crop_box": [
+        597,
+        248,
+        1518,
+        1624
+      ],
+      "download_url": "https://huggingface.co/datasets/pictograph/taco/resolve/bfac5b10c53ae66922a252bd00a4eacb95a43591/train/batch_3_IMG_4868.JPG",
+      "license": null
+    }
+  ],
+  "manifest_lifecycle": "The initial manifest freezes candidate IDs before download. The final manifest is narrowed only by the predeclared integrity and visual checks, adds crop hashes, and is frozen again before any inference. Full initial selection remains in this protocol and provenance.",
+  "limitations": [
+    "Small deterministic convenience sample; not a representative real-world webcam benchmark.",
+    "Ground-truth bbox crops are supplied; object detection and uncropped camera framing are not evaluated.",
+    "Independent source IDs do not prove distinct physical objects across photos or no pretraining overlap.",
+    "Public raw/cropped images stay in ignored local storage; unspecified source licenses are preserved; no personal photos are included."
+  ]
+}

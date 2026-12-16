@@ -27,6 +27,28 @@ The same encoder supplies both banks' evidence; they are correlated, and the
 unchanged gate values do not imply unchanged calibration. This adds no frontend
 category and does not establish recycling eligibility.
 
+## Container experiment status
+
+A new container text profile is available only with `ML_CONTAINER_PROMPTS=on`;
+it is **off by default**. It changes four descriptions, keeps the remaining 23
+vectors and all material gates, and records bank provenance in the decision.
+The predeclared independent plastic/metal comparison found the same broad decisions
+with both banks, so the candidate failed its improvement/promotion criterion.
+Misclassification on individual samples remains unresolved. This is an experiment for
+comparison, not a demonstrated new accuracy gain. See the
+[container report](evaluation/README.md#plasticmetal-container-description-experiment-default-off).
+
+Explicit comparison from `backend/`:
+
+```sh
+ML_GLASS_CONTEXT=on python -m evaluation.compare_materials --manifest evaluation/plastic-metal-holdout-manifest.json --output evaluation/local/container-review-results.json
+```
+
+The tool verifies input SHA values and actual bank availability before counting results. Include the
+new `container_text_embeddings.npz` if enabling this profile; all three NPZ files
+should ship with the checkout. Rebuild it with `--profile containers` using the
+verified source artifacts described in [artifact provenance](ml/data/README.md).
+
 ## What to review
 
 1. `ml/adjudication.py`: full-frame and 85% center-view decisions; correction,
@@ -104,7 +126,8 @@ Preparation downloads public photos; model inference runs locally. The compariso
 also fails if the optional model is unavailable. Personal phone/webcam photos
 remain private and are not required to reproduce this public comparison.
 The comparison rejects unavailable attempted context inference as well. Include
-both committed NPZ files in a deployment; rebuild the auxiliary bank with the
+the original and context NPZ files for default behavior, plus the optional
+container NPZ when enabling that experiment; rebuild the auxiliary bank with the
 embedding builder's `--profile context` and a verified `--source-dir`. See
 [artifact provenance and complete commands](ml/data/README.md).
 The original frozen `webcam-holdout-*` reports remain historical evidence; a run
@@ -113,8 +136,8 @@ of the current policy is a regression replay, not a new held-out evaluation.
 Run the backend checks:
 
 ```sh
-python -m pytest tests --cov=ml --cov=app --cov=scans --cov=recommendations --cov=seed --cov=evaluation.compare_items --cov=evaluation.prepare_item_sample --cov=evaluation.compare_glass --cov-report=term-missing --cov-fail-under=80
-python -m black --check ml evaluation/compare_items.py evaluation/prepare_item_sample.py evaluation/compare_glass.py tests
+python -m pytest tests --cov=ml --cov=app --cov=scans --cov=recommendations --cov=seed --cov=evaluation.compare_items --cov=evaluation.prepare_item_sample --cov=evaluation.compare_glass --cov=evaluation.compare_materials --cov-report=term-missing --cov-fail-under=80
+python -m black --check ml evaluation/compare_items.py evaluation/prepare_item_sample.py evaluation/compare_glass.py evaluation/compare_materials.py tests
 ```
 
 Unit tests deliberately use injected models and do not measure recognition
@@ -259,3 +282,7 @@ to identified, or save it without explicit material confirmation. Candidate
 filtering, the confirmed-material endpoint, and frontend wiring need separate
 integration work. Automatic accuracy/coverage and completion after manual
 confirmation must be measured separately.
+
+Latest container-experiment checks on 2026-12-15: **536 tests passed, 97.23% coverage**;
+Black passed and ML/evaluation Pylint scored 10.00/10. These are behavior/integrity
+checks, not model-accuracy estimates.

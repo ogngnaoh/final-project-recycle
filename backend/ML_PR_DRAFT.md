@@ -33,6 +33,14 @@ merged into this branch.
   both views must again favor glass and clear the gates. There are no per-photo
   exceptions. Existing accepted results and other primary material winners bypass
   this step. The two banks share an encoder, so their evidence is correlated.
+- **Add an opt-in container-description experiment, off by default.** A separate,
+  checksum-verified text bank makes four existing plastic/metal descriptions more
+  explicit about material, keeping all other vectors, category keys, unsupported
+  competitors, and gates unchanged. It uses the same local encoder. Development
+  checks recovered a few uncertain results, but the frozen independent comparison
+  showed no additional broad-material gain; it did not meet the predeclared
+  promotion criterion. `ML_CONTAINER_PROMPTS=on` is for teammate comparison, not
+  a validated improvement enabled by default.
 - **Keep useful detail in the backend.** Reliably recognized plastic bags/film
   return `plastic_other`, with a validated subtype selecting film-specific advice.
   Paper/glass guidance distinguishes material recognition from recycling
@@ -101,12 +109,17 @@ Initial testing provides the following observations:
   predictions.
 - The evaluated public holdout retained the prior cross-check decisions and did
   not demonstrate additional glass recovery.
-- Regression checks preserved prior outcomes, including existing incorrect
-  predictions and unresolved uncertainty. A follow-up diagnosis reproduced a
-  remaining plastic/metal confusion: repeating the existing auxiliary check did
-  not correct it, while blanket rejection of model disagreements would also
-  discard correct recognitions. This issue remains open; no threshold or label
-  was changed to make the known case pass.
+- Regression checks preserved prior outcomes. Individual samples still show
+  misclassification or uncertainty and require further validation. No thresholds
+  or labels were changed to make these samples pass.
+
+- A new public plastic/metal sample was selected and source-checked independently
+  of model predictions. The existing and candidate description banks produced the
+  same broad-material decisions. No new errors were observed, but there were also
+  no additional correct recoveries; issues with individual development samples
+  remain unresolved.
+  All available cases and source-access/integrity exclusions are retained in the
+  [container evaluation](evaluation/README.md#plasticmetal-container-description-experiment-default-off).
 
 These observations come from small samples with limited coverage. Development
 images include repeated objects and shared surroundings; the public evaluation
@@ -116,7 +129,7 @@ the webcam recognition problem is resolved. Broader testing with unseen objects,
 different cameras, and varied environments is still needed. Detailed methods and
 results remain available in the [evaluation report](evaluation/README.md).
 
-Recorded checks: **461 backend tests passed, 96.87% coverage**, Black passed, and
+Recorded checks: **536 backend tests passed, 97.23% coverage**, Black passed, and
 ML/evaluation Pylint scored 10.00/10. Real-model `/classify` and `/scan` checks
 verified accepted and uncertain paths with an in-memory database. Unit tests verify
 behavior, not recognition accuracy. The deployed database and teammate's browser
@@ -143,10 +156,17 @@ python -m flask --app app run --port 5001
 
 For recommendation/scan testing, configure MongoDB and run `python seed.py` to
 update the existing six recommendation records. `/classify` can run without a
-database. `/health` checks the database, not ML readiness. Both bundled text banks
-and the downloaded model weights must be present in the backend runtime; the
+database. `/health` checks the database, not ML readiness. The original and context
+text banks and downloaded model weights must be present in the backend runtime; the
 frontend Dockerfile does not install them. The CLI does not load `.env` itself.
 
+The new container profile is disabled by default. To compare it on the same photo:
+
+```sh
+ML_ITEM_REFINEMENT=auto ML_CONTAINER_PROMPTS=on python -m ml --require-refinement /absolute/path/to/photo.jpg
+```
+
+Use `ML_CONTAINER_PROMPTS=off` for the existing description bank.
 Set `ML_GLASS_CONTEXT=off` to compare the prior cross-check behavior, or
 `ML_ITEM_REFINEMENT=off` to compare the original classifier. Full test commands and
 availability-check caveats are in [ML_REVIEW.md](ML_REVIEW.md).

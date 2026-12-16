@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "stage": "development, all images previously seen",
+  "prior_commit": "01a84e4b8358cbafc83d6ecfdac7cf5147f42236",
+  "protocol": {
+    "started_at_utc": "2026-12-15T23:51:06.693337+00:00",
+    "purpose": "Predeclared generic container wording experiment on previously seen inputs only.",
+    "variants": {
+      "material_explicit": {
+        "beverage_can": [
+          "an aluminum beverage can"
+        ],
+        "food_can": [
+          "a metal food can"
+        ],
+        "plastic_food_container": [
+          "a plastic food tub"
+        ],
+        "plastic_cup": [
+          "a disposable plastic cup"
+        ]
+      },
+      "balanced_container_ensemble": {
+        "beverage_can": [
+          "an aluminum beverage can",
+          "a metal can for drinks",
+          "a used aluminum drinks can",
+          "a crushed metal beverage can"
+        ],
+        "food_can": [
+          "a metal food can",
+          "a tin-plated steel food container",
+          "an empty metal tin for food",
+          "a damaged metal food can"
+        ],
+        "plastic_food_container": [
+          "a rigid plastic food container",
+          "a plastic food tub",
+          "a plastic yogurt or margarine tub",
+          "a damaged plastic food container"
+        ],
+        "plastic_cup": [
+          "a disposable plastic cup",
+          "a plastic drinking cup",
+          "an empty cup made of plastic",
+          "a crushed plastic drinking cup"
+        ]
+      }
+    },
+    "templates": [
+      "this is a photo of {}.",
+      "a photo of {}."
+    ],
+    "encoding": "Mean of unit text vectors across descriptions/templates, renormalized to one vector per existing subtype; no extra category candidates.",
+    "unchanged": "All other item vectors; all competitors; six frontend categories; base classifier and 0.70/0.15 gates; two-view 0.12/0.02 gates; glass context bank.",
+    "selection_rule": "Prefer fewer wrong acceptances without reducing correct acceptances on pooled already-seen regression; do not choose solely for known failure; no new holdout used."
+  },
+  "selection": {
+    "candidate": "material_explicit",
+    "reason": "Recovers correct decisions without losing a previously correct material decision on this existing regression set; balanced ensemble loses one correct plastic bottle despite greater net coverage.",
+    "known_plastic_food_container_error": "Still incorrectly accepted as metal; not fixed by either candidate.",
+    "fresh_holdout_access": "No fresh holdout predictions were run or used for selection."
+  },
+  "summary": {
+    "phone": {
+      "current": {
+        "correct": 2,
+        "uncertain": 1
+      },
+      "material_explicit": {
+        "correct": 2,
+        "uncertain": 1
+      },
+      "balanced_container_ensemble": {
+        "correct": 2,
+        "uncertain": 1
+      }
+    },
+    "previous_public_holdout_now_development": {
+      "current": {
+        "uncertain": 14,
+        "correct": 21
+      },
+      "material_explicit": {
+        "uncertain": 13,
+        "correct": 22
+      },
+      "balanced_container_ensemble": {
+        "uncertain": 14,
+        "correct": 21
+      }
+    },
+    "public_development": {
+      "current": {
+        "correct": 28,
+        "uncertain": 25,
+        "wrong": 1
+      },
+      "material_explicit": {
+        "correct": 29,
+        "uncertain": 24,
+        "wrong": 1
+      },
+      "balanced_container_ensemble": {
+        "correct": 31,
+        "uncertain": 22,
+        "wrong": 1
+      }
+    },
+    "webcam": {
+      "current": {
+        "correct": 8,
+        "uncertain": 6
+      },
+      "material_explicit": {
+        "correct": 8,
+        "uncertain": 6
+      },
+      "balanced_container_ensemble": {
+        "correct": 8,
+        "uncertain": 6
+      }
+    }
+  },
+  "changes": [
+    {
+      "group": "public_development",
+      "id": "local/taco/10.jpg",
+      "truth": "metal",
+      "variant": "material_explicit",
+      "old": [
+        "uncertain",
+        null
+      ],
+      "new": [
+        "identified",
+        "metal"
+      ]
+    },
+    {
+      "group": "public_development",
+      "id": "local/taco/10.jpg",
+      "truth": "metal",
+      "variant": "balanced_container_ensemble",
+      "old": [
+        "uncertain",
+        null
+      ],
+      "new": [
+        "identified",
+        "metal"
+      ]
+    },
+    {
+      "group": "public_development",
+      "id": "local/taco/167.jpg",
+      "truth": "plastic_other",
+      "variant": "balanced_container_ensemble",
+      "old": [
+        "uncertain",
+        null
+      ],
+      "new": [
+        "identified",
+        "plastic_other"
+      ]
+    },
+    {
+      "group": "public_development",
+      "id": "local/webcam-holdout/1433.jpg",
+      "truth": "plastic_other",
+      "variant": "balanced_container_ensemble",
+      "old": [
+        "uncertain",
+        null
+      ],
+      "new": [
+        "identified",
+        "plastic_other"
+      ]
+    },
+    {
+      "group": "previous_public_holdout_now_development",
+      "id": "local/glass-holdout/794.jpg",
+      "truth": "metal",
+      "variant": "balanced_container_ensemble",
+      "old": [
+        "uncertain",
+        null
+      ],
+      "new": [
+        "identified",
+        "metal"
+      ]
+    },
+    {
+      "group": "previous_public_holdout_now_development",
+      "id": "local/glass-holdout/1476.jpg",
+      "truth": "plastic_other",
+      "variant": "material_explicit",
+      "old": [
+        "uncertain",
+        null
+      ],
+      "new": [
+        "identified",
+        "plastic_other"
+      ]
+    },
+    {
+      "group": "previous_public_holdout_now_development",
+      "id": "local/glass-holdout/1566.jpg",
+      "truth": "plastic_bottle",
+      "variant": "balanced_container_ensemble",
+      "old": [
+        "identified",
+        "plastic_bottle"
+      ],
+      "new": [
+        "uncertain",
+        null
+      ]
+    }
+  ],
+  "limitations": [
+    "All inputs are now development data, including the previously evaluated glass holdout.",
+    "Private webcam and phone images include repeated objects and restricted capture conditions; they are not independent generalization evidence.",
+    "Public inputs are annotated crops, not full webcam frames.",
+    "One old carrier-bag label was mapped to current plastic_other for this comparison; historical manifests remain unchanged.",
+    "Same evidence gates are retained but are not calibrated correctness probabilities for new wording."
+  ]
+}

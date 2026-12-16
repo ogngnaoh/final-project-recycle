@@ -10,6 +10,11 @@ import pytest
 
 from ml import build_item_embeddings as builder
 from ml.item_catalog import (
+    CONTAINER_BANK_ID,
+    CONTAINER_DESCRIPTION_OVERRIDES,
+    CONTAINER_ITEM_DESCRIPTIONS,
+    CONTAINER_TEXT_EMBEDDINGS_PATH,
+    CONTAINER_TEXT_EMBEDDINGS_SHA256,
     CONTEXT_BANK_ID,
     CONTEXT_PROMPT_TEMPLATES,
     CONTEXT_TEXT_EMBEDDINGS_PATH,
@@ -17,6 +22,7 @@ from ml.item_catalog import (
     ITEM_TYPES,
     PROMPT_TEMPLATES,
     TEXT_EMBEDDINGS_PATH,
+    TEXT_EMBEDDINGS_SHA256,
 )
 from ml.item_model import _read_embeddings
 
@@ -172,3 +178,137 @@ def test_committed_banks_preserve_primary_bytes_and_verify_context_provenance():
     )
     assert primary.shape == context.shape == (len(ITEM_TYPES), 768)
     assert not np.array_equal(primary, context)
+
+
+def test_committed_container_bank_changes_only_four_material_descriptions():
+    assert CONTAINER_DESCRIPTION_OVERRIDES == {
+        "beverage_can": "an aluminum beverage can",
+        "food_can": "a metal food can",
+        "plastic_food_container": "a plastic food tub",
+        "plastic_cup": "a disposable plastic cup",
+    }
+    primary = _read_embeddings(
+        TEXT_EMBEDDINGS_PATH, PROMPT_TEMPLATES, sha256=TEXT_EMBEDDINGS_SHA256
+    )
+    container = _read_embeddings(
+        CONTAINER_TEXT_EMBEDDINGS_PATH,
+        PROMPT_TEMPLATES,
+        bank_id=CONTAINER_BANK_ID,
+        sha256=CONTAINER_TEXT_EMBEDDINGS_SHA256,
+        descriptions=CONTAINER_ITEM_DESCRIPTIONS,
+    )
+    assert container.shape == primary.shape == (len(ITEM_TYPES), 768)
+    for index, item in enumerate(ITEM_TYPES):
+        if item.key in CONTAINER_DESCRIPTION_OVERRIDES:
+            assert not np.array_equal(container[index], primary[index])
+        else:
+            assert CONTAINER_ITEM_DESCRIPTIONS[index] == item.description
+            np.testing.assert_array_equal(container[index], primary[index])
+
+
+def test_container_builder_encodes_only_overrides_and_copies_verified_primary(
+    monkeypatch, tmp_path
+):
+    primary = _read_embeddings(TEXT_EMBEDDINGS_PATH, PROMPT_TEMPLATES)
+    replacements = np.zeros((4, 768), dtype=np.float32)
+    replacements[:, 0] = 1
+    build = Mock(return_value=replacements)
+    monkeypatch.setattr(builder, "_build_vectors", build)
+    destination = tmp_path / "containers.npz"
+
+    builder.build_container_embeddings(tmp_path, destination)
+
+    build.assert_called_once_with(
+        tmp_path,
+        PROMPT_TEMPLATES,
+        descriptions=list(CONTAINER_DESCRIPTION_OVERRIDES.values()),
+    )
+    actual = _read_embeddings(
+        destination,
+        PROMPT_TEMPLATES,
+        bank_id=CONTAINER_BANK_ID,
+        descriptions=CONTAINER_ITEM_DESCRIPTIONS,
+    )
+    for index, item in enumerate(ITEM_TYPES):
+        expected = (
+            replacements[0]
+            if item.key in CONTAINER_DESCRIPTION_OVERRIDES
+            else primary[index]
+        )
+        np.testing.assert_array_equal(actual[index], expected)
+
+
+@pytest.mark.parametrize(
+    "destination", [TEXT_EMBEDDINGS_PATH, CONTEXT_TEXT_EMBEDDINGS_PATH]
+)
+def test_container_builder_cannot_overwrite_existing_banks(tmp_path, destination):
+    before = destination.read_bytes()
+    with pytest.raises(ValueError, match="own output"):
+        builder.build_container_embeddings(tmp_path, destination)
+    assert destination.read_bytes() == before
+
+
+def test_container_builder_refuses_changed_base_before_encoding(monkeypatch, tmp_path):
+    primary = tmp_path / "primary.npz"
+    primary.write_bytes(TEXT_EMBEDDINGS_PATH.read_bytes() + b"tampered")
+    build = Mock()
+    monkeypatch.setattr(builder, "_build_vectors", build)
+    destination = tmp_path / "containers.npz"
+
+    with pytest.raises(ValueError, match="Unverified"):
+        builder.build_container_embeddings(tmp_path, destination, primary_path=primary)
+
+    assert not destination.exists()
+    build.assert_not_called()
+
+
+def test_container_cli_uses_separate_builder_and_path(monkeypatch, tmp_path):
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "build_item_embeddings",
+            "--source-dir",
+            str(tmp_path),
+            "--profile",
+            "containers",
+        ],
+    )
+    build = Mock()
+    old_build = Mock()
+    monkeypatch.setattr(builder, "build_container_embeddings", build)
+    monkeypatch.setattr(builder, "build_embeddings", old_build)
+
+    builder.main()
+
+    build.assert_called_once_with(tmp_path, CONTAINER_TEXT_EMBEDDINGS_PATH)
+    old_build.assert_not_called()
+
+
+def test_tokenizer_uses_explicit_descriptions_without_changing_primary(
+    monkeypatch, tmp_path
+):
+    tokenizer = Mock()
+    tokenizer.encode_batch.side_effect = lambda prompts: [
+        SimpleNamespace(ids=[index] * 64) for index, _ in enumerate(prompts)
+    ]
+    monkeypatch.setitem(
+        sys.modules,
+        "tokenizers",
+        SimpleNamespace(
+            Tokenizer=SimpleNamespace(from_file=Mock(return_value=tokenizer))
+        ),
+    )
+    descriptions = list(CONTAINER_DESCRIPTION_OVERRIDES.values())
+
+    tokens = builder._tokenize_prompts(tmp_path, descriptions=descriptions)
+
+    tokenizer.encode_batch.assert_called_once_with(
+        [
+            template.format(value)
+            for value in descriptions
+            for template in PROMPT_TEMPLATES
+        ]
+    )
+    assert tokens.shape == (8, 64)
+    assert ITEM_TYPES[0].description == "a soda can"

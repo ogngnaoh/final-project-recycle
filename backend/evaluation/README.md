@@ -548,3 +548,74 @@ The [diagnosis record](material-error-diagnosis.json) contains source verificati
 artifact hashes, scores, and the counterfactual. Further improvement needs
 verified plastic/metal comparisons and evaluation on new objects and camera
 conditions. This known image is development evidence, not a fresh holdout.
+
+## Plastic/metal container-description experiment (default off)
+
+This experiment changes four material descriptions in a separate text bank:
+metal beverage can, metal food can, plastic food tub, and disposable plastic cup.
+The other 23 vectors are byte-for-byte identical to the original primary bank.
+There are still six material keys and 27 competing descriptions; no category,
+per-photo override, additional image-encoder pass, or relaxed threshold was added.
+The original and glass-context artifacts remain unchanged. No fine-tuning occurred.
+
+Two predeclared wording variants were compared on previously seen images. The
+simpler material-explicit bank recovered a small number of correct decisions
+without losing existing correct material decisions. A larger description ensemble
+was not selected because it lost a previously correct plastic-bottle decision.
+The [development record](container-development-summary.json) includes both variants
+and their limitations. The existing source-labeled plastic-food-container/metal
+error was not corrected by either variant.
+
+The selected candidate and the promotion rule were
+[frozen before inference](container-validation-protocol.json). A separate preparer,
+without model predictions, selected 26 new source images and then froze a six-image
+food-container supplement to improve target coverage. All prior selected source IDs
+were excluded, including earlier unavailable photos. Of 32 preselected sources,
+15 passed source/mirror pixel, dimension, orientation and visual-label checks;
+12 official source URLs were inaccessible and five mirrors had incompatible
+dimensions. There were no replacements or prediction-based exclusions.
+
+The available set contains seven metal drink cans, four plastic bottles, and four
+other-plastic targets (one cup and three food-container examples). No food can
+survived source verification. It contains no glass, paper, organic or unsupported
+targets. These are annotated public crops, not webcam frames. Disjoint source IDs
+do not establish different physical objects or absence from model pretraining.
+
+The existing policy and the candidate returned identical material decisions:
+12 correct acceptances, no wrong acceptances and three uncertain results. There
+were no correct recoveries, lost correct decisions, or new plastic/metal confusions.
+The original baseline returned five correct, four wrong and six uncertain results;
+that baseline-to-current difference belongs to the earlier cross-check work, not
+to this candidate. The new bank therefore **did not pass the improvement criterion
+and stays off by default**. Zero observed errors on this small set is not a general
+accuracy or zero-error claim. No prompts, gates, labels or samples were changed
+following these results.
+
+Reviewable evidence:
+
+- [Frozen selection](plastic-metal-holdout-protocol.json) and
+  [container supplement](plastic-metal-holdout-supplement-protocol.json).
+- [Source/visual checks and exclusions](plastic-metal-holdout-provenance.json) and
+  [available manifest](plastic-metal-holdout-manifest.json).
+- [Complete comparison](plastic-metal-holdout-results.json) and
+  [promotion decision](container-validation-outcome.json).
+
+To reproduce locally from `backend/` after installing the existing model weights:
+
+```sh
+python -m evaluation.prepare_item_sample --manifest evaluation/plastic-metal-holdout-manifest.json
+ML_GLASS_CONTEXT=on python -m evaluation.compare_materials --manifest evaluation/plastic-metal-holdout-manifest.json --output evaluation/local/container-review-results.json
+```
+
+The runner explicitly selects the original and container banks, regardless of
+`ML_CONTAINER_PROMPTS`. It checks frozen photo hashes before inference, preflights
+all needed banks, uses one shared baseline output, and refuses unavailable models
+or overwriting a report. Wrong-to-uncertain transitions remain abstentions, not
+correct recognitions. Recorded timings separate refinement from baseline inference
+and are not deployment latency measurements. Historical results remain unchanged.
+
+For interactive comparison, use `ML_CONTAINER_PROMPTS=on`; omit it or set it to
+`off` to retain current default decisions. The experiment is ready for teammate
+comparison, but further general improvement is unproven. New labeled objects and
+capture conditions are needed before tuning and another independent evaluation;
+this holdout is now seen data and must not be reused as a fresh final test.

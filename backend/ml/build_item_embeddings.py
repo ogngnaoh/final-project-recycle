@@ -12,6 +12,10 @@ from pathlib import Path
 import numpy as np
 
 from .item_catalog import (
+    CONTAINER_BANK_ID,
+    CONTAINER_DESCRIPTION_OVERRIDES,
+    CONTAINER_ITEM_DESCRIPTIONS,
+    CONTAINER_TEXT_EMBEDDINGS_PATH,
     CONTEXT_BANK_ID,
     CONTEXT_PROMPT_TEMPLATES,
     CONTEXT_TEXT_EMBEDDINGS_PATH,
@@ -20,9 +24,11 @@ from .item_catalog import (
     ITEM_TYPES,
     PROMPT_TEMPLATES,
     TEXT_EMBEDDINGS_PATH,
+    TEXT_EMBEDDINGS_SHA256,
     TEXT_MODEL_FILE,
     TEXT_MODEL_SHA256,
 )
+from .item_model import _read_embeddings
 
 SOURCE_FILES = {
     TEXT_MODEL_FILE: (
@@ -46,17 +52,22 @@ def _verify_sources(source_dir: Path) -> None:
             raise ValueError(f"Unverified source artifact: {name}")
 
 
-def _tokenize_prompts(source_dir: Path, templates=PROMPT_TEMPLATES) -> np.ndarray:
+def _tokenize_prompts(
+    source_dir: Path, templates=PROMPT_TEMPLATES, *, descriptions=None
+) -> np.ndarray:
     """Use the pinned tokenizer to encode the fixed item/template ordering."""
     from tokenizers import Tokenizer  # pylint: disable=import-outside-toplevel
 
     tokenizer = Tokenizer.from_file(str(source_dir / "tokenizer.json"))
     tokenizer.enable_padding(length=64, pad_id=0, pad_token="<pad>")
     tokenizer.enable_truncation(max_length=64)
+    descriptions = (
+        [item.description for item in ITEM_TYPES]
+        if descriptions is None
+        else descriptions
+    )
     prompts = [
-        template.format(item.description)
-        for item in ITEM_TYPES
-        for template in templates
+        template.format(value) for value in descriptions for template in templates
     ]
     return np.asarray(
         [encoding.ids for encoding in tokenizer.encode_batch(prompts)], dtype=np.int64
@@ -90,19 +101,17 @@ def _encode_vectors(
     return np.asarray(vectors, dtype=np.float32)
 
 
-def build_embeddings(
-    source_dir: Path, output: Path, *, templates=PROMPT_TEMPLATES, bank_id=None
-) -> Path:
-    """Encode each fixed description with one explicit, reproducible template bank."""
+def _build_vectors(source_dir, templates, *, descriptions=None):
+    """Encode only the requested descriptions using verified offline sources."""
     # This import is deliberately optional outside the serving path.
     import onnxruntime as ort  # pylint: disable=import-outside-toplevel
 
-    source_dir, output = Path(source_dir), Path(output)
     _verify_sources(source_dir)
-    templates = tuple(templates)
-    if not templates:
-        raise ValueError("At least one prompt template is required.")
-    tokens = _tokenize_prompts(source_dir, templates)
+    tokens = (
+        _tokenize_prompts(source_dir, templates)
+        if descriptions is None
+        else _tokenize_prompts(source_dir, templates, descriptions=descriptions)
+    )
     options = ort.SessionOptions()
     options.intra_op_num_threads = 1
     session = ort.InferenceSession(
@@ -110,14 +119,17 @@ def build_embeddings(
         sess_options=options,
         providers=["CPUExecutionProvider"],
     )
-    vectors = _encode_vectors(session, tokens, templates)
+    return _encode_vectors(session, tokens, templates)
+
+
+def _write_bank(output, vectors, templates, descriptions, metadata):
+    """Write a complete bank with exact description and encoder provenance."""
     output.parent.mkdir(parents=True, exist_ok=True)
-    metadata = {} if bank_id is None else {"bank_id": np.asarray(bank_id)}
     np.savez_compressed(
         output,
         embeddings=vectors,
         keys=np.asarray([item.key for item in ITEM_TYPES]),
-        descriptions=np.asarray([item.description for item in ITEM_TYPES]),
+        descriptions=np.asarray(descriptions),
         templates=np.asarray(templates),
         revision=np.asarray(ITEM_MODEL_REVISION),
         source=np.asarray(ITEM_MODEL_ID),
@@ -127,13 +139,73 @@ def build_embeddings(
     return output
 
 
+def build_embeddings(
+    source_dir: Path, output: Path, *, templates=PROMPT_TEMPLATES, bank_id=None
+) -> Path:
+    """Encode each fixed description with one explicit, reproducible template bank."""
+    templates = tuple(templates)
+    if not templates:
+        raise ValueError("At least one prompt template is required.")
+    vectors = _build_vectors(Path(source_dir), templates)
+    return _write_bank(
+        Path(output),
+        vectors,
+        templates,
+        [item.description for item in ITEM_TYPES],
+        {} if bank_id is None else {"bank_id": np.asarray(bank_id)},
+    )
+
+
+def build_container_embeddings(
+    source_dir: Path, output: Path, *, primary_path=TEXT_EMBEDDINGS_PATH
+) -> Path:
+    """Replace four rows while preserving every other pinned primary vector."""
+    output, primary_path = Path(output), Path(primary_path)
+    if output.resolve() in {
+        primary_path.resolve(),
+        TEXT_EMBEDDINGS_PATH.resolve(),
+        CONTEXT_TEXT_EMBEDDINGS_PATH.resolve(),
+    }:
+        raise ValueError("Container profile requires its own output artifact.")
+    vectors = _read_embeddings(
+        primary_path, PROMPT_TEMPLATES, sha256=TEXT_EMBEDDINGS_SHA256
+    ).copy()
+    indices = [
+        index
+        for index, item in enumerate(ITEM_TYPES)
+        if item.key in CONTAINER_DESCRIPTION_OVERRIDES
+    ]
+    descriptions = [CONTAINER_ITEM_DESCRIPTIONS[index] for index in indices]
+    vectors[indices] = _build_vectors(
+        Path(source_dir), PROMPT_TEMPLATES, descriptions=descriptions
+    )
+    return _write_bank(
+        output,
+        vectors,
+        PROMPT_TEMPLATES,
+        CONTAINER_ITEM_DESCRIPTIONS,
+        {
+            "bank_id": np.asarray(CONTAINER_BANK_ID),
+            "base_embeddings_sha256": np.asarray(TEXT_EMBEDDINGS_SHA256),
+        },
+    )
+
+
 def main():
     """Rebuild the small committed artifact from explicitly downloaded sources."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-dir", type=Path, required=True)
     parser.add_argument("--output", type=Path)
-    parser.add_argument("--profile", choices=("items", "context"), default="items")
+    parser.add_argument(
+        "--profile", choices=("items", "context", "containers"), default="items"
+    )
     args = parser.parse_args()
+    if args.profile == "containers":
+        result = build_container_embeddings(
+            args.source_dir, args.output or CONTAINER_TEXT_EMBEDDINGS_PATH
+        )
+        print(f"Built {args.profile} descriptions: {result}")
+        return
     context = args.profile == "context"
     output = args.output or (
         CONTEXT_TEXT_EMBEDDINGS_PATH if context else TEXT_EMBEDDINGS_PATH

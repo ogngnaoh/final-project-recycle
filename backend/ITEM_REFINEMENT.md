@@ -18,7 +18,7 @@ on the already-seen webcam development frames. The new 35-photo public holdout
 retained **21 correct / 0 incorrect / 14 uncertain** outcomes and did not produce
 any auxiliary recoveries; it shows no observed regression, not independent
 confirmation of the webcam gain. Two glass webcam frames remain unresolved.
-The current backend verification is **461 passing tests, 96.87% coverage**.
+The current backend verification is **536 passing tests, 97.23% coverage**.
 See the [glass evaluation](evaluation/README.md#contextual-glass-recovery-current-v4)
 for full denominators, provenance and limitations.
 
@@ -156,6 +156,23 @@ accuracy. This policy preserves the six frontend categories and the original
 bank; it does not establish an item's recycling eligibility. Set
 `ML_GLASS_CONTEXT=off` to retain v3 decision behavior without disabling the
 primary category cross-check. The policy metadata still identifies the v4 code.
+
+### Optional container wording experiment (default off)
+
+`ML_CONTAINER_PROMPTS=on` selects a separate 27-entry primary text bank. Only four
+existing plastic/metal descriptions change; the other 23 vectors and the existing
+glass-context bank remain intact. The image encoder, category keys and evidence
+gates are unchanged. The response records the selected bank and checksum, including
+unavailability; missing or corrupt new vectors do not silently select the old bank.
+Explicit `SiglipPredictor(use_container_prompts=True/False)` overrides the environment
+for reproducible comparisons. A predictor keeps its choice for its cached session.
+
+The candidate showed limited development recovery but identical broad-material
+outcomes on the frozen new public sample. It did not meet the predeclared promotion
+criterion and is **not enabled by default**. Misclassification on individual samples
+remains unresolved. See the [container comparison](evaluation/README.md#plasticmetal-container-description-experiment-default-off)
+for all outcomes, exclusions and reproduction steps. Both banks still use correlated
+evidence from the same encoder; different wording is not calibrated new certainty.
 
 ## Run it
 

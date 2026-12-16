@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-12-15T23:57:25.018715+00:00",
+  "protocol": "container-validation-protocol.json",
+  "protocol_sha256": "7d2e26f1a488535fc6ca70f35deccffd1e25cae4e22f9f2ab9854343e44279a3",
+  "report": "plastic-metal-holdout-results.json",
+  "report_sha256": "915c285d0b6291b31eaed7c2afc51f97443af7133a11bc5699183a91a5b961f3",
+  "manifest_sha256": "a9c3cfe2562c19d3f4e48fec82ab6314cadbdcc2cd36e99881e3cd8f7c791952",
+  "frozen_runtime_artifacts_unchanged": true,
+  "all_frozen_available_cases_evaluated": 15,
+  "summary": {
+    "baseline": {
+      "correct_accepted_count": 5,
+      "wrong_accepted_count": 4,
+      "uncertain_count": 6,
+      "glass_correct_accepted_count": 0,
+      "non_glass_to_glass_count": 0,
+      "plastic_to_glass_count": 0,
+      "unsupported_correctly_uncertain_count": 0,
+      "plastic_to_metal_count": 0,
+      "metal_to_plastic_count": 0
+    },
+    "current": {
+      "correct_accepted_count": 12,
+      "wrong_accepted_count": 0,
+      "uncertain_count": 3,
+      "glass_correct_accepted_count": 0,
+      "non_glass_to_glass_count": 0,
+      "plastic_to_glass_count": 0,
+      "unsupported_correctly_uncertain_count": 0,
+      "plastic_to_metal_count": 0,
+      "metal_to_plastic_count": 0
+    },
+    "candidate": {
+      "correct_accepted_count": 12,
+      "wrong_accepted_count": 0,
+      "uncertain_count": 3,
+      "glass_correct_accepted_count": 0,
+      "non_glass_to_glass_count": 0,
+      "plastic_to_glass_count": 0,
+      "unsupported_correctly_uncertain_count": 0,
+      "plastic_to_metal_count": 0,
+      "metal_to_plastic_count": 0
+    },
+    "current_to_candidate": {
+      "current_correct_lost_count": 0,
+      "correct_to_uncertain_count": 0,
+      "correct_to_wrong_count": 0,
+      "uncertain_to_correct_count": 0,
+      "uncertain_to_wrong_count": 0,
+      "wrong_to_correct_count": 0,
+      "wrong_to_uncertain_count": 0
+    },
+    "by_true_category": {
+      "metal": {
+        "total": 7,
+        "baseline": {
+          "correct_accepted_count": 2,
+          "wrong_accepted_count": 1,
+          "uncertain_count": 4,
+          "glass_correct_accepted_count": 0,
+          "non_glass_to_glass_count": 0,
+          "plastic_to_glass_count": 0,
+          "unsupported_correctly_uncertain_count": 0,
+          "plastic_to_metal_count": 0,
+          "metal_to_plastic_count": 0
+        },
+        "current": {
+          "correct_accepted_count": 7,
+          "wrong_accepted_count": 0,
+          "uncertain_count": 0,
+          "glass_correct_accepted_count": 0,
+          "non_glass_to_glass_count": 0,
+          "plastic_to_glass_count": 0,
+          "unsupported_correctly_uncertain_count": 0,
+          "plastic_to_metal_count": 0,
+          "metal_to_plastic_count": 0
+        },
+        "candidate": {
+          "correct_accepted_count": 7,
+          "wrong_accepted_count": 0,
+          "uncertain_count": 0,
+          "glass_correct_accepted_count": 0,
+          "non_glass_to_glass_count": 0,
+          "plastic_to_glass_count": 0,
+          "unsupported_correctly_uncertain_count": 0,
+          "plastic_to_metal_count": 0,
+          "metal_to_plastic_count": 0
+        },
+        "current_to_candidate": {
+          "current_correct_lost_count": 0,
+          "correct_to_uncertain_count": 0,
+          "correct_to_wrong_count": 0,
+          "uncertain_to_correct_count": 0,
+          "uncertain_to_wrong_count": 0,
+          "wrong_to_correct_count": 0,
+          "wrong_to_uncertain_count": 0
+        }
+      },
+      "plastic_bottle": {
+        "total": 4,
+        "baseline": {
+          "correct_accepted_count": 1,
+          "wrong_accepted_count": 2,
+          "uncertain_count": 1,
+          "glass_correct_accepted_count": 0,
+          "non_glass_to_glass_count": 0,
+          "plastic_to_glass_count": 0,
+          "unsupported_correctly_uncertain_count": 0,
+          "plastic_to_metal_count": 0,
+          "metal_to_plastic_count": 0
+        },
+        "current": {
+          "correct_accepted_count": 3,
+          "wrong_accepted_count": 0,
+          "uncertain_count": 1,
+          "glass_correct_accepted_count": 0,
+          "non_glass_to_glass_count": 0,
+          "plastic_to_glass_count": 0,
+          "unsupported_correctly_uncertain_count": 0,
+          "plastic_to_metal_count": 0,
+          "metal_to_plastic_count": 0
+        },
+        "candidate": {
+          "correct_accepted_count": 3,
+          "wrong_accepted_count": 0,
+          "uncertain_count": 1,
+          "glass_correct_accepted_count": 0,
+          "non_glass_to_glass_count": 0,
+          "plastic_to_glass_count": 0,
+          "unsupported_correctly_uncertain_count": 0,
+          "plastic_to_metal_count": 0,
+          "metal_to_plastic_count": 0
+        },
+        "current_to_candidate": {
+          "current_correct_lost_count": 0,
+          "correct_to_uncertain_count": 0,
+          "correct_to_wrong_count": 0,
+          "uncertain_to_correct_count": 0,
+          "uncertain_to_wrong_count": 0,
+          "wrong_to_correct_count": 0,
+          "wrong_to_uncertain_count": 0
+        }
+      },
+      "plastic_other": {
+        "total": 4,
+        "baseline": {
+          "correct_accepted_count": 2,
+          "wrong_accepted_count": 1,
+          "uncertain_count": 1,
+          "glass_correct_accepted_count": 0,
+          "non_glass_to_glass_count": 0,
+          "plastic_to_glass_count": 0,
+          "unsupported_correctly_uncertain_count": 0,
+          "plastic_to_metal_count": 0,
+          "metal_to_plastic_count": 0
+        },
+        "current": {
+          "correct_accepted_count": 2,
+          "wrong_accepted_count": 0,
+          "uncertain_count": 2,
+          "glass_correct_accepted_count": 0,
+          "non_glass_to_glass_count": 0,
+          "plastic_to_glass_count": 0,
+          "unsupported_correctly_uncertain_count": 0,
+          "plastic_to_metal_count": 0,
+          "metal_to_plastic_count": 0
+        },
+        "candidate": {
+          "correct_accepted_count": 2,
+          "wrong_accepted_count": 0,
+          "uncertain_count": 2,
+          "glass_correct_accepted_count": 0,
+          "non_glass_to_glass_count": 0,
+          "plastic_to_glass_count": 0,
+          "unsupported_correctly_uncertain_count": 0,
+          "plastic_to_metal_count": 0,
+          "metal_to_plastic_count": 0
+        },
+        "current_to_candidate": {
+          "current_correct_lost_count": 0,
+          "correct_to_uncertain_count": 0,
+          "correct_to_wrong_count": 0,
+          "uncertain_to_correct_count": 0,
+          "uncertain_to_wrong_count": 0,
+          "wrong_to_correct_count": 0,
+          "wrong_to_uncertain_count": 0
+        }
+      }
+    }
+  },
+  "promotion_gate_passed": false,
+  "decision": "Keep ML_CONTAINER_PROMPTS off by default. Candidate remains an opt-in experiment for teammate comparison; no independent incremental material gain was observed.",
+  "attribution": "Baseline-to-current improvement belongs to existing cross-check work. It must not be credited to this new container text bank.",
+  "known_development_error": "The existing source-labeled plastic food container still predicts metal. This experiment did not solve that case.",
+  "post_holdout_changes": "No prompt, threshold, model, label, selection or exclusion was changed after inspecting this holdout.",
+  "limitations": [
+    "15 available cases from 32 fixed selections; 17 source-integrity/access exclusions, no replacements.",
+    "Seven metal cases are drink cans; there are no food cans in this available subset.",
+    "Four plastic bottles and four other plastic cases, including three food-container cases and one cup.",
+    "Source images are disjoint from prior selections; this does not prove unique physical objects or no model-pretraining overlap.",
+    "Supplied annotated crops, not webcam frames. No glass/paper/organic/unsupported cases in this holdout; old mixed-material replay is development evidence only.",
+    "No observed error in a small set is not a zero-error or general-accuracy guarantee."
+  ]
+}
